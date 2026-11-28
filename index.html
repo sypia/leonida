@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Leonida">
-<meta name="leonida-version" content="20261128224712">
+<meta name="leonida-version" content="20261128225525">
 <title>Leonida · Carte GTA VI</title>
 <meta name="description" content="Carte interactive de Leonida : lieux, objets à collectionner, cash, véhicules et missions. Coche ta progression et retrouve-la sur tous tes appareils.">
 <!-- Aperçu quand on partage un lien (messageries, réseaux) -->
@@ -28,7 +28,7 @@
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<link rel="stylesheet" href="lib/ol.css?v=20261128224712">
+<link rel="stylesheet" href="lib/ol.css?v=20261128225525">
 <style>
   /* Polices des noms de lieux (licence SIL OFL, voir lib/polices) */
   @font-face { font-family: 'Oswald'; font-weight: 400; font-display: swap; src: url(lib/polices/oswald-latin-400-normal.woff2) format('woff2'); }
@@ -635,22 +635,22 @@
     .popup .pin-text { font-size: 16px; }   /* 16 px : évite le zoom automatique d'iOS */
     .popup .pin-hint { display: none; }
   }
-  /* ===== Style « liseré » : bordure en dégradé rose-orange (couleurs du flamant) sur les tuiles et les éléments choisis.
+  /* ===== Style « liseré » : bordures en dégradé, faites par le fond du bouton (deux couches) pour un trait net.
+     Rose-orange (flamant) pour les tuiles, le titre et les boutons d'action ; turquoise-bleu (tons de la carte) pour ce qui est choisi.
      Le vert reste réservé aux coches (Trouvé, Fait, Visité) et à l'argent. ===== */
-  :root { --grad: linear-gradient(135deg, #ff4fa3, #ffaa3c); --rose: #ff7fa8; }
-  .qt, .lvl button.sel, .chip-b.sel, .chip:has(input:checked), .set-btn[aria-expanded="true"], .dialog .actions button.primary { position: relative; border-color: transparent; }
-  .qt::before, .lvl button.sel::before, .chip-b.sel::before, .chip:has(input:checked)::before, .set-btn[aria-expanded="true"]::before, .dialog .actions button.primary::before {
-    content: ''; position: absolute; inset: -1px; border-radius: inherit; padding: 1.5px; background: var(--grad); pointer-events: none;
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
-  .qt, .qt-cash { background: rgba(255, 255, 255, 0.04); color: var(--text); }
-  .qt:hover, .qt-cash:hover { background: rgba(255, 79, 163, 0.09); }
+  :root { --grad: linear-gradient(135deg, #ff4fa3, #ffaa3c); --cool: linear-gradient(135deg, #35d0c0, #3ea6f2); --rose: #ff7fa8;
+    --tile: #1a2630; --tile-h: #22303b; --tile-on: #2a2633; --sel-bg: #18242d; }
+  .lvl button, .chip-b, .chip, .set-btn { border-width: 1.5px; }
+  .qt, .qt-cash { border: 1.5px solid transparent; background: linear-gradient(var(--tile), var(--tile)) padding-box, var(--grad) border-box; color: var(--text); }
+  .qt:hover, .qt-cash:hover { background: linear-gradient(var(--tile-h), var(--tile-h)) padding-box, var(--grad) border-box; }
   .qt svg, .qt-cash svg { stroke: var(--rose); stroke-width: 2; }
-  .qt.on, .qt-cash.on { background: rgba(255, 79, 163, 0.14); color: #fff; box-shadow: none; }
+  .qt.on, .qt-cash.on { background: linear-gradient(var(--tile-on), var(--tile-on)) padding-box, var(--grad) border-box; color: #fff; box-shadow: none; }
   .side-head strong { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .tabs button.sel { background: linear-gradient(90deg, #ff4fa3, #ffaa3c) center bottom / 76% 2px no-repeat; color: #fff; }
-  .lvl button.sel, .chip-b.sel, .chip:has(input:checked), .set-btn[aria-expanded="true"] { background: rgba(255, 79, 163, 0.10); color: #fff; }
-  .dialog .actions button.primary { background: rgba(255, 79, 163, 0.14); color: #fff; }
-  .dialog .actions button.primary:hover { background: rgba(255, 79, 163, 0.22); }
+  .tabs button.sel { background: linear-gradient(90deg, #35d0c0, #3ea6f2) center bottom / 76% 2px no-repeat; color: #fff; }
+  .lvl button.sel, .chip-b.sel, .chip:has(input:checked), .set-btn[aria-expanded="true"] {
+    border: 1.5px solid transparent; background: linear-gradient(var(--sel-bg), var(--sel-bg)) padding-box, var(--cool) border-box; color: #fff; }
+  .dialog .actions button.primary { border: 1.5px solid transparent; background: linear-gradient(#24242f, #24242f) padding-box, var(--grad) border-box; color: #fff; }
+  .dialog .actions button.primary:hover { background: linear-gradient(#2e2c38, #2e2c38) padding-box, var(--grad) border-box; }
 </style>
 </head>
 <body class="side-closed">
@@ -744,7 +744,7 @@
   </div>
   <div class="side-list" id="side-list"></div>
   <div class="side-list hidden" id="marks-list"></div>
-  <div class="side-foot"><button class="credits-btn sync-btn" id="sync-btn" title="Synchro entre tes appareils"><span class="sync-dot"></span>Synchro</button> <button class="credits-btn" id="credits-btn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg>Crédits</button><a class="beta" id="beta" href="https://github.com/sypia/leonida/commits/main" target="_blank" rel="noopener" title="Code source et liste des modifications sur GitHub">bêta 1.91 · 28.11.26</a></div>
+  <div class="side-foot"><button class="credits-btn sync-btn" id="sync-btn" title="Synchro entre tes appareils"><span class="sync-dot"></span>Synchro</button> <button class="credits-btn" id="credits-btn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg>Crédits</button><a class="beta" id="beta" href="https://github.com/sypia/leonida/commits/main" target="_blank" rel="noopener" title="Code source et liste des modifications sur GitHub">bêta 1.92 · 28.11.26</a></div>
 </div>
 <div class="panel side-toggle" id="side-toggle" title="Afficher / masquer le panneau" role="button" tabindex="0" aria-expanded="false">
   <svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg>
@@ -779,22 +779,22 @@
 
 <div class="panel status">Zoom <b id="z">–</b> · x <b id="cx">–</b> · y <b id="cy">–</b></div>
 
-<script src="lib/ol.js?v=20261128224712"></script>
-<script src="donnees/points_mapgenie.js?v=20261128224712"></script>
-<script src="lib/icones.js?v=20261128224712"></script>
-<script src="donnees/points_dexerto.js?v=20261128224712"></script>
-<script src="donnees/points_gtadb.js?v=20261128224712"></script>
-<script src="donnees/points_scoop.js?v=20261128224712"></script>
-<script src="donnees/niadb.js?v=20261128224712"></script>
-<script src="donnees/niadb_vehicules.js?v=20261128224712"></script>
-<script src="donnees/planques_argent.js?v=20261128224712"></script>
-<script src="donnees/doublons.js?v=20261128224712"></script>
-<script src="donnees/corrections.js?v=20261128224712"></script>
-<script src="donnees/organisation.js?v=20261128224712"></script>
-<script src="donnees/regions.js?v=20261128224712"></script>
-<script src="donnees/eaux.js?v=20261128224712"></script>
-<script src="donnees/traduction_fr.js?v=20261128224712"></script>
-<script src="donnees/lieux_fr.js?v=20261128224712"></script>
+<script src="lib/ol.js?v=20261128225525"></script>
+<script src="donnees/points_mapgenie.js?v=20261128225525"></script>
+<script src="lib/icones.js?v=20261128225525"></script>
+<script src="donnees/points_dexerto.js?v=20261128225525"></script>
+<script src="donnees/points_gtadb.js?v=20261128225525"></script>
+<script src="donnees/points_scoop.js?v=20261128225525"></script>
+<script src="donnees/niadb.js?v=20261128225525"></script>
+<script src="donnees/niadb_vehicules.js?v=20261128225525"></script>
+<script src="donnees/planques_argent.js?v=20261128225525"></script>
+<script src="donnees/doublons.js?v=20261128225525"></script>
+<script src="donnees/corrections.js?v=20261128225525"></script>
+<script src="donnees/organisation.js?v=20261128225525"></script>
+<script src="donnees/regions.js?v=20261128225525"></script>
+<script src="donnees/eaux.js?v=20261128225525"></script>
+<script src="donnees/traduction_fr.js?v=20261128225525"></script>
+<script src="donnees/lieux_fr.js?v=20261128225525"></script>
 <script>
 (function () {
   'use strict';
@@ -1915,9 +1915,10 @@
   function clearSearch() { if (searchEl.value) { searchEl.value = ''; searchEl.dispatchEvent(new Event('input')); } }
   searchX.onclick = () => { clearSearch(); searchEl.focus(); };
   searchEl.addEventListener('input', () => {
+    searchX.classList.toggle('hidden', !searchEl.value);
+    if (mode !== 'all') { renderMarksList(); if (searchEl.value) return; }   // onglet de marques : on filtre sa liste
     closeSub();
     const q = norm(searchEl.value.trim());
-    searchX.classList.toggle('hidden', !searchEl.value);
     // Les groupes ouverts avant la recherche sont retrouvés quand on l'efface
     if (q && !preSearchOpen) preSearchOpen = new Set([...listEl.querySelectorAll('.grp:not(.collapsed)')].map(g => g.dataset.g));
     if (!q && preSearchOpen) {
@@ -2585,8 +2586,9 @@
     applyPinsVisible();
     document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('sel', b.dataset.mode === m));
     const all = m === 'all';
-    document.getElementById('tools-all').classList.toggle('hidden', !all);
     document.getElementById('cnt-tools').classList.toggle('hidden', !all);
+    // La recherche reste : dans un onglet de marques, elle filtre sa liste
+    searchEl.placeholder = MODE_SEARCH[m] || MODE_SEARCH.all;
     document.getElementById('tools-marks').classList.toggle('hidden', all);
     listEl.classList.toggle('hidden', !all);
     marksListEl.classList.toggle('hidden', all);
@@ -2595,11 +2597,23 @@
     document.getElementById('marks-share').classList.toggle('hidden', m === 'pins');
     closePopup();
     refreshPoints();
+    if (all && searchEl.value) searchEl.dispatchEvent(new Event('input'));   // retour à « Tous » : la recherche s'applique à tous les lieux
   }
+  const MODE_SEARCH = { all: 'Rechercher un lieu, une catégorie…', fav: 'Chercher dans tes favoris…', todo: 'Chercher dans tes lieux à visiter…',
+    done: 'Chercher dans ce que tu as coché…', pins: 'Chercher dans tes épingles…' };
+  // Filtre de la recherche dans les onglets de marques : tous les mots tapés, sans accents
+  const marksQuery = () => norm(searchEl.value.trim()).split(/\s+/).filter(Boolean);
+  const matchAll = (txt, words) => { const t = norm(txt); return words.every(w => t.includes(w)); };
+  const noMatch = '<div class="empty">Rien ne correspond à ta recherche dans cette liste.</div>';
   function renderMarksList() {
     if (mode === 'pins') { renderPinsList(); return; }
-    const ids = Object.keys(marks).filter(id => hasMark(id, mode) && byId[id]);
+    let ids = Object.keys(marks).filter(id => hasMark(id, mode) && byId[id]);
     if (!ids.length) { marksListEl.innerHTML = `<div class="empty">${MODE_EMPTY[mode]}</div>`; return; }
+    const words = marksQuery();
+    if (words.length) {
+      ids = ids.filter(id => { const l = byId[id].get('loc'), c = catById[l.c]; return matchAll([l.tEn, l.tFr || '', c.en, c.fr || '', regionById[l.r] || ''].join(' '), words); });
+      if (!ids.length) { marksListEl.innerHTML = noMatch; return; }
+    }
     // Classement : région puis nom
     ids.sort((a, b) => {
       const la = byId[a].get('loc'), lb = byId[b].get('loc');
@@ -3520,7 +3534,10 @@
   function renderPinsList() {
     const tip = '<div class="pin-tip">Appui long sur la carte (ou clic droit) pour poser une épingle.</div>';
     if (!pins.length) { marksListEl.innerHTML = `<div class="empty">${MODE_EMPTY.pins}</div>`; return; }
-    marksListEl.innerHTML = tip + pins.slice().sort((a, b) => b.t - a.t).map(p =>
+    const words = marksQuery();
+    const list = words.length ? pins.filter(p => matchAll((p.txt || '') + ' ' + placeName(p), words)) : pins;
+    if (!list.length) { marksListEl.innerHTML = noMatch; return; }
+    marksListEl.innerHTML = (words.length ? '' : tip) + list.slice().sort((a, b) => b.t - a.t).map(p =>
       `<div class="mk" data-pin="${esc(p.id)}"><span class="badge pin-b">${PIN_ICO}</span>
         <div><div class="t">${p.txt ? esc(firstLine(p.txt)) : '<span style="color:var(--muted)">Épingle sans texte</span>'}</div><div class="s">${esc(placeName(p))}</div></div></div>`).join('');
   }

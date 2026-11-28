@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Leonida">
-<meta name="leonida-version" content="20261128220410">
+<meta name="leonida-version" content="20261128220724">
 <title>Leonida · Carte GTA VI</title>
 <meta name="description" content="Carte interactive de Leonida : lieux, objets à collectionner, cash, véhicules et missions. Coche ta progression et retrouve-la sur tous tes appareils.">
 <!-- Aperçu quand on partage un lien (messageries, réseaux) -->
@@ -28,7 +28,7 @@
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<link rel="stylesheet" href="lib/ol.css?v=20261128220410">
+<link rel="stylesheet" href="lib/ol.css?v=20261128220724">
 <style>
   /* Polices des noms de lieux (licence SIL OFL, voir lib/polices) */
   @font-face { font-family: 'Oswald'; font-weight: 400; font-display: swap; src: url(lib/polices/oswald-latin-400-normal.woff2) format('woff2'); }
@@ -659,7 +659,7 @@
   </div>
   <div class="side-list" id="side-list"></div>
   <div class="side-list hidden" id="marks-list"></div>
-  <div class="side-foot"><button class="credits-btn sync-btn" id="sync-btn" title="Synchro entre tes appareils"><span class="sync-dot"></span>Synchro</button> <button class="credits-btn" id="credits-btn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg>Crédits</button><a class="beta" id="beta" href="https://github.com/sypia/leonida/commits/main" target="_blank" rel="noopener" title="Code source et liste des modifications sur GitHub">bêta 1.85 · 28.11.26</a></div>
+  <div class="side-foot"><button class="credits-btn sync-btn" id="sync-btn" title="Synchro entre tes appareils"><span class="sync-dot"></span>Synchro</button> <button class="credits-btn" id="credits-btn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg>Crédits</button><a class="beta" id="beta" href="https://github.com/sypia/leonida/commits/main" target="_blank" rel="noopener" title="Code source et liste des modifications sur GitHub">bêta 1.86 · 28.11.26</a></div>
 </div>
 <div class="panel side-toggle" id="side-toggle" title="Afficher / masquer le panneau" role="button" tabindex="0" aria-expanded="false">
   <svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg>
@@ -694,22 +694,22 @@
 
 <div class="panel status">Zoom <b id="z">–</b> · x <b id="cx">–</b> · y <b id="cy">–</b></div>
 
-<script src="lib/ol.js?v=20261128220410"></script>
-<script src="donnees/points_mapgenie.js?v=20261128220410"></script>
-<script src="lib/icones.js?v=20261128220410"></script>
-<script src="donnees/points_dexerto.js?v=20261128220410"></script>
-<script src="donnees/points_gtadb.js?v=20261128220410"></script>
-<script src="donnees/points_scoop.js?v=20261128220410"></script>
-<script src="donnees/niadb.js?v=20261128220410"></script>
-<script src="donnees/niadb_vehicules.js?v=20261128220410"></script>
-<script src="donnees/planques_argent.js?v=20261128220410"></script>
-<script src="donnees/doublons.js?v=20261128220410"></script>
-<script src="donnees/corrections.js?v=20261128220410"></script>
-<script src="donnees/organisation.js?v=20261128220410"></script>
-<script src="donnees/regions.js?v=20261128220410"></script>
-<script src="donnees/eaux.js?v=20261128220410"></script>
-<script src="donnees/traduction_fr.js?v=20261128220410"></script>
-<script src="donnees/lieux_fr.js?v=20261128220410"></script>
+<script src="lib/ol.js?v=20261128220724"></script>
+<script src="donnees/points_mapgenie.js?v=20261128220724"></script>
+<script src="lib/icones.js?v=20261128220724"></script>
+<script src="donnees/points_dexerto.js?v=20261128220724"></script>
+<script src="donnees/points_gtadb.js?v=20261128220724"></script>
+<script src="donnees/points_scoop.js?v=20261128220724"></script>
+<script src="donnees/niadb.js?v=20261128220724"></script>
+<script src="donnees/niadb_vehicules.js?v=20261128220724"></script>
+<script src="donnees/planques_argent.js?v=20261128220724"></script>
+<script src="donnees/doublons.js?v=20261128220724"></script>
+<script src="donnees/corrections.js?v=20261128220724"></script>
+<script src="donnees/organisation.js?v=20261128220724"></script>
+<script src="donnees/regions.js?v=20261128220724"></script>
+<script src="donnees/eaux.js?v=20261128220724"></script>
+<script src="donnees/traduction_fr.js?v=20261128220724"></script>
+<script src="donnees/lieux_fr.js?v=20261128220724"></script>
 <script>
 (function () {
   'use strict';
@@ -1391,7 +1391,7 @@
   const GEORGIA = 'Georgia, "Times New Roman", serif';
   //   minZ / maxZ : zooms entre lesquels le nom peut apparaître ; prio : priorité quand deux noms se chevauchent
   const LABEL_KINDS = {
-    comte:    { w: 400, fam: OSWALD,     base: 20, zb: 0.3, upper: true,  wrap: 1,  fit: 0.9, big: 0.8, maxZ: 1.3, prio: 50 },   // étroit, toujours sur deux lignes
+    comte:    { w: 400, fam: OSWALD,     base: 20, zb: 0.3, upper: true,  wrap: 1,  fit: 0.9, big: 3, fade: [1.3, 2.6], prio: 50 },   // étroit, toujours sur deux lignes ; s'efface en fondu en zoomant
     grande:   { w: 600, fam: MONTSERRAT, base: 15, zb: 1.2, upper: true,  wrap: 14, fit: 0.6, big: 1.6, prio: 40 },              // large, comme VICE CITY
     ville:    { w: 600, fam: MONTSERRAT, base: 13, zb: 1.2, upper: false, wrap: 14, fit: 0.8, big: 1.6, prio: 30 },
     zone:     { w: 400, fam: OSWALD,     base: 11, zb: 2.0, upper: true,  wrap: 14, fit: 0.9, big: 1.6, minZ: 0.7, prio: 20 },   // îles, parcs, sous-comtés
@@ -1430,9 +1430,14 @@
     return { w: measureCache[k] * size / 100, h: text.split('\n').length * size * 1.15 };
   }
   const labelStyleCache = {};
-  function labelStyle(r, z, res, viewW) {
+  function labelStyle(r, z, res, viewW, fadeLayer) {
     const kind = labelKind(r), K = LABEL_KINDS[kind];
     if ((K.minZ != null && z < K.minZ) || (K.maxZ != null && z > K.maxZ)) return null;
+    // Fondu : opacité de 1 à 0 entre fade[0] et fade[1] ; pendant le fondu, les autres noms passent devant
+    let op = 1;
+    if (K.fade) { op = Math.round(Math.max(0, Math.min(1, (K.fade[1] - z) / (K.fade[1] - K.fade[0]))) * 10) / 10; if (op <= 0) return null; }
+    // Un nom en fondu est dessiné à part, sous les autres et sans les masquer ; les autres calques ne l'affichent pas
+    if (!!fadeLayer !== op < 1) return null;
     zoneSize(r);
     const W = r._w / res, H = r._h / res;
     if (W > viewW * K.big) return null;                                  // on est « dans » la zone : le nom s'efface
@@ -1450,12 +1455,12 @@
       const box = textBox(text, font100, size);
       if (W < box.w * K.fit || H < box.h * 0.7) return null;             // le nom ne tient pas encore dans sa zone
     }
-    const k = kind + '|' + text + '|' + size;
+    const k = kind + '|' + text + '|' + size + '|' + op;
     if (!labelStyleCache[k]) {
       labelStyleCache[k] = new ol.style.Style({ zIndex: K.prio, text: new ol.style.Text({
         text, font: (K.italic ? 'italic ' : '') + K.w + ' ' + size + 'px ' + K.fam, overflow: true, padding: [2, 4, 2, 4],
-        fill: new ol.style.Fill({ color: K.color || '#ffffff' }),
-        stroke: K.noStroke ? undefined : new ol.style.Stroke({ color: 'rgba(70, 82, 88, 0.6)', width: 2.4 }) }) });   // mini bord gris
+        fill: new ol.style.Fill({ color: K.color || 'rgba(255, 255, 255, ' + op + ')' }),
+        stroke: K.noStroke ? undefined : new ol.style.Stroke({ color: 'rgba(70, 82, 88, ' + (0.6 * op) + ')', width: 2.4 }) }) });   // mini bord gris
     }
     return labelStyleCache[k];
   }
@@ -1466,12 +1471,21 @@
       return labelStyle(f.get('reg'), zoomForRes(res), res, size ? size[0] : 1200);
     }
   });
+  // Noms de comtés en fondu : calque à part, sans « déclutter », pour qu'ils restent visibles en filigrane
+  const labelFadeLayer = new ol.layer.Vector({
+    source: labelSource, updateWhileAnimating: true, updateWhileInteracting: true,
+    style: (f, res) => {
+      const r = f.get('reg'); if (labelKind(r) !== 'comte') return null;
+      const size = map.getSize();
+      return labelStyle(r, zoomForRes(res), res, size ? size[0] : 1200, true);
+    }
+  });
   // Frontières juste au-dessus du fond de carte.
   map.getLayers().insertAt(1, borderLayer);
 
   if (document.fonts && document.fonts.load) {
     Promise.all(['400 26px Oswald', '600 14px Montserrat'].map(f => document.fonts.load(f)))
-      .then(() => { measureCache = {}; labelLayer.changed(); }).catch(() => {});
+      .then(() => { measureCache = {}; labelLayer.changed(); labelFadeLayer.changed(); }).catch(() => {});
   }
   // Zone mise en surbrillance après une recherche de zone
   const hlSource = new ol.source.Vector();
@@ -1480,9 +1494,10 @@
     stroke: new ol.style.Stroke({ color: '#ffd166', width: 3 }) }) });
   map.getLayers().insertAt(2, hlLayer);
   // Noms posés sur le fond de carte : au-dessus des frontières, sous les points et les épingles
-  map.getLayers().insertAt(3, labelLayer);
+  map.getLayers().insertAt(3, labelFadeLayer);
+  map.getLayers().insertAt(4, labelLayer);
   function applyLayerToggles() {
-    labelLayer.setVisible(showNames); borderLayer.setVisible(showBorders);
+    labelLayer.setVisible(showNames); labelFadeLayer.setVisible(showNames); borderLayer.setVisible(showBorders);
     document.getElementById('show-names').checked = showNames;
     document.getElementById('show-borders').checked = showBorders;
     try { localStorage.setItem(LAYERS_KEY, JSON.stringify({ names: showNames, borders: showBorders })); } catch (e) {}
@@ -3405,9 +3420,11 @@
   const homeSource = new ol.source.Vector();
   const HOME_SVG = '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" fill="#ff4fa3" stroke="#ffffff" stroke-width="5"/>' +
     '<path d="M18 31l14-12 14 12M22 28v15h20V28" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  const homeLayer = new ol.layer.Vector({ source: homeSource, zIndex: 20, style: [
-    new ol.style.Style({ image: new ol.style.Icon({ src: 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(HOME_SVG), scale: 0.55 }) })
-  ] });
+  // Planque : un petit point rose ; la maison n'apparaît que de très près
+  const HOME_ICON = new ol.style.Style({ image: new ol.style.Icon({ src: 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(HOME_SVG), scale: 0.55 }) });
+  const HOME_DOT = new ol.style.Style({ image: new ol.style.Circle({ radius: 5.5, fill: new ol.style.Fill({ color: '#ff4fa3' }), stroke: new ol.style.Stroke({ color: '#ffffff', width: 2 }) }) });
+  const HOME_ZOOM = 5.2;
+  const homeLayer = new ol.layer.Vector({ source: homeSource, zIndex: 20, style: (f, res) => zoomForRes(res) >= HOME_ZOOM ? HOME_ICON : HOME_DOT });
   map.addLayer(homeLayer);
   function homeFor(ch) {
     const list = (window.PLANQUES || []).filter(([c]) => c <= ch);
@@ -3419,7 +3436,7 @@
     const hid = chapter ? homeFor(chapter) : null, hf = hid && byId[hid];
     if (hf) { const f = new ol.Feature(hf.getGeometry().clone()); f.set('homeOf', hid); homeSource.addFeature(f); }
     const note = document.getElementById('chap-note');
-    if (!chapter) note.textContent = "Indique ton chapitre : ta planque s'affiche (maison rose) et seules les missions de ce chapitre restent visibles.";
+    if (!chapter) note.textContent = "Indique ton chapitre : ta planque s'affiche (point rose, maison quand tu zoomes) et seules les missions de ce chapitre restent visibles.";
     else note.textContent = 'Ta planque : ' + (hf ? hf.get('loc').t : '?') + '.' + (chapter === 5 && window.PLANQUE_5 ? ' ' + window.PLANQUE_5 + '.' : '') +
       ' Seules les missions du chapitre ' + chapter + ' sont affichées.';
     refreshPoints();
@@ -3513,7 +3530,7 @@
     searchEl.dispatchEvent(new Event('input'));
     if (wasCash) showCashList();
     if (wasVeh) showVehList();
-    labelLayer.changed();
+    labelLayer.changed(); labelFadeLayer.changed();
     if (mode !== 'all') renderMarksList();
     if (popupFeature) openPopup(popupFeature);
     syncLangBtn();

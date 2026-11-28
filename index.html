@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Leonida">
-<meta name="leonida-version" content="20261128224144">
+<meta name="leonida-version" content="20261128224712">
 <title>Leonida · Carte GTA VI</title>
 <meta name="description" content="Carte interactive de Leonida : lieux, objets à collectionner, cash, véhicules et missions. Coche ta progression et retrouve-la sur tous tes appareils.">
 <!-- Aperçu quand on partage un lien (messageries, réseaux) -->
@@ -28,7 +28,7 @@
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<link rel="stylesheet" href="lib/ol.css?v=20261128224144">
+<link rel="stylesheet" href="lib/ol.css?v=20261128224712">
 <style>
   /* Polices des noms de lieux (licence SIL OFL, voir lib/polices) */
   @font-face { font-family: 'Oswald'; font-weight: 400; font-display: swap; src: url(lib/polices/oswald-latin-400-normal.woff2) format('woff2'); }
@@ -635,6 +635,22 @@
     .popup .pin-text { font-size: 16px; }   /* 16 px : évite le zoom automatique d'iOS */
     .popup .pin-hint { display: none; }
   }
+  /* ===== Style « liseré » : bordure en dégradé rose-orange (couleurs du flamant) sur les tuiles et les éléments choisis.
+     Le vert reste réservé aux coches (Trouvé, Fait, Visité) et à l'argent. ===== */
+  :root { --grad: linear-gradient(135deg, #ff4fa3, #ffaa3c); --rose: #ff7fa8; }
+  .qt, .lvl button.sel, .chip-b.sel, .chip:has(input:checked), .set-btn[aria-expanded="true"], .dialog .actions button.primary { position: relative; border-color: transparent; }
+  .qt::before, .lvl button.sel::before, .chip-b.sel::before, .chip:has(input:checked)::before, .set-btn[aria-expanded="true"]::before, .dialog .actions button.primary::before {
+    content: ''; position: absolute; inset: -1px; border-radius: inherit; padding: 1.5px; background: var(--grad); pointer-events: none;
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+  .qt, .qt-cash { background: rgba(255, 255, 255, 0.04); color: var(--text); }
+  .qt:hover, .qt-cash:hover { background: rgba(255, 79, 163, 0.09); }
+  .qt svg, .qt-cash svg { stroke: var(--rose); stroke-width: 2; }
+  .qt.on, .qt-cash.on { background: rgba(255, 79, 163, 0.14); color: #fff; box-shadow: none; }
+  .side-head strong { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .tabs button.sel { background: linear-gradient(90deg, #ff4fa3, #ffaa3c) center bottom / 76% 2px no-repeat; color: #fff; }
+  .lvl button.sel, .chip-b.sel, .chip:has(input:checked), .set-btn[aria-expanded="true"] { background: rgba(255, 79, 163, 0.10); color: #fff; }
+  .dialog .actions button.primary { background: rgba(255, 79, 163, 0.14); color: #fff; }
+  .dialog .actions button.primary:hover { background: rgba(255, 79, 163, 0.22); }
 </style>
 </head>
 <body class="side-closed">
@@ -728,7 +744,7 @@
   </div>
   <div class="side-list" id="side-list"></div>
   <div class="side-list hidden" id="marks-list"></div>
-  <div class="side-foot"><button class="credits-btn sync-btn" id="sync-btn" title="Synchro entre tes appareils"><span class="sync-dot"></span>Synchro</button> <button class="credits-btn" id="credits-btn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg>Crédits</button><a class="beta" id="beta" href="https://github.com/sypia/leonida/commits/main" target="_blank" rel="noopener" title="Code source et liste des modifications sur GitHub">bêta 1.90 · 28.11.26</a></div>
+  <div class="side-foot"><button class="credits-btn sync-btn" id="sync-btn" title="Synchro entre tes appareils"><span class="sync-dot"></span>Synchro</button> <button class="credits-btn" id="credits-btn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg>Crédits</button><a class="beta" id="beta" href="https://github.com/sypia/leonida/commits/main" target="_blank" rel="noopener" title="Code source et liste des modifications sur GitHub">bêta 1.91 · 28.11.26</a></div>
 </div>
 <div class="panel side-toggle" id="side-toggle" title="Afficher / masquer le panneau" role="button" tabindex="0" aria-expanded="false">
   <svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg>
@@ -763,22 +779,22 @@
 
 <div class="panel status">Zoom <b id="z">–</b> · x <b id="cx">–</b> · y <b id="cy">–</b></div>
 
-<script src="lib/ol.js?v=20261128224144"></script>
-<script src="donnees/points_mapgenie.js?v=20261128224144"></script>
-<script src="lib/icones.js?v=20261128224144"></script>
-<script src="donnees/points_dexerto.js?v=20261128224144"></script>
-<script src="donnees/points_gtadb.js?v=20261128224144"></script>
-<script src="donnees/points_scoop.js?v=20261128224144"></script>
-<script src="donnees/niadb.js?v=20261128224144"></script>
-<script src="donnees/niadb_vehicules.js?v=20261128224144"></script>
-<script src="donnees/planques_argent.js?v=20261128224144"></script>
-<script src="donnees/doublons.js?v=20261128224144"></script>
-<script src="donnees/corrections.js?v=20261128224144"></script>
-<script src="donnees/organisation.js?v=20261128224144"></script>
-<script src="donnees/regions.js?v=20261128224144"></script>
-<script src="donnees/eaux.js?v=20261128224144"></script>
-<script src="donnees/traduction_fr.js?v=20261128224144"></script>
-<script src="donnees/lieux_fr.js?v=20261128224144"></script>
+<script src="lib/ol.js?v=20261128224712"></script>
+<script src="donnees/points_mapgenie.js?v=20261128224712"></script>
+<script src="lib/icones.js?v=20261128224712"></script>
+<script src="donnees/points_dexerto.js?v=20261128224712"></script>
+<script src="donnees/points_gtadb.js?v=20261128224712"></script>
+<script src="donnees/points_scoop.js?v=20261128224712"></script>
+<script src="donnees/niadb.js?v=20261128224712"></script>
+<script src="donnees/niadb_vehicules.js?v=20261128224712"></script>
+<script src="donnees/planques_argent.js?v=20261128224712"></script>
+<script src="donnees/doublons.js?v=20261128224712"></script>
+<script src="donnees/corrections.js?v=20261128224712"></script>
+<script src="donnees/organisation.js?v=20261128224712"></script>
+<script src="donnees/regions.js?v=20261128224712"></script>
+<script src="donnees/eaux.js?v=20261128224712"></script>
+<script src="donnees/traduction_fr.js?v=20261128224712"></script>
+<script src="donnees/lieux_fr.js?v=20261128224712"></script>
 <script>
 (function () {
   'use strict';
@@ -3874,7 +3890,7 @@
       <p class="sy-warn" id="wel-lvl-note">${esc(LEVELS[helpLevel].d)}</p>
       <p class="wel-lab"><b>Où en es-tu dans l'histoire ?</b></p>
       <div class="wel-chap">${[0, 1, 2, 3, 4, 5].map(c => `<button class="chip-b${c === chapter ? ' sel' : ''}" data-wchap="${c}" title="${c ? 'Chapitre ' + c : 'Pas indiqué : tout est affiché'}">${c || '–'}</button>`).join('')}</div>
-      <p class="sy-warn">Avec ton chapitre, ta planque s’affiche et seules les missions de ce chapitre restent visibles : pas de spoilers. Niveau et chapitre se changent ensuite dans « Réglages ».</p>
+      <p class="sy-warn">Avec ton chapitre, ta planque s’affiche et seules les missions de ce chapitre restent visibles : pas de spoilers. Niveau et chapitre se changent ensuite dans «&nbsp;Réglages&nbsp;».</p>
       <p><b>Ta progression reste à toi.</b> Elle est gardée dans ce navigateur. Pour la retrouver sur ton téléphone, ton ordi ou un autre navigateur, active la synchro : un code de 6 caractères suffit, sans compte, sans nom ni e-mail.</p>
       <p class="sy-warn">Tu pourras aussi l'activer plus tard avec le bouton «&nbsp;Synchro&nbsp;», en bas du menu.</p>
       <div class="actions wel-actions"><button class="primary" id="wel-new">Créer mon code</button><button id="wel-have">J'ai déjà un code</button><button id="wel-later">Plus tard</button></div>`;

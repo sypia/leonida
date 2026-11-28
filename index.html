@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Leonida">
-<meta name="leonida-version" content="20261128220013">
+<meta name="leonida-version" content="20261128220410">
 <title>Leonida · Carte GTA VI</title>
 <meta name="description" content="Carte interactive de Leonida : lieux, objets à collectionner, cash, véhicules et missions. Coche ta progression et retrouve-la sur tous tes appareils.">
 <!-- Aperçu quand on partage un lien (messageries, réseaux) -->
@@ -28,7 +28,7 @@
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<link rel="stylesheet" href="lib/ol.css?v=20261128220013">
+<link rel="stylesheet" href="lib/ol.css?v=20261128220410">
 <style>
   /* Polices des noms de lieux (licence SIL OFL, voir lib/polices) */
   @font-face { font-family: 'Oswald'; font-weight: 400; font-display: swap; src: url(lib/polices/oswald-latin-400-normal.woff2) format('woff2'); }
@@ -659,7 +659,7 @@
   </div>
   <div class="side-list" id="side-list"></div>
   <div class="side-list hidden" id="marks-list"></div>
-  <div class="side-foot"><button class="credits-btn sync-btn" id="sync-btn" title="Synchro entre tes appareils"><span class="sync-dot"></span>Synchro</button> <button class="credits-btn" id="credits-btn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg>Crédits</button><a class="beta" id="beta" href="https://github.com/sypia/leonida/commits/main" target="_blank" rel="noopener" title="Code source et liste des modifications sur GitHub">bêta 1.84 · 28.11.26</a></div>
+  <div class="side-foot"><button class="credits-btn sync-btn" id="sync-btn" title="Synchro entre tes appareils"><span class="sync-dot"></span>Synchro</button> <button class="credits-btn" id="credits-btn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg>Crédits</button><a class="beta" id="beta" href="https://github.com/sypia/leonida/commits/main" target="_blank" rel="noopener" title="Code source et liste des modifications sur GitHub">bêta 1.85 · 28.11.26</a></div>
 </div>
 <div class="panel side-toggle" id="side-toggle" title="Afficher / masquer le panneau" role="button" tabindex="0" aria-expanded="false">
   <svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg>
@@ -694,22 +694,22 @@
 
 <div class="panel status">Zoom <b id="z">–</b> · x <b id="cx">–</b> · y <b id="cy">–</b></div>
 
-<script src="lib/ol.js?v=20261128220013"></script>
-<script src="donnees/points_mapgenie.js?v=20261128220013"></script>
-<script src="lib/icones.js?v=20261128220013"></script>
-<script src="donnees/points_dexerto.js?v=20261128220013"></script>
-<script src="donnees/points_gtadb.js?v=20261128220013"></script>
-<script src="donnees/points_scoop.js?v=20261128220013"></script>
-<script src="donnees/niadb.js?v=20261128220013"></script>
-<script src="donnees/niadb_vehicules.js?v=20261128220013"></script>
-<script src="donnees/planques_argent.js?v=20261128220013"></script>
-<script src="donnees/doublons.js?v=20261128220013"></script>
-<script src="donnees/corrections.js?v=20261128220013"></script>
-<script src="donnees/organisation.js?v=20261128220013"></script>
-<script src="donnees/regions.js?v=20261128220013"></script>
-<script src="donnees/eaux.js?v=20261128220013"></script>
-<script src="donnees/traduction_fr.js?v=20261128220013"></script>
-<script src="donnees/lieux_fr.js?v=20261128220013"></script>
+<script src="lib/ol.js?v=20261128220410"></script>
+<script src="donnees/points_mapgenie.js?v=20261128220410"></script>
+<script src="lib/icones.js?v=20261128220410"></script>
+<script src="donnees/points_dexerto.js?v=20261128220410"></script>
+<script src="donnees/points_gtadb.js?v=20261128220410"></script>
+<script src="donnees/points_scoop.js?v=20261128220410"></script>
+<script src="donnees/niadb.js?v=20261128220410"></script>
+<script src="donnees/niadb_vehicules.js?v=20261128220410"></script>
+<script src="donnees/planques_argent.js?v=20261128220410"></script>
+<script src="donnees/doublons.js?v=20261128220410"></script>
+<script src="donnees/corrections.js?v=20261128220410"></script>
+<script src="donnees/organisation.js?v=20261128220410"></script>
+<script src="donnees/regions.js?v=20261128220410"></script>
+<script src="donnees/eaux.js?v=20261128220410"></script>
+<script src="donnees/traduction_fr.js?v=20261128220410"></script>
+<script src="donnees/lieux_fr.js?v=20261128220410"></script>
 <script>
 (function () {
   'use strict';
@@ -2142,17 +2142,40 @@
     let s = 1, tx = 0, ty = 0, g = null, lastTap = 0, idx = 0;
     const many = list && list.length > 1;
     const dots = wrap.querySelectorAll('.ph-dots i');
-    // Change de photo en la faisant glisser hors du cadre, puis la suivante arrive de l'autre côté
+    // Changer de photo comme un carrousel : la voisine (« fantôme ») suit le doigt, collée à la photo actuelle.
+    // Toutes les photos sont chargées d'avance, et la voisine reste affichée tant que la nouvelle n'est pas prête.
+    let ghost = null, busy = false;
+    if (many) {
+      list.forEach(u => { const p = new Image(); p.src = u; });
+      ghost = img.cloneNode(); ghost.removeAttribute('id'); ghost.alt = ''; ghost.removeAttribute('data-i');
+      ghost.style.cssText = 'position:absolute;left:0;top:0;pointer-events:none;visibility:hidden';
+      img.after(ghost);
+    }
+    const nb = (dir) => (idx + dir + list.length) % list.length;
+    const place = (dx, anim) => {   // photo actuelle décalée de dx, la voisine juste à côté
+      const W = wrap.clientWidth, tr = anim ? 'transform 0.22s ease' : 'none', dir = dx < 0 ? 1 : -1;
+      const j = nb(dir);
+      if (ghost.dataset.j !== String(j)) { ghost.src = list[j]; ghost.dataset.j = j; }
+      ghost.style.visibility = dx ? 'visible' : 'hidden';
+      img.style.transition = tr; img.style.transform = dx ? `translateX(${dx}px)` : '';
+      ghost.style.transition = tr; ghost.style.transform = `translateX(${dx + dir * W}px)`;
+    };
     const go = (dir) => {
       const W = wrap.clientWidth;
-      img.style.transition = 'transform 0.18s ease'; img.style.transform = `translateX(${-dir * W}px)`;
+      busy = true;
+      if (ghost.style.visibility !== 'visible') place(-dir * 1, false);   // voisine prête du bon côté
+      requestAnimationFrame(() => {
+        img.style.transition = ghost.style.transition = 'transform 0.22s ease';
+        img.style.transform = `translateX(${-dir * W}px)`; ghost.style.transform = 'translateX(0px)';
+      });
       setTimeout(() => {
-        idx = (idx + dir + list.length) % list.length;
-        img.src = list[idx]; img.dataset.i = idx;
+        idx = nb(dir);
         dots.forEach((d, i) => d.classList.toggle('on', i === idx));
-        img.style.transition = 'none'; img.style.transform = `translateX(${dir * W}px)`;
-        requestAnimationFrame(() => requestAnimationFrame(() => { img.style.transition = 'transform 0.18s ease'; img.style.transform = ''; }));
-      }, 180);
+        img.style.transition = 'none'; img.style.transform = '';
+        img.src = list[idx]; img.dataset.i = idx;
+        const done = () => { ghost.style.visibility = 'hidden'; ghost.style.transition = 'none'; busy = false; };
+        (img.decode ? img.decode() : Promise.resolve()).then(done, done);   // la voisine couvre tant que la photo n'est pas prête
+      }, 230);
     };
     const apply = (anim) => {
       img.style.transition = anim ? 'transform 0.2s ease' : 'none';
@@ -2190,7 +2213,7 @@
         const dx = ts[0].clientX - g.x0, dy = ts[0].clientY - g.y0;
         if (!g.moved && (Math.abs(dx) > 6 || Math.abs(dy) > 6)) { g.moved = true; g.side = many && s === 1 && Math.abs(dx) > Math.abs(dy); }
         if (s > 1) { tx = g.tx0 + dx; ty = g.ty0 + dy; clamp(); apply(false); e.preventDefault(); e.stopPropagation(); }
-        else if (g.side) { g.dx = dx; img.style.transition = 'none'; img.style.transform = `translateX(${dx}px)`; e.preventDefault(); e.stopPropagation(); }
+        else if (g.side && !busy) { g.dx = dx; place(dx, false); e.preventDefault(); e.stopPropagation(); }
       }
     }, { passive: false });
     wrap.addEventListener('touchend', (e) => {
@@ -2199,8 +2222,11 @@
       if (e.touches.length) return;
       const one = g; g = null;
       if (one.mode === 'one' && one.side) {   // glissement sur le côté : photo suivante ou précédente, sinon retour en place
+        if (busy) return;
         if (Math.abs(one.dx || 0) > 50) go(one.dx < 0 ? 1 : -1);
-        else { img.style.transition = 'transform 0.18s ease'; img.style.transform = ''; }
+        else if (one.dx) { place(one.dx, false); requestAnimationFrame(() => { const W = wrap.clientWidth, d = one.dx < 0 ? 1 : -1;
+          img.style.transition = ghost.style.transition = 'transform 0.18s ease'; img.style.transform = ''; ghost.style.transform = `translateX(${d * W}px)`;
+          setTimeout(() => { if (!busy) ghost.style.visibility = 'hidden'; }, 190); }); }
         return;
       }
       if (one.mode !== 'one' || one.moved) return;

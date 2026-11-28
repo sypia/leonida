@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Leonida">
-<meta name="leonida-version" content="20261128232622">
+<meta name="leonida-version" content="20261128233204">
 <title>Leonida · Carte GTA VI</title>
 <meta name="description" content="Carte interactive de Leonida : lieux, objets à collectionner, cash, véhicules et missions. Coche ta progression et retrouve-la sur tous tes appareils.">
 <!-- Aperçu quand on partage un lien (messageries, réseaux) -->
@@ -28,7 +28,7 @@
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<link rel="stylesheet" href="lib/ol.css?v=20261128232622">
+<link rel="stylesheet" href="lib/ol.css?v=20261128233204">
 <style>
   /* Polices des noms de lieux (licence SIL OFL, voir lib/polices) */
   @font-face { font-family: 'Oswald'; font-weight: 400; font-display: swap; src: url(lib/polices/oswald-latin-400-normal.woff2) format('woff2'); }
@@ -744,7 +744,7 @@
   </div>
   <div class="side-list" id="side-list"></div>
   <div class="side-list hidden" id="marks-list"></div>
-  <div class="side-foot"><button class="credits-btn sync-btn" id="sync-btn" title="Synchro entre tes appareils"><span class="sync-dot"></span>Synchro</button> <button class="credits-btn" id="credits-btn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg>Crédits</button><a class="beta" id="beta" href="https://github.com/sypia/leonida/commits/main" target="_blank" rel="noopener" title="Code source et liste des modifications sur GitHub">bêta 1.95 · 29.11.26</a></div>
+  <div class="side-foot"><button class="credits-btn sync-btn" id="sync-btn" title="Synchro entre tes appareils"><span class="sync-dot"></span>Synchro</button> <button class="credits-btn" id="credits-btn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg>Crédits</button><a class="beta" id="beta" href="https://github.com/sypia/leonida/commits/main" target="_blank" rel="noopener" title="Code source et liste des modifications sur GitHub">bêta 1.96 · 29.11.26</a></div>
 </div>
 <div class="panel side-toggle" id="side-toggle" title="Afficher / masquer le panneau" role="button" tabindex="0" aria-expanded="false">
   <svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg>
@@ -779,23 +779,23 @@
 
 <div class="panel status">Zoom <b id="z">–</b> · x <b id="cx">–</b> · y <b id="cy">–</b></div>
 
-<script src="lib/ol.js?v=20261128232622"></script>
-<script src="donnees/points_mapgenie.js?v=20261128232622"></script>
-<script src="lib/icones.js?v=20261128232622"></script>
-<script src="donnees/points_dexerto.js?v=20261128232622"></script>
-<script src="donnees/points_gtadb.js?v=20261128232622"></script>
-<script src="donnees/points_scoop.js?v=20261128232622"></script>
-<script src="donnees/niadb.js?v=20261128232622"></script>
-<script src="donnees/niadb_vehicules.js?v=20261128232622"></script>
-<script src="donnees/planques_argent.js?v=20261128232622"></script>
-<script src="donnees/doublons.js?v=20261128232622"></script>
-<script src="donnees/corrections.js?v=20261128232622"></script>
-<script src="donnees/photos_voisins.js?v=20261128232622"></script>
-<script src="donnees/organisation.js?v=20261128232622"></script>
-<script src="donnees/regions.js?v=20261128232622"></script>
-<script src="donnees/eaux.js?v=20261128232622"></script>
-<script src="donnees/traduction_fr.js?v=20261128232622"></script>
-<script src="donnees/lieux_fr.js?v=20261128232622"></script>
+<script src="lib/ol.js?v=20261128233204"></script>
+<script src="donnees/points_mapgenie.js?v=20261128233204"></script>
+<script src="lib/icones.js?v=20261128233204"></script>
+<script src="donnees/points_dexerto.js?v=20261128233204"></script>
+<script src="donnees/points_gtadb.js?v=20261128233204"></script>
+<script src="donnees/points_scoop.js?v=20261128233204"></script>
+<script src="donnees/niadb.js?v=20261128233204"></script>
+<script src="donnees/niadb_vehicules.js?v=20261128233204"></script>
+<script src="donnees/planques_argent.js?v=20261128233204"></script>
+<script src="donnees/doublons.js?v=20261128233204"></script>
+<script src="donnees/corrections.js?v=20261128233204"></script>
+<script src="donnees/photos_voisins.js?v=20261128233204"></script>
+<script src="donnees/organisation.js?v=20261128233204"></script>
+<script src="donnees/regions.js?v=20261128233204"></script>
+<script src="donnees/eaux.js?v=20261128233204"></script>
+<script src="donnees/traduction_fr.js?v=20261128233204"></script>
+<script src="donnees/lieux_fr.js?v=20261128233204"></script>
 <script>
 (function () {
   'use strict';
@@ -2102,7 +2102,7 @@
     const col = f.get('color');
     const imgs = (l.m || []).map(u => /^(https?:|photos\/)/.test(u) ? u : MEDIA + u);   // photos/ : images hébergées avec la carte
     selectedId = l.id; poiLayer.changed();
-    let h = '<button class="close" aria-label="Fermer"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
+    let h = '';   // pas de croix : la fiche se ferme en touchant n'importe où ailleurs (ou Échap, ou en glissant vers le bas)
     if (imgs.length) {
       // Téléphone : des points sur la photo à la place des vignettes, on glisse sur le côté pour changer
       const dots = isPhone() && imgs.length > 1 ? '<div class="ph-dots">' + imgs.map((u, i) => `<i class="${i ? '' : 'on'}"></i>`).join('') + '</div>' : '';
@@ -2133,7 +2133,7 @@
     cardEl.classList.remove('hidden');
     cardEl.scrollTop = 0;
     const body = cardEl.querySelector('.body'); if (body) body.scrollTop = 0;
-    cardEl.querySelector('.close').onclick = closePopup;
+    const cx = cardEl.querySelector('.close'); if (cx) cx.onclick = closePopup;
     const main = cardEl.querySelector('.ph');
     if (main) {
       // L'erreur de chargement peut survenir avant qu'on écoute : on vérifie aussi l'état actuel
@@ -2517,6 +2517,14 @@
     sheetEl.addEventListener('touchcancel', end);
   })();
 
+  // Toucher ailleurs que dans la fiche (menu, boutons, bandeaux) la referme. La carte a sa propre règle
+  // (un 2e clic sur le même lieu referme), les fenêtres et la visionneuse de photos ne comptent pas.
+  document.addEventListener('pointerdown', (e) => {
+    if (!popupFeature && !pinOpen) return;
+    const t = e.target;
+    if (!t.closest || t.closest('#popup, #sheet, #dialog, #viewer, .press-menu, .ol-viewport')) return;
+    closePopup();
+  }, true);
   function closePopup() {
     const wasOpen = popupFeature !== null;
     popupFeature = null;
@@ -3366,7 +3374,7 @@
     const p = f.get('pin'), kind = f.get('kind');
     const place = placeName(p);
     const title = p.txt ? `<h3 class="pin-txt">${esc(p.txt)}</h3>` : '<h3 class="pin-txt none">Épingle sans texte</h3>';
-    const head = (t) => `<button class="close" aria-label="Fermer"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="body noimg"><div class="cat-line"><span class="badge pin-b">${PIN_ICO}</span>${t}</div>`;
+    const head = (t) => `<div class="body noimg"><div class="cat-line"><span class="badge pin-b">${PIN_ICO}</span>${t}</div>`;
     if (state === 'edit') {
       return head(kind === 'draft' ? 'Nouvelle épingle' : 'Modifier l\'épingle') +
         `<textarea class="pin-text" maxlength="${PIN_MAX}" placeholder="Ton petit texte (facultatif)">${esc(p.txt)}</textarea>
@@ -3400,7 +3408,7 @@
     cardEl.classList.remove('hidden');
     cardEl.scrollTop = 0;
     popupEl.classList.toggle('pin-card', !phone);
-    cardEl.querySelector('.close').onclick = closePopup;
+    const cx = cardEl.querySelector('.close'); if (cx) cx.onclick = closePopup;
     pinLayer.changed();
     if (msg) { const el = cardEl.querySelector('.share-msg'); if (el) { el.textContent = msg; el._t = setTimeout(() => { el.textContent = ''; }, 4000); } }
 

@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Leonida">
-<meta name="leonida-version" content="20261128223459">
+<meta name="leonida-version" content="20261128223837">
 <title>Leonida · Carte GTA VI</title>
 <meta name="description" content="Carte interactive de Leonida : lieux, objets à collectionner, cash, véhicules et missions. Coche ta progression et retrouve-la sur tous tes appareils.">
 <!-- Aperçu quand on partage un lien (messageries, réseaux) -->
@@ -28,7 +28,7 @@
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<link rel="stylesheet" href="lib/ol.css?v=20261128223459">
+<link rel="stylesheet" href="lib/ol.css?v=20261128223837">
 <style>
   /* Polices des noms de lieux (licence SIL OFL, voir lib/polices) */
   @font-face { font-family: 'Oswald'; font-weight: 400; font-display: swap; src: url(lib/polices/oswald-latin-400-normal.woff2) format('woff2'); }
@@ -238,6 +238,12 @@
   .dialog .wel-chap .chip-b { flex: 1; min-width: 0; height: 34px; color: var(--text); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
   .dialog .actions.wel-actions { display: grid; grid-template-columns: 1fr 1fr; }
   .dialog .actions.wel-actions .primary { grid-column: 1 / -1; height: 42px; font-size: 14px; }
+  .dialog .sy-man button { width: 100%; height: 36px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(255, 255, 255, 0.06);
+    color: var(--text); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+  .dialog .sy-man button.sy-del { color: #ffb4b4; border-color: rgba(229, 72, 77, 0.5); }
+  .dialog .sy-man button.danger { background: #e5484d; border-color: #e5484d; color: #fff; }
+  .dialog .sy-man p { margin: 5px 2px 12px; font-size: 11.5px; line-height: 1.4; color: var(--muted); }
+  .dialog .sy-gone { padding: 8px 10px; border-radius: 8px; background: rgba(255, 209, 102, 0.12); color: #ffe3a3; font-size: 12.5px; }
   .dialog .actions button.danger { background: #e5484d; border-color: #e5484d; color: #fff; }
   .credits { margin-top: 8px; }
   .side-head strong { font-family: 'Bebas Neue', 'Arial Narrow', sans-serif; font-weight: 400; font-size: 26px; line-height: 1; letter-spacing: 1px; }
@@ -722,7 +728,7 @@
   </div>
   <div class="side-list" id="side-list"></div>
   <div class="side-list hidden" id="marks-list"></div>
-  <div class="side-foot"><button class="credits-btn sync-btn" id="sync-btn" title="Synchro entre tes appareils"><span class="sync-dot"></span>Synchro</button> <button class="credits-btn" id="credits-btn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg>Crédits</button><a class="beta" id="beta" href="https://github.com/sypia/leonida/commits/main" target="_blank" rel="noopener" title="Code source et liste des modifications sur GitHub">bêta 1.88 · 28.11.26</a></div>
+  <div class="side-foot"><button class="credits-btn sync-btn" id="sync-btn" title="Synchro entre tes appareils"><span class="sync-dot"></span>Synchro</button> <button class="credits-btn" id="credits-btn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg>Crédits</button><a class="beta" id="beta" href="https://github.com/sypia/leonida/commits/main" target="_blank" rel="noopener" title="Code source et liste des modifications sur GitHub">bêta 1.89 · 28.11.26</a></div>
 </div>
 <div class="panel side-toggle" id="side-toggle" title="Afficher / masquer le panneau" role="button" tabindex="0" aria-expanded="false">
   <svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg>
@@ -757,22 +763,22 @@
 
 <div class="panel status">Zoom <b id="z">–</b> · x <b id="cx">–</b> · y <b id="cy">–</b></div>
 
-<script src="lib/ol.js?v=20261128223459"></script>
-<script src="donnees/points_mapgenie.js?v=20261128223459"></script>
-<script src="lib/icones.js?v=20261128223459"></script>
-<script src="donnees/points_dexerto.js?v=20261128223459"></script>
-<script src="donnees/points_gtadb.js?v=20261128223459"></script>
-<script src="donnees/points_scoop.js?v=20261128223459"></script>
-<script src="donnees/niadb.js?v=20261128223459"></script>
-<script src="donnees/niadb_vehicules.js?v=20261128223459"></script>
-<script src="donnees/planques_argent.js?v=20261128223459"></script>
-<script src="donnees/doublons.js?v=20261128223459"></script>
-<script src="donnees/corrections.js?v=20261128223459"></script>
-<script src="donnees/organisation.js?v=20261128223459"></script>
-<script src="donnees/regions.js?v=20261128223459"></script>
-<script src="donnees/eaux.js?v=20261128223459"></script>
-<script src="donnees/traduction_fr.js?v=20261128223459"></script>
-<script src="donnees/lieux_fr.js?v=20261128223459"></script>
+<script src="lib/ol.js?v=20261128223837"></script>
+<script src="donnees/points_mapgenie.js?v=20261128223837"></script>
+<script src="lib/icones.js?v=20261128223837"></script>
+<script src="donnees/points_dexerto.js?v=20261128223837"></script>
+<script src="donnees/points_gtadb.js?v=20261128223837"></script>
+<script src="donnees/points_scoop.js?v=20261128223837"></script>
+<script src="donnees/niadb.js?v=20261128223837"></script>
+<script src="donnees/niadb_vehicules.js?v=20261128223837"></script>
+<script src="donnees/planques_argent.js?v=20261128223837"></script>
+<script src="donnees/doublons.js?v=20261128223837"></script>
+<script src="donnees/corrections.js?v=20261128223837"></script>
+<script src="donnees/organisation.js?v=20261128223837"></script>
+<script src="donnees/regions.js?v=20261128223837"></script>
+<script src="donnees/eaux.js?v=20261128223837"></script>
+<script src="donnees/traduction_fr.js?v=20261128223837"></script>
+<script src="donnees/lieux_fr.js?v=20261128223837"></script>
 <script>
 (function () {
   'use strict';
@@ -3719,6 +3725,10 @@
       const r = await fetch(SYNC_URL + '?id=' + id, { method: 'POST', cache: 'no-store',
         headers: { 'Content-Type': 'text/plain' },   // requête simple : pas d'aller-retour de vérification en plus
         body: JSON.stringify({ marks, pins, pinDel, chapter, chT, level: helpLevel, lvT }) });
+      if (r.status === 410) {   // supprimée depuis un autre appareil : on coupe la synchro ici
+        if (sync.code === code) { sync = { gone: 'La sauvegarde de ce code a été supprimée depuis un autre appareil. Ta progression est toujours ici ; crée un nouveau code pour resynchroniser.' }; saveSync(); setSyncState(''); }
+        syncBusy = false; return;
+      }
       if (!r.ok) throw new Error('http ' + r.status);
       const data = await r.json();
       if (sync.code === code) { applyRemote(data); sync.last = Date.now(); saveSync(); setSyncState('ok'); }
@@ -3773,6 +3783,7 @@
   function openSyncDialog() {
     if (!sync.code) {
       dialogBox.innerHTML = `<div class="sy-panel"><h3>Synchro entre tes appareils</h3>
+        ${sync.gone ? `<p class="sy-gone">${esc(sync.gone)}</p>` : ''}
         <p>Tes coches, favoris, épingles et ton chapitre restent les mêmes sur ton téléphone, ton ordi et tous tes navigateurs. Pas de compte ni de mot de passe : un code secret suffit.</p>
         <div class="actions" style="justify-content:flex-start;margin-top:4px"><button class="primary" id="sy-new">Créer mon code</button></div>
         <p class="sy-sep">Tu as déjà un code ?</p>
@@ -3780,6 +3791,7 @@
         <p class="sy-msg" aria-live="polite"></p>
         <div class="actions"><button id="sy-close">Fermer</button></div></div>`;
       dialogEl.classList.remove('hidden');
+      if (sync.gone) { delete sync.gone; saveSync(); }   // le message n'est montré qu'une fois
       document.getElementById('sy-new').onclick = () => startSync(newCode());
       const use = () => {
         const c = normCode(document.getElementById('sy-code').value);
@@ -3796,21 +3808,41 @@
         <p class="sy-st">${esc(syncStatusText())}</p>
         <p class="sy-warn">Garde ce code pour toi : avec lui, on peut voir et modifier ta progression.</p>
         <p class="sy-msg" aria-live="polite" style="color:var(--muted)"></p>
-        <div class="actions"><button id="sy-link">Envoyer le lien</button><button id="sy-off">Arrêter ici</button><button class="primary" id="sy-close">Fermer</button></div></div>`;
+        <div class="actions"><button id="sy-link">Envoyer le lien</button><button class="primary" id="sy-close">Fermer</button></div>
+        <p class="sy-sep">Gérer la synchro</p>
+        <div class="sy-man">
+          <button id="sy-off">Déconnecter cet appareil</button>
+          <p>Cet appareil ne se synchronise plus. Ta progression reste ici et sur le serveur ; tu peux te reconnecter avec ton code.</p>
+          <button id="sy-del" class="sy-del">Supprimer la sauvegarde</button>
+          <p>Efface ta progression du serveur et désactive ce code sur tous tes appareils. Ce qui est sur chaque appareil y reste.</p>
+        </div></div>`;
       dialogEl.classList.remove('hidden');
       loadQr().then(() => {
         const q = qrcode(0, 'M'); q.addData(syncLink()); q.make();
         const box = dialogBox.querySelector('.sy-qr'); if (box) box.innerHTML = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
       }).catch(() => { const box = dialogBox.querySelector('.sy-qr'); if (box) box.remove(); });
       document.getElementById('sy-link').onclick = () => shareLink(syncLink(), 'Ma synchro Leonida', dialogBox.querySelector('.sy-msg'));
+      // Deux temps : le premier toucher demande confirmation
+      const arm = (b, label) => {
+        if (b.classList.contains('danger')) return true;
+        b.classList.add('danger'); b.textContent = 'Toucher encore pour confirmer';
+        clearTimeout(b._t); b._t = setTimeout(() => { b.classList.remove('danger'); b.textContent = label; }, 4000);
+        return false;
+      };
       const off = document.getElementById('sy-off');
-      off.onclick = () => {
-        if (!off.classList.contains('danger')) {
-          off.classList.add('danger'); off.textContent = 'Confirmer ?';
-          clearTimeout(off._t); off._t = setTimeout(() => { off.classList.remove('danger'); off.textContent = 'Arrêter ici'; }, 4000);
-          return;
+      off.onclick = () => { if (arm(off, 'Déconnecter cet appareil')) { sync = {}; saveSync(); setSyncState(''); openSyncDialog(); } };
+      const del = document.getElementById('sy-del');
+      del.onclick = async () => {
+        if (!arm(del, 'Supprimer la sauvegarde')) return;
+        clearTimeout(del._t); del.disabled = true; del.textContent = 'Suppression…';
+        try {
+          const r = await fetch(SYNC_URL + '?id=' + await syncId(sync.code) + '&supprimer=1', { method: 'POST', cache: 'no-store', headers: { 'Content-Type': 'text/plain' }, body: '{}' });
+          if (!r.ok && r.status !== 410) throw new Error('http ' + r.status);
+          sync = { gone: 'La sauvegarde a été supprimée du serveur. Ta progression est toujours sur cet appareil.' }; saveSync(); setSyncState(''); openSyncDialog();
+        } catch (e) {
+          del.disabled = false; del.classList.remove('danger'); del.textContent = 'Supprimer la sauvegarde';
+          dialogBox.querySelector('.sy-msg').textContent = 'Le serveur ne répond pas : rien n\'a été supprimé. Réessaie plus tard.';
         }
-        sync = {}; saveSync(); setSyncState(''); openSyncDialog();
       };
     }
     document.getElementById('sy-close').onclick = closeDialog;

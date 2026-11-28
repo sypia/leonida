@@ -8,9 +8,9 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Leonida">
-<meta name="leonida-version" content="20261128195648">
+<meta name="leonida-version" content="20261128200659">
 <title>Leonida · Carte GTA VI</title>
-<link rel="stylesheet" href="lib/ol.css?v=20261128195648">
+<link rel="stylesheet" href="lib/ol.css?v=20261128200659">
 <style>
   /* Polices des noms de lieux (licence SIL OFL, voir lib/polices) */
   @font-face { font-family: 'Oswald'; font-weight: 400; font-display: swap; src: url(lib/polices/oswald-latin-400-normal.woff2) format('woff2'); }
@@ -315,6 +315,10 @@
   .mk .dot { width: 10px; height: 10px; border-radius: 50%; flex: none; margin-top: 4px; box-shadow: 0 0 0 1.5px rgba(0, 0, 0, 0.35); }
   .mk .t { font-size: 12.5px; line-height: 1.3; }
   .mk .s { font-size: 11px; color: var(--muted); margin-top: 1px; }
+  .mk-x { flex: none; align-self: center; margin-left: 6px; min-width: 26px; height: 26px; padding: 0 8px; border-radius: 13px; border: 0; cursor: pointer;
+    background: rgba(255, 255, 255, 0.08); color: var(--muted); font: inherit; font-size: 12px; font-weight: 800; white-space: nowrap; }
+  .mk-x:hover { background: rgba(255, 255, 255, 0.16); color: var(--text); }
+  .mk-x.arm { background: #e5484d; color: #fff; }
   .mk .badges { margin-left: auto; font-size: 12px; white-space: nowrap; }
   .mk .badges .f { color: #ffd166; } .mk .badges .d { color: #7ee2a8; } .mk .badges .o { color: #fff; }
   .res-head { padding: 8px 8px 4px; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
@@ -575,7 +579,7 @@
           <label class="chip"><input type="checkbox" data-show="pins"><span>Épingles</span></label>
           <label class="chip"><input type="checkbox" data-show="fav"><span>★ Favoris</span></label>
           <label class="chip"><input type="checkbox" data-show="todo"><span>◎ À visiter</span></label>
-          <label class="chip"><input type="checkbox" data-show="done"><span>✓ Visités</span></label>
+          <label class="chip"><input type="checkbox" data-show="done"><span>✓ Cochés</span></label>
         </div>
       </div>
     </details>
@@ -618,22 +622,22 @@
 
 <div class="panel status">Zoom <b id="z">–</b> · x <b id="cx">–</b> · y <b id="cy">–</b></div>
 
-<script src="lib/ol.js?v=20261128195648"></script>
-<script src="donnees/points_mapgenie.js?v=20261128195648"></script>
-<script src="lib/icones.js?v=20261128195648"></script>
-<script src="donnees/points_dexerto.js?v=20261128195648"></script>
-<script src="donnees/points_gtadb.js?v=20261128195648"></script>
-<script src="donnees/points_scoop.js?v=20261128195648"></script>
-<script src="donnees/niadb.js?v=20261128195648"></script>
-<script src="donnees/niadb_vehicules.js?v=20261128195648"></script>
-<script src="donnees/planques_argent.js?v=20261128195648"></script>
-<script src="donnees/doublons.js?v=20261128195648"></script>
-<script src="donnees/corrections.js?v=20261128195648"></script>
-<script src="donnees/organisation.js?v=20261128195648"></script>
-<script src="donnees/regions.js?v=20261128195648"></script>
-<script src="donnees/eaux.js?v=20261128195648"></script>
-<script src="donnees/traduction_fr.js?v=20261128195648"></script>
-<script src="donnees/lieux_fr.js?v=20261128195648"></script>
+<script src="lib/ol.js?v=20261128200659"></script>
+<script src="donnees/points_mapgenie.js?v=20261128200659"></script>
+<script src="lib/icones.js?v=20261128200659"></script>
+<script src="donnees/points_dexerto.js?v=20261128200659"></script>
+<script src="donnees/points_gtadb.js?v=20261128200659"></script>
+<script src="donnees/points_scoop.js?v=20261128200659"></script>
+<script src="donnees/niadb.js?v=20261128200659"></script>
+<script src="donnees/niadb_vehicules.js?v=20261128200659"></script>
+<script src="donnees/planques_argent.js?v=20261128200659"></script>
+<script src="donnees/doublons.js?v=20261128200659"></script>
+<script src="donnees/corrections.js?v=20261128200659"></script>
+<script src="donnees/organisation.js?v=20261128200659"></script>
+<script src="donnees/regions.js?v=20261128200659"></script>
+<script src="donnees/eaux.js?v=20261128200659"></script>
+<script src="donnees/traduction_fr.js?v=20261128200659"></script>
+<script src="donnees/lieux_fr.js?v=20261128200659"></script>
 <script>
 (function () {
   'use strict';
@@ -1047,6 +1051,15 @@
     if (!m.st) delete m.st;
     if (Object.keys(m).length) { m.t = Date.now(); marks[id] = m; } else delete marks[id];
     saveMarks();
+  }
+  // Mot de la coche selon la catégorie : on trouve un objet, on fait une mission ou une activité, on visite un lieu
+  const FOUND_GROUPS = new Set([27137, 27141, 27138, 27134, 27144, 27130]);   // collection, trésors, cartes, WAiNK, AHOL, véhicules
+  const DONE_GROUPS = new Set([990000, 27123, 27136, 27129, 27140]);           // histoire, activités, courses, braquages, opérations
+  function doneWord(catId) {
+    const c = catById[catId];
+    if (!c) return 'Visité';
+    if (c.id === 990301 || FOUND_GROUPS.has(c.group_id)) return 'Trouvé';
+    return DONE_GROUPS.has(c.group_id) ? 'Fait' : 'Visité';
   }
   const hasMark = (id, kind) => kind === 'fav' ? !!markOf(id).fav : markOf(id).st === kind;
 
@@ -1891,7 +1904,7 @@
       <div class="marks">
         <button data-mark="fav" class="${hasMark(l.id, 'fav') ? 'on' : ''}">★ Favori</button>
         <button data-mark="todo" class="${hasMark(l.id, 'todo') ? 'on' : ''}">◎ À visiter</button>
-        <button data-mark="done" class="${hasMark(l.id, 'done') ? 'on' : ''}">✓ Visité</button>
+        <button data-mark="done" class="${hasMark(l.id, 'done') ? 'on' : ''}">✓ ${doneWord(l.c)}</button>
       </div>
       <button class="share-place" data-share="${l.id}">↗ Partager ce lieu</button>
       <div class="share-msg" aria-live="polite"></div>
@@ -2319,11 +2332,11 @@
 
   // --- Onglets et liste des lieux marqués ---
   const marksListEl = document.getElementById('marks-list');
-  const MODE_TITLES = { fav: 'Tes <b>favoris</b>', todo: 'Tes lieux <b>à visiter</b>', done: 'Tes lieux <b>visités</b>', pins: 'Tes <b>épingles</b>' };
+  const MODE_TITLES = { fav: 'Tes <b>favoris</b>', todo: 'Tes lieux <b>à visiter</b>', done: 'Ce que tu as <b>coché</b>', pins: 'Tes <b>épingles</b>' };
   const MODE_EMPTY = {
     fav: 'Aucun favori pour l\'instant. Clique sur un point de la carte puis sur « ★ Favori ».',
     todo: 'Aucun lieu à visiter pour l\'instant. Clique sur un point puis sur « ◎ À visiter ».',
-    done: 'Aucun lieu visité pour l\'instant. Clique sur un point puis sur « ✓ Visité ».',
+    done: 'Rien de coché pour l\'instant. Clique sur un point puis sur « ✓ Trouvé », « ✓ Fait » ou « ✓ Visité ».',
     pins: 'Aucune épingle pour l\'instant. Fais un appui long sur la carte (ou un clic droit) pour en poser une.'
   };
   const byId = {};
@@ -2360,9 +2373,24 @@
       const b = (m.fav ? '<span class="f">★</span>' : '') + (m.st === 'todo' ? ' <span class="o">◎</span>' : '') + (m.st === 'done' ? ' <span class="d">✓</span>' : '');
       return `<div class="mk" data-id="${id}">${badgeHtml(f.get('color'), f.get('icon'))}
         <div><div class="t">${esc(l.t)}</div><div class="s">${esc(c.title)} · ${esc(regionById[l.r] || '')}</div></div>
-        <span class="badges">${b}</span></div>`;
+        <span class="badges">${b}</span>${mode === 'done' ? `<button class="mk-x" data-unmark="${id}" title="Décocher">✕</button>` : ''}</div>`;
     }).join('');
   }
+  // Décocher depuis la liste : un premier toucher arme la croix (« Décocher ? »), un second confirme.
+  marksListEl.addEventListener('click', (e) => {
+    const x = e.target.closest('[data-unmark]');
+    if (!x) return;
+    e.stopPropagation();
+    if (!x.classList.contains('arm')) {
+      marksListEl.querySelectorAll('.mk-x.arm').forEach(o => { o.classList.remove('arm'); o.textContent = '✕'; });
+      x.classList.add('arm'); x.textContent = 'Décocher ?';
+      clearTimeout(x._t); x._t = setTimeout(() => { x.classList.remove('arm'); x.textContent = '✕'; }, 3000);
+      return;
+    }
+    const id = x.dataset.unmark;
+    if (hasMark(id, 'done')) setMark(id, 'done');
+    poiLayer.changed(); updateCounts(); refreshPoints(); renderMarksList();
+  }, true);
   // Aller à un lieu : centre la carte, zoome si besoin et ouvre la fiche.
   // Si sa catégorie était masquée, on la ré-affiche pour que le point soit visible.
   // Liste des catégories reconstruite (après le tri par prix)
@@ -2828,7 +2856,7 @@
 
   // Export / import des marques (sauvegarde dans un fichier)
   document.getElementById('marks-export').onclick = () => {
-    const data = { app: 'leonida-carte', version: 1, exported: new Date().toISOString(), marks, pins };
+    const data = { app: 'leonida-carte', version: 1, exported: new Date().toISOString(), marks, pins, chapter };
     const blob = new Blob([JSON.stringify(data, null, 1)], { type: 'application/json' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
@@ -2855,8 +2883,13 @@
         if (!marks[id] || (m.t || 0) >= (cur.t || 0)) { marks[id] = m; n++; }
       }
       const k = inPins ? mergePins(inPins) : 0;
-      saveMarks(); refreshPoints(); poiLayer.changed(); refreshPins();
-      alertMsg(n + ' lieu(x) et ' + k + ' épingle(s) importé(s).');
+      // Chapitre : on garde le plus avancé des deux (l'histoire ne fait qu'avancer)
+      const ch = data && Number.isInteger(data.chapter) && data.chapter >= 1 && data.chapter <= 5 ? data.chapter : 0;
+      const chUp = ch > chapter;
+      if (chUp) { chapter = ch; try { localStorage.setItem(CHAP_KEY, String(chapter)); } catch (er) {} applyChapter(); }
+      saveMarks(); refreshPoints(); poiLayer.changed(); refreshPins(); updateCounts();
+      if (mode !== 'all') renderMarksList();
+      alertMsg(n + ' lieu(x) et ' + k + ' épingle(s) importé(s)' + (chUp ? ', chapitre ' + chapter : '') + '.');
     } catch (err) {
       alertMsg('Ce fichier n\'est pas un export de marques valide.');
     }
@@ -2900,10 +2933,10 @@
     const nF = sh.fav.length, nT = sh.todo.length, nD = sh.done.length;
     if (!nF && !nT && !nD) { setHash(''); return; }
     dialogBox.innerHTML = `<h3>Lieux partagés par un ami</h3>
-      <p>Ce lien contient ${nF} favori(s), ${nT} lieu(x) à visiter et ${nD} lieu(x) visité(s). Que veux-tu ajouter à ta carte ?</p>
+      <p>Ce lien contient ${nF} favori(s), ${nT} lieu(x) à visiter et ${nD} lieu(x) coché(s). Que veux-tu ajouter à ta carte ?</p>
       <label><input type="checkbox" id="sh-f" ${nF ? 'checked' : 'disabled'}> Ses favoris → mes favoris (${nF})</label>
       <label><input type="checkbox" id="sh-t" ${nT ? 'checked' : 'disabled'}> Ses lieux à visiter → mes lieux à visiter (${nT})</label>
-      <label><input type="checkbox" id="sh-d" ${nD ? '' : 'disabled'}> Ses lieux visités → mes lieux à visiter (${nD})</label>
+      <label><input type="checkbox" id="sh-d" ${nD ? '' : 'disabled'}> Ses lieux cochés → mes lieux à visiter (${nD})</label>
       <p style="margin-top:10px;font-size:12px;color:var(--muted)">Tes propres marques ne sont jamais remplacées.</p>
       <div class="actions"><button id="sh-no">Ignorer</button><button class="primary" id="sh-yes">Ajouter</button></div>`;
     dialogEl.classList.remove('hidden');

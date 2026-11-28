@@ -8,9 +8,9 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Leonida">
-<meta name="leonida-version" content="20261128203520">
+<meta name="leonida-version" content="20261128204034">
 <title>Leonida · Carte GTA VI</title>
-<link rel="stylesheet" href="lib/ol.css?v=20261128203520">
+<link rel="stylesheet" href="lib/ol.css?v=20261128204034">
 <style>
   /* Polices des noms de lieux (licence SIL OFL, voir lib/polices) */
   @font-face { font-family: 'Oswald'; font-weight: 400; font-display: swap; src: url(lib/polices/oswald-latin-400-normal.woff2) format('woff2'); }
@@ -135,6 +135,8 @@
   .credits-btn svg { width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 2.2; stroke-linecap: round; }
   .credits-btn[aria-expanded="true"] { color: var(--text); background: rgba(255, 255, 255, 0.08); }
   .side-foot .credits-btn { vertical-align: top; }
+  .side-foot .beta { float: right; line-height: 26px; font-size: 10.5px; color: var(--muted); white-space: nowrap; }
+  .side-foot .beta:hover { color: var(--text); text-decoration: underline; }
   .sync-dot { width: 7px; height: 7px; border-radius: 50%; background: rgba(255, 255, 255, 0.3); }
   .sync-btn[data-st="ok"] .sync-dot { background: #2fbf71; }
   .sync-btn[data-st="busy"] .sync-dot { background: #ffd166; }
@@ -626,7 +628,7 @@
   </div>
   <div class="side-list" id="side-list"></div>
   <div class="side-list hidden" id="marks-list"></div>
-  <div class="side-foot"><button class="credits-btn sync-btn" id="sync-btn" title="Synchro entre tes appareils"><span class="sync-dot"></span>Synchro</button> <button class="credits-btn" id="credits-btn" aria-expanded="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg>Crédits</button><div class="credits hidden" id="credits">Fond de carte et bâtiments : <a href="https://map.gtadb.org" target="_blank" rel="noopener">gtadb.org</a> et contributeurs (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, bâtiments filtrés et classés) · Points et zones : Map Genie, Dexerto et MapMaster (conteneurs Scoop) · Planques d'argent et autres estimations de butin : guides de joueurs (<a href="https://vicepulse.org/gta-6/money/hidden-cash" target="_blank" rel="noopener">VicePulse</a>, <a href="https://bloxodes.com/wiki/gta-6/robberies" target="_blank" rel="noopener">Bloxodes</a>, GTA BOOM, Beebom et autres) · Planques, garages, repaires, coiffeurs et performances des véhicules : <a href="https://meowdb.com/gta6" target="_blank" rel="noopener">NiaDB</a> (quelques performances : <a href="https://playday.one/2026/11/18/every-car-in-gta-6/" target="_blank" rel="noopener">playday.one</a>) · Polices Oswald et Montserrat (SIL OFL) · QR code : qrcode-generator de Kazuhiko Arase (MIT) · <a href="https://openlayers.org" target="_blank" rel="noopener">OpenLayers</a></div></div>
+  <div class="side-foot"><button class="credits-btn sync-btn" id="sync-btn" title="Synchro entre tes appareils"><span class="sync-dot"></span>Synchro</button> <button class="credits-btn" id="credits-btn" aria-expanded="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg>Crédits</button><a class="beta" id="beta" href="https://github.com/sypia/leonida/commits/main" target="_blank" rel="noopener" title="Code source et liste des modifications sur GitHub">bêta 1.76 · 28.11.26</a><div class="credits hidden" id="credits">Fond de carte et bâtiments : <a href="https://map.gtadb.org" target="_blank" rel="noopener">gtadb.org</a> et contributeurs (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, bâtiments filtrés et classés) · Points et zones : Map Genie, Dexerto et MapMaster (conteneurs Scoop) · Planques d'argent et autres estimations de butin : guides de joueurs (<a href="https://vicepulse.org/gta-6/money/hidden-cash" target="_blank" rel="noopener">VicePulse</a>, <a href="https://bloxodes.com/wiki/gta-6/robberies" target="_blank" rel="noopener">Bloxodes</a>, GTA BOOM, Beebom et autres) · Planques, garages, repaires, coiffeurs et performances des véhicules : <a href="https://meowdb.com/gta6" target="_blank" rel="noopener">NiaDB</a> (quelques performances : <a href="https://playday.one/2026/11/18/every-car-in-gta-6/" target="_blank" rel="noopener">playday.one</a>) · Polices Oswald et Montserrat (SIL OFL) · QR code : qrcode-generator de Kazuhiko Arase (MIT) · <a href="https://openlayers.org" target="_blank" rel="noopener">OpenLayers</a></div></div>
 </div>
 <div class="panel side-toggle" id="side-toggle" title="Afficher / masquer le panneau" role="button" tabindex="0" aria-expanded="false">
   <svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg>
@@ -641,22 +643,22 @@
 
 <div class="panel status">Zoom <b id="z">–</b> · x <b id="cx">–</b> · y <b id="cy">–</b></div>
 
-<script src="lib/ol.js?v=20261128203520"></script>
-<script src="donnees/points_mapgenie.js?v=20261128203520"></script>
-<script src="lib/icones.js?v=20261128203520"></script>
-<script src="donnees/points_dexerto.js?v=20261128203520"></script>
-<script src="donnees/points_gtadb.js?v=20261128203520"></script>
-<script src="donnees/points_scoop.js?v=20261128203520"></script>
-<script src="donnees/niadb.js?v=20261128203520"></script>
-<script src="donnees/niadb_vehicules.js?v=20261128203520"></script>
-<script src="donnees/planques_argent.js?v=20261128203520"></script>
-<script src="donnees/doublons.js?v=20261128203520"></script>
-<script src="donnees/corrections.js?v=20261128203520"></script>
-<script src="donnees/organisation.js?v=20261128203520"></script>
-<script src="donnees/regions.js?v=20261128203520"></script>
-<script src="donnees/eaux.js?v=20261128203520"></script>
-<script src="donnees/traduction_fr.js?v=20261128203520"></script>
-<script src="donnees/lieux_fr.js?v=20261128203520"></script>
+<script src="lib/ol.js?v=20261128204034"></script>
+<script src="donnees/points_mapgenie.js?v=20261128204034"></script>
+<script src="lib/icones.js?v=20261128204034"></script>
+<script src="donnees/points_dexerto.js?v=20261128204034"></script>
+<script src="donnees/points_gtadb.js?v=20261128204034"></script>
+<script src="donnees/points_scoop.js?v=20261128204034"></script>
+<script src="donnees/niadb.js?v=20261128204034"></script>
+<script src="donnees/niadb_vehicules.js?v=20261128204034"></script>
+<script src="donnees/planques_argent.js?v=20261128204034"></script>
+<script src="donnees/doublons.js?v=20261128204034"></script>
+<script src="donnees/corrections.js?v=20261128204034"></script>
+<script src="donnees/organisation.js?v=20261128204034"></script>
+<script src="donnees/regions.js?v=20261128204034"></script>
+<script src="donnees/eaux.js?v=20261128204034"></script>
+<script src="donnees/traduction_fr.js?v=20261128204034"></script>
+<script src="donnees/lieux_fr.js?v=20261128204034"></script>
 <script>
 (function () {
   'use strict';

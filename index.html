@@ -8,9 +8,9 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Leonida">
-<meta name="leonida-version" content="20261128201602">
+<meta name="leonida-version" content="20261128202136">
 <title>Leonida · Carte GTA VI</title>
-<link rel="stylesheet" href="lib/ol.css?v=20261128201602">
+<link rel="stylesheet" href="lib/ol.css?v=20261128202136">
 <style>
   /* Polices des noms de lieux (licence SIL OFL, voir lib/polices) */
   @font-face { font-family: 'Oswald'; font-weight: 400; font-display: swap; src: url(lib/polices/oswald-latin-400-normal.woff2) format('woff2'); }
@@ -639,22 +639,22 @@
 
 <div class="panel status">Zoom <b id="z">–</b> · x <b id="cx">–</b> · y <b id="cy">–</b></div>
 
-<script src="lib/ol.js?v=20261128201602"></script>
-<script src="donnees/points_mapgenie.js?v=20261128201602"></script>
-<script src="lib/icones.js?v=20261128201602"></script>
-<script src="donnees/points_dexerto.js?v=20261128201602"></script>
-<script src="donnees/points_gtadb.js?v=20261128201602"></script>
-<script src="donnees/points_scoop.js?v=20261128201602"></script>
-<script src="donnees/niadb.js?v=20261128201602"></script>
-<script src="donnees/niadb_vehicules.js?v=20261128201602"></script>
-<script src="donnees/planques_argent.js?v=20261128201602"></script>
-<script src="donnees/doublons.js?v=20261128201602"></script>
-<script src="donnees/corrections.js?v=20261128201602"></script>
-<script src="donnees/organisation.js?v=20261128201602"></script>
-<script src="donnees/regions.js?v=20261128201602"></script>
-<script src="donnees/eaux.js?v=20261128201602"></script>
-<script src="donnees/traduction_fr.js?v=20261128201602"></script>
-<script src="donnees/lieux_fr.js?v=20261128201602"></script>
+<script src="lib/ol.js?v=20261128202136"></script>
+<script src="donnees/points_mapgenie.js?v=20261128202136"></script>
+<script src="lib/icones.js?v=20261128202136"></script>
+<script src="donnees/points_dexerto.js?v=20261128202136"></script>
+<script src="donnees/points_gtadb.js?v=20261128202136"></script>
+<script src="donnees/points_scoop.js?v=20261128202136"></script>
+<script src="donnees/niadb.js?v=20261128202136"></script>
+<script src="donnees/niadb_vehicules.js?v=20261128202136"></script>
+<script src="donnees/planques_argent.js?v=20261128202136"></script>
+<script src="donnees/doublons.js?v=20261128202136"></script>
+<script src="donnees/corrections.js?v=20261128202136"></script>
+<script src="donnees/organisation.js?v=20261128202136"></script>
+<script src="donnees/regions.js?v=20261128202136"></script>
+<script src="donnees/eaux.js?v=20261128202136"></script>
+<script src="donnees/traduction_fr.js?v=20261128202136"></script>
+<script src="donnees/lieux_fr.js?v=20261128202136"></script>
 <script>
 (function () {
   'use strict';
@@ -3461,16 +3461,16 @@
     const min = Math.round((Date.now() - sync.last) / 60000);
     return 'Dernière synchro : ' + (min < 1 ? 'à l\'instant' : 'il y a ' + min + ' min') + '.';
   }
-  const fmtCode = (c) => c.match(/.{1,4}/g).join('-');
+  const fmtCode = (c) => c.match(/.{1,3}/g).join('-');
   function normCode(t) {
     const c = String(t || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
-    return c.length === 12 && [...c].every(ch => SY_ABC.includes(ch)) ? c : null;
+    return c.length === 6 && [...c].every(ch => SY_ABC.includes(ch)) ? c : null;
   }
   function newCode() {
     let c = '';
-    while (c.length < 12) {
-      const b = crypto.getRandomValues(new Uint8Array(16));
-      for (const x of b) if (x < 248 && c.length < 12) c += SY_ABC[x % 31];
+    while (c.length < 6) {
+      const b = crypto.getRandomValues(new Uint8Array(12));
+      for (const x of b) if (x < 248 && c.length < 6) c += SY_ABC[x % 31];
     }
     return c;
   }
@@ -3549,14 +3549,14 @@
         <p>Tes coches, favoris, épingles et ton chapitre restent les mêmes sur ton téléphone, ton ordi et tous tes navigateurs. Pas de compte ni de mot de passe : un code secret suffit.</p>
         <div class="actions" style="justify-content:flex-start;margin-top:4px"><button class="primary" id="sy-new">Créer mon code</button></div>
         <p class="sy-sep">Tu as déjà un code ?</p>
-        <div class="sy-in"><input id="sy-code" placeholder="XXXX-XXXX-XXXX" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="16"><button id="sy-use">Utiliser</button></div>
+        <div class="sy-in"><input id="sy-code" placeholder="XXX-XXX" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="8"><button id="sy-use">Utiliser</button></div>
         <p class="sy-msg" aria-live="polite"></p>
         <div class="actions"><button id="sy-close">Fermer</button></div></div>`;
       dialogEl.classList.remove('hidden');
       document.getElementById('sy-new').onclick = () => startSync(newCode());
       const use = () => {
         const c = normCode(document.getElementById('sy-code').value);
-        if (!c) { dialogBox.querySelector('.sy-msg').textContent = 'Ce code n\'est pas valide : 12 lettres et chiffres, comme ABCD-EFGH-2345.'; return; }
+        if (!c) { dialogBox.querySelector('.sy-msg').textContent = 'Ce code n\'est pas valide : 6 lettres et chiffres, comme K7P-3QX.'; return; }
         startSync(c);
       };
       document.getElementById('sy-use').onclick = use;

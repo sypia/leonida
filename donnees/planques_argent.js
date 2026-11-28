@@ -141,6 +141,10 @@
     more(id, ['**Other Estimate:** ' + v + ' (Bloxodes)', ecart, BX]);
   });
   more(1091982, ['**Codes:** coffre 9256 (affiché sur la fiche du lieu dans la carte du jeu, selon Bloxodes)']);
+  // Codes fixes de l'histoire (Beebom, repris par Roonby). Les coffres des magasins et des banques, eux, changent de code à chaque braquage.
+  more(1090290, ["**Codes:** box de Brian : 7700 (selon Beebom et Roonby)"]);
+  more(1090294, ["**Codes:** coffre du garage : 7777 (selon Beebom et Roonby ; signalé par des joueurs)",
+    "**Tips:** Les coffres des magasins et des banques changent de code à chaque braquage : cherche un papier près du coffre ou menace un employé."]);
   more(1091987, ["_Détail selon Beebom : 1 300 $ dans la bouche d'aération (voir la planque du perroquet), 900 $ et des objets dans le coffre de l'arrière-salle, 100 $ dans la caisse._", BEE]);
 
   // --- Opérations de gangs : deuxième avis de Bloxodes ---

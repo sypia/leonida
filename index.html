@@ -8,9 +8,9 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Leonida">
-<meta name="leonida-version" content="20261128200659">
+<meta name="leonida-version" content="20261128201602">
 <title>Leonida · Carte GTA VI</title>
-<link rel="stylesheet" href="lib/ol.css?v=20261128200659">
+<link rel="stylesheet" href="lib/ol.css?v=20261128201602">
 <style>
   /* Polices des noms de lieux (licence SIL OFL, voir lib/polices) */
   @font-face { font-family: 'Oswald'; font-weight: 400; font-display: swap; src: url(lib/polices/oswald-latin-400-normal.woff2) format('woff2'); }
@@ -134,6 +134,23 @@
     background: transparent; color: var(--muted); font: inherit; font-size: 11px; cursor: pointer; }
   .credits-btn svg { width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 2.2; stroke-linecap: round; }
   .credits-btn[aria-expanded="true"] { color: var(--text); background: rgba(255, 255, 255, 0.08); }
+  .side-foot .credits-btn { vertical-align: top; }
+  .sync-dot { width: 7px; height: 7px; border-radius: 50%; background: rgba(255, 255, 255, 0.3); }
+  .sync-btn[data-st="ok"] .sync-dot { background: #2fbf71; }
+  .sync-btn[data-st="busy"] .sync-dot { background: #ffd166; }
+  .sync-btn[data-st="err"] .sync-dot { background: #e5484d; }
+  .sy-code { display: block; margin: 4px 0 12px; font: 800 22px/1.2 ui-monospace, Menlo, monospace; letter-spacing: 2px; text-align: center; color: #fff; user-select: all; -webkit-user-select: all; }
+  .sy-qr { display: grid; place-items: center; margin: 0 auto 12px; width: 180px; height: 180px; padding: 8px; background: #fff; border-radius: 10px; }
+  .sy-qr svg { width: 100%; height: 100%; }
+  .sy-in { display: flex; gap: 8px; }
+  .sy-in input { flex: 1; min-width: 0; height: 38px; padding: 0 10px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.18); background: rgba(0, 0, 0, 0.25); color: var(--text);
+    font: 700 16px ui-monospace, Menlo, monospace; letter-spacing: 1px; text-transform: uppercase; }
+  .sy-in button { height: 38px; padding: 0 14px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(255, 255, 255, 0.06); color: var(--text); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+  .dialog .sy-st { font-size: 12px; color: var(--muted); }
+  .dialog .sy-msg { min-height: 18px; margin: 8px 0 0; font-size: 12px; color: #ffb4b4; }
+  .dialog .sy-warn { font-size: 12px; color: var(--muted); }
+  .dialog .sy-sep { margin: 18px 0 8px; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, 0.08); font-weight: 700; }
+  .dialog .actions button.danger { background: #e5484d; border-color: #e5484d; color: #fff; }
   .credits { margin-top: 8px; }
   .side-head strong { font-size: 15px; letter-spacing: 0.02em; }
   .side-head .sub { color: var(--muted); font-size: 11px; margin-top: 1px; }
@@ -607,7 +624,7 @@
   </div>
   <div class="side-list" id="side-list"></div>
   <div class="side-list hidden" id="marks-list"></div>
-  <div class="side-foot"><button class="credits-btn" id="credits-btn" aria-expanded="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg>Crédits</button><div class="credits hidden" id="credits">Fond de carte et bâtiments : <a href="https://map.gtadb.org" target="_blank" rel="noopener">gtadb.org</a> et contributeurs (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, bâtiments filtrés et classés) · Points et zones : Map Genie, Dexerto et MapMaster (conteneurs Scoop) · Planques d'argent et autres estimations de butin : guides de joueurs (<a href="https://vicepulse.org/gta-6/money/hidden-cash" target="_blank" rel="noopener">VicePulse</a>, <a href="https://bloxodes.com/wiki/gta-6/robberies" target="_blank" rel="noopener">Bloxodes</a>, GTA BOOM, Beebom et autres) · Planques, garages, repaires, coiffeurs et performances des véhicules : <a href="https://meowdb.com/gta6" target="_blank" rel="noopener">NiaDB</a> (quelques performances : <a href="https://playday.one/2026/11/18/every-car-in-gta-6/" target="_blank" rel="noopener">playday.one</a>) · Polices Oswald et Montserrat (SIL OFL) · <a href="https://openlayers.org" target="_blank" rel="noopener">OpenLayers</a></div></div>
+  <div class="side-foot"><button class="credits-btn sync-btn" id="sync-btn" title="Synchro entre tes appareils"><span class="sync-dot"></span>Synchro</button> <button class="credits-btn" id="credits-btn" aria-expanded="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg>Crédits</button><div class="credits hidden" id="credits">Fond de carte et bâtiments : <a href="https://map.gtadb.org" target="_blank" rel="noopener">gtadb.org</a> et contributeurs (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, bâtiments filtrés et classés) · Points et zones : Map Genie, Dexerto et MapMaster (conteneurs Scoop) · Planques d'argent et autres estimations de butin : guides de joueurs (<a href="https://vicepulse.org/gta-6/money/hidden-cash" target="_blank" rel="noopener">VicePulse</a>, <a href="https://bloxodes.com/wiki/gta-6/robberies" target="_blank" rel="noopener">Bloxodes</a>, GTA BOOM, Beebom et autres) · Planques, garages, repaires, coiffeurs et performances des véhicules : <a href="https://meowdb.com/gta6" target="_blank" rel="noopener">NiaDB</a> (quelques performances : <a href="https://playday.one/2026/11/18/every-car-in-gta-6/" target="_blank" rel="noopener">playday.one</a>) · Polices Oswald et Montserrat (SIL OFL) · QR code : qrcode-generator de Kazuhiko Arase (MIT) · <a href="https://openlayers.org" target="_blank" rel="noopener">OpenLayers</a></div></div>
 </div>
 <div class="panel side-toggle" id="side-toggle" title="Afficher / masquer le panneau" role="button" tabindex="0" aria-expanded="false">
   <svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg>
@@ -622,22 +639,22 @@
 
 <div class="panel status">Zoom <b id="z">–</b> · x <b id="cx">–</b> · y <b id="cy">–</b></div>
 
-<script src="lib/ol.js?v=20261128200659"></script>
-<script src="donnees/points_mapgenie.js?v=20261128200659"></script>
-<script src="lib/icones.js?v=20261128200659"></script>
-<script src="donnees/points_dexerto.js?v=20261128200659"></script>
-<script src="donnees/points_gtadb.js?v=20261128200659"></script>
-<script src="donnees/points_scoop.js?v=20261128200659"></script>
-<script src="donnees/niadb.js?v=20261128200659"></script>
-<script src="donnees/niadb_vehicules.js?v=20261128200659"></script>
-<script src="donnees/planques_argent.js?v=20261128200659"></script>
-<script src="donnees/doublons.js?v=20261128200659"></script>
-<script src="donnees/corrections.js?v=20261128200659"></script>
-<script src="donnees/organisation.js?v=20261128200659"></script>
-<script src="donnees/regions.js?v=20261128200659"></script>
-<script src="donnees/eaux.js?v=20261128200659"></script>
-<script src="donnees/traduction_fr.js?v=20261128200659"></script>
-<script src="donnees/lieux_fr.js?v=20261128200659"></script>
+<script src="lib/ol.js?v=20261128201602"></script>
+<script src="donnees/points_mapgenie.js?v=20261128201602"></script>
+<script src="lib/icones.js?v=20261128201602"></script>
+<script src="donnees/points_dexerto.js?v=20261128201602"></script>
+<script src="donnees/points_gtadb.js?v=20261128201602"></script>
+<script src="donnees/points_scoop.js?v=20261128201602"></script>
+<script src="donnees/niadb.js?v=20261128201602"></script>
+<script src="donnees/niadb_vehicules.js?v=20261128201602"></script>
+<script src="donnees/planques_argent.js?v=20261128201602"></script>
+<script src="donnees/doublons.js?v=20261128201602"></script>
+<script src="donnees/corrections.js?v=20261128201602"></script>
+<script src="donnees/organisation.js?v=20261128201602"></script>
+<script src="donnees/regions.js?v=20261128201602"></script>
+<script src="donnees/eaux.js?v=20261128201602"></script>
+<script src="donnees/traduction_fr.js?v=20261128201602"></script>
+<script src="donnees/lieux_fr.js?v=20261128201602"></script>
 <script>
 (function () {
   'use strict';
@@ -1041,7 +1058,7 @@
   const MARKS_KEY = 'leonida.marques.v1';
   let marks = {};
   try { marks = JSON.parse(localStorage.getItem(MARKS_KEY) || '{}') || {}; } catch (e) { marks = {}; }
-  const saveMarks = () => { try { localStorage.setItem(MARKS_KEY, JSON.stringify(marks)); } catch (e) {} };
+  const saveMarks = () => { try { localStorage.setItem(MARKS_KEY, JSON.stringify(marks)); } catch (e) {} syncSoon(); };
   const markOf = (id) => marks[id] || {};
   function setMark(id, kind) {
     const m = Object.assign({}, markOf(id));
@@ -1079,6 +1096,11 @@
   const CHAP_KEY = 'leonida.chapitre.v1';
   let chapter = 0;   // 0 = pas indiqué
   try { const c = +localStorage.getItem(CHAP_KEY); if (c >= 1 && c <= 5) chapter = c; } catch (e) {}
+  // Date du dernier changement de chapitre (pour la synchro : le plus récent gagne)
+  const CHT_KEY = 'leonida.chapitre-t.v1';
+  let chT = 0;
+  try { chT = +localStorage.getItem(CHT_KEY) || 0; } catch (e) {}
+  function saveChapter() { chT = Date.now(); try { localStorage.setItem(CHAP_KEY, String(chapter)); localStorage.setItem(CHT_KEY, String(chT)); } catch (e) {} syncSoon(); }
   const chapCache = {};
   // Chapitre d'un lieu, s'il est connu : « **Chapter:** 3 » (NiaDB) ou « Chapter 2 main mission » (Dexerto)
   function chapterOf(l) {
@@ -2886,7 +2908,7 @@
       // Chapitre : on garde le plus avancé des deux (l'histoire ne fait qu'avancer)
       const ch = data && Number.isInteger(data.chapter) && data.chapter >= 1 && data.chapter <= 5 ? data.chapter : 0;
       const chUp = ch > chapter;
-      if (chUp) { chapter = ch; try { localStorage.setItem(CHAP_KEY, String(chapter)); } catch (er) {} applyChapter(); }
+      if (chUp) { chapter = ch; saveChapter(); applyChapter(); }
       saveMarks(); refreshPoints(); poiLayer.changed(); refreshPins(); updateCounts();
       if (mode !== 'all') renderMarksList();
       alertMsg(n + ' lieu(x) et ' + k + ' épingle(s) importé(s)' + (chUp ? ', chapitre ' + chapter : '') + '.');
@@ -2961,6 +2983,8 @@
     if (m && byId[m[1]]) { goToFeature(byId[m[1]]); return true; }
     m = h.match(/^partage=(.*)$/);
     if (m) { offerShared(parseShared(m[1])); return true; }
+    m = h.match(/^synchro=([A-Za-z0-9-]+)$/);
+    if (m) { offerSyncCode(m[1]); return true; }
     m = h.match(/^epingle=(-?\d+),(-?\d+)(?:,(.*))?$/);
     if (m) { receiveSharedPin(+m[1], +m[2], m[3] || ''); return true; }
     return false;
@@ -2987,7 +3011,11 @@
   const cleanPin = (p) => ({ id: String(p.id), x: Math.round(p.x), y: Math.round(p.y), txt: String(p.txt || '').slice(0, PIN_MAX), t: +p.t || Date.now() });
   let pins = [];
   try { const a = JSON.parse(localStorage.getItem(PINS_KEY) || '[]'); if (Array.isArray(a)) pins = a.filter(p => validPin(p) && p.id).map(cleanPin); } catch (e) { pins = []; }
-  const savePins = () => { try { localStorage.setItem(PINS_KEY, JSON.stringify(pins)); } catch (e) {} };
+  const savePins = () => { try { localStorage.setItem(PINS_KEY, JSON.stringify(pins)); localStorage.setItem(PINDEL_KEY, JSON.stringify(pinDel)); } catch (e) {} syncSoon(); };
+  // Épingles supprimées (id -> date) : pour que la synchro ne les fasse pas revenir depuis un autre appareil
+  const PINDEL_KEY = 'leonida.epingles-supprimees.v1';
+  let pinDel = {};
+  try { pinDel = JSON.parse(localStorage.getItem(PINDEL_KEY) || '{}') || {}; } catch (e) { pinDel = {}; }
   const newPinId = () => 'e' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
   // Import d'un fichier : même id = on garde la version la plus récente
   function mergePins(list) {
@@ -3201,6 +3229,7 @@
         return;
       }
       pins = pins.filter(x => x.id !== p.id);
+      pinDel[p.id] = Date.now();
       savePins(); closePopup(); refreshPins();
     }
     else if (a === 'ignore') closePopup();
@@ -3312,7 +3341,7 @@
   document.getElementById('chap-row').addEventListener('click', (e) => {
     const b = e.target.closest('[data-chap]'); if (!b) return;
     chapter = +b.dataset.chap;
-    try { localStorage.setItem(CHAP_KEY, String(chapter)); } catch (er) {}
+    saveChapter();
     applyChapter();
   });
   applyChapter();
@@ -3405,6 +3434,179 @@
   }
   langEl.addEventListener('click', (e) => { const b = e.target.closest('button[data-lang]'); if (b) setLang(b.dataset.lang); });
   syncLangBtn();
+
+  // ===========================================================================
+  // SYNCHRO entre appareils : un code secret par personne, données sur sypia.net.
+  // Le navigateur n'envoie qu'une empreinte du code. Pour chaque lieu, épingle ou chapitre,
+  // la modification la plus récente gagne (des deux côtés).
+  // ===========================================================================
+  const SYNC_URL = window.LEONIDA_SYNC_URL || 'https://sypia.net/leonida-sync/sync.php';   // surcharge possible pour les tests
+  const SYNC_KEY = 'leonida.synchro.v1';
+  const SY_ABC = '23456789ABCDEFGHJKMNPQRSTUVWXYZ';   // sans 0, O, 1, I, L : pas de confusion
+  let sync = {};
+  try { sync = JSON.parse(localStorage.getItem(SYNC_KEY) || '{}') || {}; } catch (e) { sync = {}; }
+  const saveSync = () => { try { localStorage.setItem(SYNC_KEY, JSON.stringify(sync)); } catch (e) {} };
+  let syncState = sync.code ? 'busy' : '', syncTimer = 0, syncBusy = false, syncAgain = false, syncApplying = false;
+  const syncBtn = document.getElementById('sync-btn');
+  function setSyncState(st) {
+    syncState = st;
+    syncBtn.dataset.st = sync.code ? st : '';
+    const el = dialogBox.querySelector('.sy-st');
+    if (el) el.textContent = syncStatusText();
+  }
+  function syncStatusText() {
+    if (syncState === 'busy') return 'Synchro en cours…';
+    if (syncState === 'err') return 'Le serveur ne répond pas pour l\'instant. Tes changements restent ici et partiront à la prochaine synchro.';
+    if (!sync.last) return '';
+    const min = Math.round((Date.now() - sync.last) / 60000);
+    return 'Dernière synchro : ' + (min < 1 ? 'à l\'instant' : 'il y a ' + min + ' min') + '.';
+  }
+  const fmtCode = (c) => c.match(/.{1,4}/g).join('-');
+  function normCode(t) {
+    const c = String(t || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+    return c.length === 12 && [...c].every(ch => SY_ABC.includes(ch)) ? c : null;
+  }
+  function newCode() {
+    let c = '';
+    while (c.length < 12) {
+      const b = crypto.getRandomValues(new Uint8Array(16));
+      for (const x of b) if (x < 248 && c.length < 12) c += SY_ABC[x % 31];
+    }
+    return c;
+  }
+  async function syncId(code) {
+    const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('leonida:' + code));
+    return [...new Uint8Array(h)].map(x => x.toString(16).padStart(2, '0')).join('');
+  }
+  function syncSoon() {
+    try { if (!sync.code || syncApplying) return; } catch (e) { return; }   // appelé avant l'initialisation : rien à faire
+    clearTimeout(syncTimer);
+    syncTimer = setTimeout(syncNow, 1500);
+  }
+  async function syncNow() {
+    if (!sync.code) return;
+    if (syncBusy) { syncAgain = true; return; }
+    syncBusy = true; clearTimeout(syncTimer); setSyncState('busy');
+    const code = sync.code;
+    try {
+      const id = await syncId(code);
+      const r = await fetch(SYNC_URL + '?id=' + id, { method: 'POST', cache: 'no-store',
+        headers: { 'Content-Type': 'text/plain' },   // requête simple : pas d'aller-retour de vérification en plus
+        body: JSON.stringify({ marks, pins, pinDel, chapter, chT }) });
+      if (!r.ok) throw new Error('http ' + r.status);
+      const data = await r.json();
+      if (sync.code === code) { applyRemote(data); sync.last = Date.now(); saveSync(); setSyncState('ok'); }
+    } catch (e) { setSyncState('err'); }
+    syncBusy = false;
+    if (syncAgain) { syncAgain = false; syncNow(); }
+  }
+  function applyRemote(s) {
+    if (!s || typeof s !== 'object') return;
+    syncApplying = true;
+    let chMarks = false, chPins = false;
+    for (const id in (s.marks || {})) {
+      const m = s.marks[id], cur = marks[id];
+      if (!m || typeof m !== 'object') continue;
+      if (!cur || (+m.t || 0) > (+cur.t || 0)) { marks[id] = m; chMarks = true; }
+    }
+    for (const id in (s.pinDel || {})) {
+      if (!(pinDel[id] >= s.pinDel[id])) { pinDel[id] = +s.pinDel[id]; chPins = true; }
+    }
+    (Array.isArray(s.pins) ? s.pins : []).filter(p => validPin(p) && p.id).map(cleanPin).forEach(p => {
+      const i = pins.findIndex(x => x.id === p.id);
+      if (i < 0) { pins.push(p); chPins = true; }
+      else if (p.t > pins[i].t) { pins[i] = p; chPins = true; }
+    });
+    const before = pins.length;
+    pins = pins.filter(p => !(pinDel[p.id] >= p.t));
+    if (pins.length !== before) chPins = true;
+    if ((+s.chT || 0) > chT && s.chapter >= 0 && s.chapter <= 5) {
+      chapter = +s.chapter; chT = +s.chT;
+      try { localStorage.setItem(CHAP_KEY, String(chapter)); localStorage.setItem(CHT_KEY, String(chT)); } catch (e) {}
+      applyChapter();
+    }
+    if (chMarks) { saveMarks(); refreshPoints(); poiLayer.changed(); updateCounts(); if (mode !== 'all') renderMarksList(); }
+    if (chPins) { savePins(); refreshPins(); updateCounts(); if (mode === 'pins') renderMarksList(); }
+    syncApplying = false;
+  }
+  function startSync(code) {
+    sync = { code, last: 0 }; saveSync();
+    setSyncState('busy');
+    syncNow().then(() => { if (!dialogEl.classList.contains('hidden') && dialogBox.querySelector('.sy-panel')) openSyncDialog(); });
+  }
+  const syncLink = () => location.href.split('#')[0].split('?')[0] + '#synchro=' + fmtCode(sync.code);
+  function loadQr() {
+    if (window.qrcode) return Promise.resolve();
+    return new Promise((ok, ko) => {
+      const v = (document.querySelector('meta[name="leonida-version"]') || {}).content || '';
+      const sc = document.createElement('script'); sc.src = 'lib/qrcode.js' + (v ? '?v=' + v : ''); sc.onload = ok; sc.onerror = ko;
+      document.head.appendChild(sc);
+    });
+  }
+  function openSyncDialog() {
+    if (!sync.code) {
+      dialogBox.innerHTML = `<div class="sy-panel"><h3>Synchro entre tes appareils</h3>
+        <p>Tes coches, favoris, épingles et ton chapitre restent les mêmes sur ton téléphone, ton ordi et tous tes navigateurs. Pas de compte ni de mot de passe : un code secret suffit.</p>
+        <div class="actions" style="justify-content:flex-start;margin-top:4px"><button class="primary" id="sy-new">Créer mon code</button></div>
+        <p class="sy-sep">Tu as déjà un code ?</p>
+        <div class="sy-in"><input id="sy-code" placeholder="XXXX-XXXX-XXXX" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="16"><button id="sy-use">Utiliser</button></div>
+        <p class="sy-msg" aria-live="polite"></p>
+        <div class="actions"><button id="sy-close">Fermer</button></div></div>`;
+      dialogEl.classList.remove('hidden');
+      document.getElementById('sy-new').onclick = () => startSync(newCode());
+      const use = () => {
+        const c = normCode(document.getElementById('sy-code').value);
+        if (!c) { dialogBox.querySelector('.sy-msg').textContent = 'Ce code n\'est pas valide : 12 lettres et chiffres, comme ABCD-EFGH-2345.'; return; }
+        startSync(c);
+      };
+      document.getElementById('sy-use').onclick = use;
+      document.getElementById('sy-code').onkeydown = (e) => { if (e.key === 'Enter') use(); };
+    } else {
+      dialogBox.innerHTML = `<div class="sy-panel"><h3>Synchro activée</h3>
+        <p style="margin-bottom:0">Ton code :</p><span class="sy-code">${fmtCode(sync.code)}</span>
+        <div class="sy-qr" aria-label="QR code du lien de synchro"></div>
+        <p>Sur ton autre appareil : scanne ce QR code, ou ouvre la carte, touche « Synchro » et tape le code.</p>
+        <p class="sy-st">${esc(syncStatusText())}</p>
+        <p class="sy-warn">Garde ce code pour toi : avec lui, on peut voir et modifier ta progression.</p>
+        <p class="sy-msg" aria-live="polite" style="color:var(--muted)"></p>
+        <div class="actions"><button id="sy-link">Envoyer le lien</button><button id="sy-off">Arrêter ici</button><button class="primary" id="sy-close">Fermer</button></div></div>`;
+      dialogEl.classList.remove('hidden');
+      loadQr().then(() => {
+        const q = qrcode(0, 'M'); q.addData(syncLink()); q.make();
+        const box = dialogBox.querySelector('.sy-qr'); if (box) box.innerHTML = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
+      }).catch(() => { const box = dialogBox.querySelector('.sy-qr'); if (box) box.remove(); });
+      document.getElementById('sy-link').onclick = () => shareLink(syncLink(), 'Ma synchro Leonida', dialogBox.querySelector('.sy-msg'));
+      const off = document.getElementById('sy-off');
+      off.onclick = () => {
+        if (!off.classList.contains('danger')) {
+          off.classList.add('danger'); off.textContent = 'Confirmer ?';
+          clearTimeout(off._t); off._t = setTimeout(() => { off.classList.remove('danger'); off.textContent = 'Arrêter ici'; }, 4000);
+          return;
+        }
+        sync = {}; saveSync(); setSyncState(''); openSyncDialog();
+      };
+    }
+    document.getElementById('sy-close').onclick = closeDialog;
+  }
+  function offerSyncCode(raw) {
+    const c = normCode(raw);
+    setHash('');
+    if (!c) return;
+    if (sync.code === c) { openSyncDialog(); return; }
+    dialogBox.innerHTML = `<h3>Activer la synchro ?</h3>
+      <p>Ce lien active la synchro avec le code <b>${fmtCode(c)}</b>. Ta progression sur cet appareil sera réunie avec celle de ce code.</p>` +
+      (sync.code ? '<p>La synchro actuelle de cet appareil (code ' + fmtCode(sync.code) + ') sera remplacée.</p>' : '') +
+      `<p class="sy-warn">N'accepte que si ce lien vient de toi.</p>
+      <div class="actions"><button id="sy-no">Non</button><button class="primary" id="sy-yes">Activer</button></div>`;
+    dialogEl.classList.remove('hidden');
+    document.getElementById('sy-no').onclick = closeDialog;
+    document.getElementById('sy-yes').onclick = () => { startSync(c); openSyncDialog(); };
+  }
+  syncBtn.onclick = openSyncDialog;
+  setSyncState(syncState);
+  if (sync.code) syncNow();
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && sync.code) syncNow(); });
+  setInterval(() => { if (document.visibilityState === 'visible' && sync.code) syncNow(); }, 60000);
 
   buildPanel();
   listEl.prepend(placeBox);

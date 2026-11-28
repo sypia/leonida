@@ -8,9 +8,9 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Leonida">
-<meta name="leonida-version" content="20261128205225">
+<meta name="leonida-version" content="20261128205447">
 <title>Leonida · Carte GTA VI</title>
-<link rel="stylesheet" href="lib/ol.css?v=20261128205225">
+<link rel="stylesheet" href="lib/ol.css?v=20261128205447">
 <style>
   /* Polices des noms de lieux (licence SIL OFL, voir lib/polices) */
   @font-face { font-family: 'Oswald'; font-weight: 400; font-display: swap; src: url(lib/polices/oswald-latin-400-normal.woff2) format('woff2'); }
@@ -154,6 +154,12 @@
   .dialog .sy-warn { font-size: 12px; color: var(--muted); }
   .dialog .sy-sep { margin: 18px 0 8px; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, 0.08); font-weight: 700; }
   .dialog h3.wel-title { font-family: 'Bebas Neue', 'Arial Narrow', sans-serif; font-weight: 400; font-size: 28px; line-height: 1.05; letter-spacing: 0.5px; margin-bottom: 8px; }
+  .dialog .cr { margin: 4px 0 0; }
+  .dialog .cr dt { margin-top: 12px; font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+  .dialog .cr dt:first-child { margin-top: 2px; }
+  .dialog .cr dd { margin: 3px 0 0; font-size: 13px; line-height: 1.45; color: #dbe4ea; }
+  .dialog .cr a { color: #9cc9e6; text-decoration: none; }
+  .dialog .cr a:hover { text-decoration: underline; }
   .dialog .actions.wel-actions { display: grid; grid-template-columns: 1fr 1fr; }
   .dialog .actions.wel-actions .primary { grid-column: 1 / -1; height: 42px; font-size: 14px; }
   .dialog .actions button.danger { background: #e5484d; border-color: #e5484d; color: #fff; }
@@ -454,7 +460,7 @@
 
   /* Fenêtre de dialogue (marques partagées) */
   .dialog-back { position: fixed; inset: 0; z-index: 60; background: rgba(5, 10, 14, 0.55); display: grid; place-items: center; padding: 16px; }
-  .dialog { width: min(380px, 100%); background: rgba(18, 28, 36, 0.98); border-radius: 14px; padding: 18px; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5); color: var(--text); }
+  .dialog { max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); overflow-y: auto; overscroll-behavior: contain; width: min(380px, 100%); background: rgba(18, 28, 36, 0.98); border-radius: 14px; padding: 18px; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5); color: var(--text); }
   .dialog h3 { margin: 0 0 6px; font-size: 16px; }
   .dialog p { margin: 0 0 12px; color: #dbe4ea; font-size: 13px; line-height: 1.5; }
   .dialog label { display: flex; gap: 8px; align-items: flex-start; margin: 8px 0; font-size: 13px; cursor: pointer; }
@@ -632,7 +638,7 @@
   </div>
   <div class="side-list" id="side-list"></div>
   <div class="side-list hidden" id="marks-list"></div>
-  <div class="side-foot"><button class="credits-btn sync-btn" id="sync-btn" title="Synchro entre tes appareils"><span class="sync-dot"></span>Synchro</button> <button class="credits-btn" id="credits-btn" aria-expanded="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg>Crédits</button><a class="beta" id="beta" href="https://github.com/sypia/leonida/commits/main" target="_blank" rel="noopener" title="Code source et liste des modifications sur GitHub">bêta 1.78 · 28.11.26</a><div class="credits hidden" id="credits">Fond de carte et bâtiments : <a href="https://map.gtadb.org" target="_blank" rel="noopener">gtadb.org</a> et contributeurs (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, bâtiments filtrés et classés) · Points et zones : Map Genie, Dexerto et MapMaster (conteneurs Scoop) · Planques d'argent et autres estimations de butin : guides de joueurs (<a href="https://vicepulse.org/gta-6/money/hidden-cash" target="_blank" rel="noopener">VicePulse</a>, <a href="https://bloxodes.com/wiki/gta-6/robberies" target="_blank" rel="noopener">Bloxodes</a>, GTA BOOM, Beebom et autres) · Planques, garages, repaires, coiffeurs et performances des véhicules : <a href="https://meowdb.com/gta6" target="_blank" rel="noopener">NiaDB</a> (quelques performances : <a href="https://playday.one/2026/11/18/every-car-in-gta-6/" target="_blank" rel="noopener">playday.one</a>) · Polices Oswald, Montserrat et Bebas Neue (SIL OFL) · QR code : qrcode-generator de Kazuhiko Arase (MIT) · <a href="https://openlayers.org" target="_blank" rel="noopener">OpenLayers</a></div></div>
+  <div class="side-foot"><button class="credits-btn sync-btn" id="sync-btn" title="Synchro entre tes appareils"><span class="sync-dot"></span>Synchro</button> <button class="credits-btn" id="credits-btn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg>Crédits</button><a class="beta" id="beta" href="https://github.com/sypia/leonida/commits/main" target="_blank" rel="noopener" title="Code source et liste des modifications sur GitHub">bêta 1.79 · 28.11.26</a></div>
 </div>
 <div class="panel side-toggle" id="side-toggle" title="Afficher / masquer le panneau" role="button" tabindex="0" aria-expanded="false">
   <svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg>
@@ -640,6 +646,26 @@
 
 <div id="popup" class="popup hidden"></div>
 <div class="panel ram hidden" id="ram" role="region" aria-label="Ramassage"></div>
+<template id="credits-tpl">
+  <h3 class="wel-title">Crédits</h3>
+  <dl class="cr">
+    <dt>Fond de carte et bâtiments</dt>
+    <dd><a href="https://map.gtadb.org" target="_blank" rel="noopener">gtadb.org</a> et contributeurs, sous licence <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Bâtiments filtrés et classés pour cette carte.</dd>
+    <dt>Points et zones</dt>
+    <dd>Map Genie, Dexerto et MapMaster (conteneurs Scoop)</dd>
+    <dt>Planques d'argent et estimations de butin</dt>
+    <dd>Guides de joueurs : <a href="https://vicepulse.org/gta-6/money/hidden-cash" target="_blank" rel="noopener">VicePulse</a>, <a href="https://bloxodes.com/wiki/gta-6/robberies" target="_blank" rel="noopener">Bloxodes</a>, GTA BOOM, Beebom et autres</dd>
+    <dt>Planques, garages, repaires, coiffeurs, véhicules</dt>
+    <dd><a href="https://meowdb.com/gta6" target="_blank" rel="noopener">NiaDB</a>, et pour quelques performances de véhicules, <a href="https://playday.one/2026/11/18/every-car-in-gta-6/" target="_blank" rel="noopener">playday.one</a></dd>
+    <dt>Polices</dt>
+    <dd>Oswald, Montserrat et Bebas Neue (SIL OFL)</dd>
+    <dt>Logiciels</dt>
+    <dd><a href="https://openlayers.org" target="_blank" rel="noopener">OpenLayers</a> pour la carte, qrcode-generator de Kazuhiko Arase (MIT) pour le QR code</dd>
+    <dt>Version</dt>
+    <dd class="cr-ver"></dd>
+  </dl>
+  <div class="actions"><button class="primary" data-cr-close>Fermer</button></div>
+</template>
 <div id="sheet" class="popup sheet hidden" role="dialog" aria-label="Fiche du lieu"></div>
 <div id="dialog" class="dialog-back hidden" role="dialog" aria-modal="true"><div class="dialog" id="dialog-box"></div></div>
 
@@ -647,22 +673,22 @@
 
 <div class="panel status">Zoom <b id="z">–</b> · x <b id="cx">–</b> · y <b id="cy">–</b></div>
 
-<script src="lib/ol.js?v=20261128205225"></script>
-<script src="donnees/points_mapgenie.js?v=20261128205225"></script>
-<script src="lib/icones.js?v=20261128205225"></script>
-<script src="donnees/points_dexerto.js?v=20261128205225"></script>
-<script src="donnees/points_gtadb.js?v=20261128205225"></script>
-<script src="donnees/points_scoop.js?v=20261128205225"></script>
-<script src="donnees/niadb.js?v=20261128205225"></script>
-<script src="donnees/niadb_vehicules.js?v=20261128205225"></script>
-<script src="donnees/planques_argent.js?v=20261128205225"></script>
-<script src="donnees/doublons.js?v=20261128205225"></script>
-<script src="donnees/corrections.js?v=20261128205225"></script>
-<script src="donnees/organisation.js?v=20261128205225"></script>
-<script src="donnees/regions.js?v=20261128205225"></script>
-<script src="donnees/eaux.js?v=20261128205225"></script>
-<script src="donnees/traduction_fr.js?v=20261128205225"></script>
-<script src="donnees/lieux_fr.js?v=20261128205225"></script>
+<script src="lib/ol.js?v=20261128205447"></script>
+<script src="donnees/points_mapgenie.js?v=20261128205447"></script>
+<script src="lib/icones.js?v=20261128205447"></script>
+<script src="donnees/points_dexerto.js?v=20261128205447"></script>
+<script src="donnees/points_gtadb.js?v=20261128205447"></script>
+<script src="donnees/points_scoop.js?v=20261128205447"></script>
+<script src="donnees/niadb.js?v=20261128205447"></script>
+<script src="donnees/niadb_vehicules.js?v=20261128205447"></script>
+<script src="donnees/planques_argent.js?v=20261128205447"></script>
+<script src="donnees/doublons.js?v=20261128205447"></script>
+<script src="donnees/corrections.js?v=20261128205447"></script>
+<script src="donnees/organisation.js?v=20261128205447"></script>
+<script src="donnees/regions.js?v=20261128205447"></script>
+<script src="donnees/eaux.js?v=20261128205447"></script>
+<script src="donnees/traduction_fr.js?v=20261128205447"></script>
+<script src="donnees/lieux_fr.js?v=20261128205447"></script>
 <script>
 (function () {
   'use strict';
@@ -2844,12 +2870,13 @@
   document.getElementById('cash-open').onclick = () => { if (listEl.dataset.view === 'cash') backToMenu(); else openCash(); };
   document.getElementById('veh-open').onclick = () => { if (listEl.dataset.view === 'veh') backToMenu(); else openVeh(); };
 
-  // Crédits : pastille dépliable en bas du panneau
-  const creditsBtn = document.getElementById('credits-btn');
-  creditsBtn.onclick = () => {
-    const open = creditsBtn.getAttribute('aria-expanded') !== 'true';
-    creditsBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    document.getElementById('credits').classList.toggle('hidden', !open);
+  // Crédits : leur propre fenêtre, une source par ligne
+  document.getElementById('credits-btn').onclick = () => {
+    dialogBox.innerHTML = document.getElementById('credits-tpl').innerHTML;
+    const beta = document.getElementById('beta');
+    dialogBox.querySelector('.cr-ver').innerHTML = esc(beta.textContent) + ' · <a href="' + beta.href + '" target="_blank" rel="noopener">liste des modifications sur GitHub</a>';
+    dialogEl.classList.remove('hidden');
+    dialogBox.querySelector('[data-cr-close]').onclick = closeDialog;
   };
   // Affichage : replié ou ouvert (retenu), avec le nombre de réglages actifs
   const dispEl = document.getElementById('disp');

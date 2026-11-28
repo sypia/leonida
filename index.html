@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Leonida">
-<meta name="leonida-version" content="20261128233738">
+<meta name="leonida-version" content="20261128234416">
 <title>Leonida · Carte GTA VI</title>
 <meta name="description" content="Carte interactive de Leonida : lieux, objets à collectionner, cash, véhicules et missions. Coche ta progression et retrouve-la sur tous tes appareils.">
 <!-- Aperçu quand on partage un lien (messageries, réseaux) -->
@@ -28,7 +28,7 @@
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<link rel="stylesheet" href="lib/ol.css?v=20261128233738">
+<link rel="stylesheet" href="lib/ol.css?v=20261128234416">
 <style>
   /* Polices des noms de lieux (licence SIL OFL, voir lib/polices) */
   @font-face { font-family: 'Oswald'; font-weight: 400; font-display: swap; src: url(lib/polices/oswald-latin-400-normal.woff2) format('woff2'); }
@@ -648,6 +648,7 @@
   .qt, .qt-cash { border: 1.5px solid transparent; background: linear-gradient(var(--tile), var(--tile)) padding-box, var(--grad) border-box; color: var(--text); }
   .qt:hover, .qt-cash:hover { background: linear-gradient(var(--tile-h), var(--tile-h)) padding-box, var(--grad) border-box; }
   .qt svg, .qt-cash svg { stroke: var(--rose); stroke-width: 2; }
+  @media (min-width: 601px) { .quick-4 { gap: 5px; } .quick-4 .qt { padding: 0 4px; font-size: 10.5px; letter-spacing: -0.01em; } }   /* ordinateur : tuiles étroites, le texte garde une marge */
   .qt.on, .qt-cash.on { background: linear-gradient(var(--tile-on), var(--tile-on)) padding-box, var(--grad) border-box; color: #fff; box-shadow: none; }
   .side-head strong { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .tabs button.sel { background: linear-gradient(90deg, #35d0c0, #3ea6f2) center bottom / 76% 2px no-repeat; color: #fff; }
@@ -682,10 +683,10 @@
     </div>
     <div class="quick" id="quick">
       <div class="quick-row quick-4">
-        <button class="qt" id="dice" title="Inspire-moi : une idée au hasard près de toi (easter egg, rencontre, lieu à voir ou activité, selon ton niveau d'aide)"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h0.01M15 9h0.01M12 12h0.01M9 15h0.01M15 15h0.01"/></svg><span>Inspire-moi</span></button>
-        <button class="qt" id="ram-open" title="Ramassage : les objets à trouver autour de toi, l'un après l'autre (flamants, trésors, magazines, cartes…)"><svg viewBox="0 0 24 24"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h7"/></svg><span>Ramassage</span></button>
-        <button class="qt qt-cash" id="cash-open" title="Tout ce qui rapporte, trié par gain ou par distance. Second clic : retour au menu."><svg viewBox="0 0 24 24"><path d="M12 3v18M16.5 7.5c0-1.7-2-3-4.5-3s-4.5 1.3-4.5 3 2 2.7 4.5 3 4.5 1.3 4.5 3-2 3-4.5 3-4.5-1.3-4.5-3"/></svg><span>Cash</span><b class="qn"></b><span class="qx" title="Fermer">✕</span></button>
-        <button class="qt" id="veh-open" title="Véhicules à voler, triés par vitesse, accélération, tenue de route… Second clic : retour au menu."><svg viewBox="0 0 24 24"><path d="M5 16h14M6 16l1.5-5h9L18 16M4 16v3h3v-3M17 16v3h3v-3M8.5 13.5h0.01M15.5 13.5h0.01"/></svg><span>Véhicules</span><b class="qn"></b><span class="qx" title="Fermer">✕</span></button>
+        <button class="qt" id="dice" title="Inspire-moi : une idée au hasard près de toi (easter egg, rencontre, lieu à voir ou activité, selon ton niveau d'aide)"><svg viewBox="0 0 24 24"><path d="M11 3l1.9 5.6L18.5 10.5l-5.6 1.9L11 18l-1.9-5.6L3.5 10.5l5.6-1.9z"/><path d="M18.5 15.5l.7 1.9 1.9.7-1.9.7-.7 1.9-.7-1.9-1.9-.7 1.9-.7z"/></svg><span>Inspire-moi</span></button>
+        <button class="qt" id="ram-open" title="Ramassage : les objets à trouver autour de toi, l'un après l'autre (flamants, trésors, magazines, cartes…)"><svg viewBox="0 0 24 24"><path d="M7 12V5.8a1.4 1.4 0 0 1 2.8 0V11"/><path d="M9.8 10.5V4.5a1.4 1.4 0 0 1 2.8 0v6"/><path d="M12.6 10.5V5.5a1.4 1.4 0 0 1 2.8 0V11"/><path d="M15.4 11V7.8a1.4 1.4 0 0 1 2.8 0V14c0 3.5-2.6 6.5-6.2 6.5-2.6 0-4.4-1.3-5.6-3.4L4.2 13.5a1.4 1.4 0 0 1 2.3-1.6L7 13"/></svg><span>Ramassage</span></button>
+        <button class="qt qt-cash" id="cash-open" title="Tout ce qui rapporte, trié par gain ou par distance. Second clic : retour au menu."><svg viewBox="0 0 24 24"><path d="M9.2 3.5h5.6L13.4 7h-2.8z"/><path d="M10 7h4c3 2.6 5 5.8 5 9.2A4 4 0 0 1 15 20.5H9A4 4 0 0 1 5 16.2C5 12.8 7 9.6 10 7z"/><path d="M14 11.6c-.4-.8-1.1-1.2-2-1.2-1.1 0-1.9.6-1.9 1.4 0 2 3.9 1 3.9 3.1 0 .9-.9 1.5-2 1.5-.9 0-1.7-.4-2.1-1.2M12 9.4v1M12 16.4v1"/></svg><span>Cash</span><b class="qn"></b><span class="qx" title="Fermer">✕</span></button>
+        <button class="qt" id="veh-open" title="Véhicules à voler, triés par vitesse, accélération, tenue de route… Second clic : retour au menu."><svg viewBox="0 0 24 24"><path d="M2.5 15.5V12.8l2.3-.9 2.7-3.6c.4-.5 1-.8 1.6-.8h5.4c.6 0 1.1.3 1.5.7l3 3.6 2.3.6c.6.2 1 .7 1 1.3v1.8h-1.8"/><path d="M8.6 15.5h6.8M2.5 15.5h1.9"/><circle cx="6.5" cy="15.8" r="2"/><circle cx="17.5" cy="15.8" r="2"/><path d="M8 11.5h10"/></svg><span>Véhicules</span><b class="qn"></b><span class="qx" title="Fermer">✕</span></button>
       </div>
     </div>
     <div class="tabs-row">
@@ -748,7 +749,7 @@
   </div>
   <div class="side-list" id="side-list"></div>
   <div class="side-list hidden" id="marks-list"></div>
-  <div class="side-foot"><button class="credits-btn sync-btn" id="sync-btn" title="Synchro entre tes appareils"><span class="sync-dot"></span>Synchro</button> <button class="credits-btn" id="credits-btn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg>Crédits</button><a class="beta" id="beta" href="https://github.com/sypia/leonida/commits/main" target="_blank" rel="noopener" title="Code source et liste des modifications sur GitHub">bêta 1.98 · 29.11.26</a></div>
+  <div class="side-foot"><button class="credits-btn sync-btn" id="sync-btn" title="Synchro entre tes appareils"><span class="sync-dot"></span>Synchro</button> <button class="credits-btn" id="credits-btn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg>Crédits</button><a class="beta" id="beta" href="https://github.com/sypia/leonida/commits/main" target="_blank" rel="noopener" title="Code source et liste des modifications sur GitHub">bêta 1.99 · 29.11.26</a></div>
 </div>
 <div class="panel side-toggle" id="side-toggle" title="Afficher / masquer le panneau" role="button" tabindex="0" aria-expanded="false">
   <svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg>
@@ -783,23 +784,23 @@
 
 <div class="panel status">Zoom <b id="z">–</b> · x <b id="cx">–</b> · y <b id="cy">–</b></div>
 
-<script src="lib/ol.js?v=20261128233738"></script>
-<script src="donnees/points_mapgenie.js?v=20261128233738"></script>
-<script src="lib/icones.js?v=20261128233738"></script>
-<script src="donnees/points_dexerto.js?v=20261128233738"></script>
-<script src="donnees/points_gtadb.js?v=20261128233738"></script>
-<script src="donnees/points_scoop.js?v=20261128233738"></script>
-<script src="donnees/niadb.js?v=20261128233738"></script>
-<script src="donnees/niadb_vehicules.js?v=20261128233738"></script>
-<script src="donnees/planques_argent.js?v=20261128233738"></script>
-<script src="donnees/doublons.js?v=20261128233738"></script>
-<script src="donnees/corrections.js?v=20261128233738"></script>
-<script src="donnees/photos_voisins.js?v=20261128233738"></script>
-<script src="donnees/organisation.js?v=20261128233738"></script>
-<script src="donnees/regions.js?v=20261128233738"></script>
-<script src="donnees/eaux.js?v=20261128233738"></script>
-<script src="donnees/traduction_fr.js?v=20261128233738"></script>
-<script src="donnees/lieux_fr.js?v=20261128233738"></script>
+<script src="lib/ol.js?v=20261128234416"></script>
+<script src="donnees/points_mapgenie.js?v=20261128234416"></script>
+<script src="lib/icones.js?v=20261128234416"></script>
+<script src="donnees/points_dexerto.js?v=20261128234416"></script>
+<script src="donnees/points_gtadb.js?v=20261128234416"></script>
+<script src="donnees/points_scoop.js?v=20261128234416"></script>
+<script src="donnees/niadb.js?v=20261128234416"></script>
+<script src="donnees/niadb_vehicules.js?v=20261128234416"></script>
+<script src="donnees/planques_argent.js?v=20261128234416"></script>
+<script src="donnees/doublons.js?v=20261128234416"></script>
+<script src="donnees/corrections.js?v=20261128234416"></script>
+<script src="donnees/photos_voisins.js?v=20261128234416"></script>
+<script src="donnees/organisation.js?v=20261128234416"></script>
+<script src="donnees/regions.js?v=20261128234416"></script>
+<script src="donnees/eaux.js?v=20261128234416"></script>
+<script src="donnees/traduction_fr.js?v=20261128234416"></script>
+<script src="donnees/lieux_fr.js?v=20261128234416"></script>
 <script>
 (function () {
   'use strict';

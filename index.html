@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Leonida">
-<meta name="leonida-version" content="20261128233348">
+<meta name="leonida-version" content="20261128233738">
 <title>Leonida · Carte GTA VI</title>
 <meta name="description" content="Carte interactive de Leonida : lieux, objets à collectionner, cash, véhicules et missions. Coche ta progression et retrouve-la sur tous tes appareils.">
 <!-- Aperçu quand on partage un lien (messageries, réseaux) -->
@@ -28,7 +28,7 @@
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<link rel="stylesheet" href="lib/ol.css?v=20261128233348">
+<link rel="stylesheet" href="lib/ol.css?v=20261128233738">
 <style>
   /* Polices des noms de lieux (licence SIL OFL, voir lib/polices) */
   @font-face { font-family: 'Oswald'; font-weight: 400; font-display: swap; src: url(lib/polices/oswald-latin-400-normal.woff2) format('woff2'); }
@@ -621,13 +621,17 @@
     .side { --sb: max(14px, calc(env(safe-area-inset-bottom) - 12px)); }
     .side-toggle { top: auto; left: auto; right: 14px; bottom: max(14px, calc(env(safe-area-inset-bottom) - 12px)); }
     body:not(.side-closed) .side-toggle { background: var(--panel); }
+    /* Menu fermé : le bouton est l'icône de l'app (flamant), ouvert il redevient la flèche pour fermer */
+    body.side-closed .side-toggle { width: 56px; height: 56px; border-radius: 16px; background: url(icone.svg) center / cover;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45), 0 0 0 2px rgba(255, 255, 255, 0.85); }
+    body.side-closed .side-toggle svg { display: none; }
     .side-toggle svg { transform: rotate(180deg); }
     body.side-closed .side-toggle svg { transform: none; }
     .side.closed { transform: translateY(calc(100% + 80px)); }
     .side-head { padding-left: 14px; }
     .side-head > .tabs, .side-head > .quick, .side-head > .disp, .side-head > #tools-all, .side-head > #tools-marks, .side-head > .side-count, .side-head > .tabs-row, .side-head > .setp, .side-head > .count-row { margin-left: 0; }
     .quick { width: 100%; }
-    .me-btn { bottom: calc(max(14px, calc(env(safe-area-inset-bottom) - 12px)) + 56px); }   /* au-dessus du bouton du menu */
+    .me-btn { bottom: calc(max(14px, calc(env(safe-area-inset-bottom) - 12px)) + 68px); right: 20px; }   /* au-dessus du bouton du menu (flamant) */
     .ram, body.side-closed .ram { left: 10px; right: 10px; width: auto; transform: none; bottom: max(10px, calc(env(safe-area-inset-bottom) - 14px)); }
     body.ram-on .side-toggle, body.ram-on .me-btn { display: none; }
     .side-foot { border-top: 0; padding: 6px 72px calc(var(--sb) + 9px) 14px; }   /* « Crédits » centré sur la flèche, à sa gauche */
@@ -744,7 +748,7 @@
   </div>
   <div class="side-list" id="side-list"></div>
   <div class="side-list hidden" id="marks-list"></div>
-  <div class="side-foot"><button class="credits-btn sync-btn" id="sync-btn" title="Synchro entre tes appareils"><span class="sync-dot"></span>Synchro</button> <button class="credits-btn" id="credits-btn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg>Crédits</button><a class="beta" id="beta" href="https://github.com/sypia/leonida/commits/main" target="_blank" rel="noopener" title="Code source et liste des modifications sur GitHub">bêta 1.97 · 29.11.26</a></div>
+  <div class="side-foot"><button class="credits-btn sync-btn" id="sync-btn" title="Synchro entre tes appareils"><span class="sync-dot"></span>Synchro</button> <button class="credits-btn" id="credits-btn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg>Crédits</button><a class="beta" id="beta" href="https://github.com/sypia/leonida/commits/main" target="_blank" rel="noopener" title="Code source et liste des modifications sur GitHub">bêta 1.98 · 29.11.26</a></div>
 </div>
 <div class="panel side-toggle" id="side-toggle" title="Afficher / masquer le panneau" role="button" tabindex="0" aria-expanded="false">
   <svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg>
@@ -779,23 +783,23 @@
 
 <div class="panel status">Zoom <b id="z">–</b> · x <b id="cx">–</b> · y <b id="cy">–</b></div>
 
-<script src="lib/ol.js?v=20261128233348"></script>
-<script src="donnees/points_mapgenie.js?v=20261128233348"></script>
-<script src="lib/icones.js?v=20261128233348"></script>
-<script src="donnees/points_dexerto.js?v=20261128233348"></script>
-<script src="donnees/points_gtadb.js?v=20261128233348"></script>
-<script src="donnees/points_scoop.js?v=20261128233348"></script>
-<script src="donnees/niadb.js?v=20261128233348"></script>
-<script src="donnees/niadb_vehicules.js?v=20261128233348"></script>
-<script src="donnees/planques_argent.js?v=20261128233348"></script>
-<script src="donnees/doublons.js?v=20261128233348"></script>
-<script src="donnees/corrections.js?v=20261128233348"></script>
-<script src="donnees/photos_voisins.js?v=20261128233348"></script>
-<script src="donnees/organisation.js?v=20261128233348"></script>
-<script src="donnees/regions.js?v=20261128233348"></script>
-<script src="donnees/eaux.js?v=20261128233348"></script>
-<script src="donnees/traduction_fr.js?v=20261128233348"></script>
-<script src="donnees/lieux_fr.js?v=20261128233348"></script>
+<script src="lib/ol.js?v=20261128233738"></script>
+<script src="donnees/points_mapgenie.js?v=20261128233738"></script>
+<script src="lib/icones.js?v=20261128233738"></script>
+<script src="donnees/points_dexerto.js?v=20261128233738"></script>
+<script src="donnees/points_gtadb.js?v=20261128233738"></script>
+<script src="donnees/points_scoop.js?v=20261128233738"></script>
+<script src="donnees/niadb.js?v=20261128233738"></script>
+<script src="donnees/niadb_vehicules.js?v=20261128233738"></script>
+<script src="donnees/planques_argent.js?v=20261128233738"></script>
+<script src="donnees/doublons.js?v=20261128233738"></script>
+<script src="donnees/corrections.js?v=20261128233738"></script>
+<script src="donnees/photos_voisins.js?v=20261128233738"></script>
+<script src="donnees/organisation.js?v=20261128233738"></script>
+<script src="donnees/regions.js?v=20261128233738"></script>
+<script src="donnees/eaux.js?v=20261128233738"></script>
+<script src="donnees/traduction_fr.js?v=20261128233738"></script>
+<script src="donnees/lieux_fr.js?v=20261128233738"></script>
 <script>
 (function () {
   'use strict';

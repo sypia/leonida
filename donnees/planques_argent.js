@@ -145,6 +145,22 @@
   more(1090290, ["**Codes:** box de Brian : 7700 (selon Beebom et Roonby)"]);
   more(1090294, ["**Codes:** coffre du garage : 7777 (selon Beebom et Roonby ; signalé par des joueurs)",
     "**Tips:** Les coffres des magasins et des banques changent de code à chaque braquage : cherche un papier près du coffre ou menace un employé."]);
+
+  // --- Nouveautés VicePulse (29 novembre) : une seule vidéo chacune, donc non attestées ---
+  // Tour Badger R&D (Key Lento) : cabine téléphonique sur le balcon du haut
+  add(960001010, 1091637, 'Badger R&D Tower Phone Box', [
+    '**Take Value:** $175', NO,
+    "_Dans la cabine téléphonique, sur le balcon tout en haut de la tour de bureaux Badger R&D._",
+    VP
+  ]);
+  // Fête foraine de Port Gellhorn : abri des autos tamponneuses, la nuit
+  add(960001011, 1091630, 'Gellhorn Fun Fair Bumper Cars', [
+    '**Take Value:** $220', NO, APPROX,
+    "_Dans les débris sous l'abri des autos tamponneuses, avec un cristal. Seulement la nuit, selon la vidéo._",
+    VP
+  ]);
+  // Bijouterie Richardson (Downtown) : coffre du bureau du fond
+  more(1090149, ["_Selon VicePulse : le coffre du bureau du fond contient plus de 2 100 $ et des bijoux. Son code change à chaque braquage._"]);
   more(1091987, ["_Détail selon Beebom : 1 300 $ dans la bouche d'aération (voir la planque du perroquet), 900 $ et des objets dans le coffre de l'arrière-salle, 100 $ dans la caisse._", BEE]);
 
   // --- Opérations de gangs : deuxième avis de Bloxodes ---

@@ -606,7 +606,7 @@ window.TRAD_FR = (function () {
 
   // --- Descriptions ---
   const rubriques = {
-    'Address': 'Adresse', 'Inspired by': 'Inspiré de', 'Chapter': 'Chapitre', 'Hair Colours': 'Couleurs de cheveux', 'Jason Hairstyles': 'Coupes pour Jason', 'Lucia Hairstyles': 'Coupes pour Lucia', 'Beards': 'Barbes', 'Price with Savings Perk': "Prix avec le bonus d'épargne", 'Reliability': 'Fiabilité', 'Location Accuracy': "Précision de l'emplacement", 'Tips': 'Astuces', 'Codes': 'Codes', 'Hint': 'Indice', 'Summary': 'Résumé', 'Playable': 'Personnage', 'Other Estimate': 'Autre estimation',
+    'Address': 'Adresse', 'Inspired by': 'Inspiré de', 'Chapter': 'Chapitre', 'Hair Colours': 'Couleurs de cheveux', 'Jason Hairstyles': 'Coupes pour Jason', 'Lucia Hairstyles': 'Coupes pour Lucia', 'Beards': 'Barbes', 'Price with Savings Perk': "Prix avec le bonus d'épargne", 'Reliability': 'Fiabilité', 'Location Accuracy': "Précision de l'emplacement", 'Tips': 'Astuces', 'Codes': 'Codes', 'Hint': 'Indice', 'Summary': 'Résumé', 'Playable': 'Personnage', 'Missable': 'Ratable', 'Other Estimate': 'Autre estimation',
     'Location': 'Emplacement', 'Legend': 'Emplacement', 'Security': 'Sécurité', 'Route': 'Lignes', 'Type': 'Type',
     'Features': 'Équipements', 'Take Value': 'Butin', 'Challenge': 'Défi', 'Access': 'Accès', 'Tracker': 'Traceur',
     'Era': 'Époque', 'Body Condition': 'État de la carrosserie', 'Seats': 'Places', 'Specialist': 'Spécialiste',

@@ -22,7 +22,8 @@
   });
   const GROUPS = [
     // --- Les missions d'abord ---
-    [990000, 'Story & Secrets', [990001, 990002, 990003, 990005]],
+    [990000, 'Story', [990001, 990002, 990005]],
+    [990400, 'Easter Eggs', [990003]],   // toujours disponibles, niveau Tricheur
     // --- À visiter ---
     [990100, 'Landmarks & Buildings', [990106, 990101, 990105, 990108, 990107]],
     [27132, 'Food & Nightlife', [990102, 29053, 29056, 29055, 29031]],

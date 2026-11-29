@@ -15,7 +15,7 @@ window.TRAD_FR = (function () {
     "Kenton's Treasures": 'Trésors de Kenton',
     'Collectible Cards': 'Cartes à collectionner',
     'WAiNK Locations': 'Lieux WAiNK',
-    'AHOL Street Art - Geographies of Trash': 'Art urbain AHOL - Géographies du déchet',
+    'AHOL Street Art - Geographies of Trash': 'Art urbain AHOL',
     'Sports': 'Sports',
     'Activities': 'Activités',
     'Stunts': 'Cascades',

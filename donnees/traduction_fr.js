@@ -579,7 +579,7 @@ window.TRAD_FR = (function () {
 
   function titre(t, catEn, groupEn) {
     if (!t) return t;
-    if (catEn === 'Story Mission' && (window.MISSIONS_FR || {})[t]) return window.MISSIONS_FR[t];   // noms officiels (missions_ordre.js)
+    if ((catEn === 'Story Mission' || catEn === 'Strangers & Freaks') && (window.MISSIONS_FR || {})[t]) return window.MISSIONS_FR[t];   // noms officiels (missions_ordre.js)
     if (titres[t]) return titres[t];
     let m;
     if ((m = t.match(/^Meteorite (\d+)$/))) return 'Météorite ' + m[1];

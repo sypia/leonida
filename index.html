@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Leonida">
-<meta name="leonida-version" content="20261129120407">
+<meta name="leonida-version" content="20261129122320">
 <title>Leonida · Carte GTA VI</title>
 <meta name="description" content="Carte interactive de Leonida : lieux, objets à collectionner, cash, véhicules et missions. Coche ta progression et retrouve-la sur tous tes appareils.">
 <!-- Aperçu quand on partage un lien (messageries, réseaux) -->
@@ -28,7 +28,7 @@
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<link rel="stylesheet" href="lib/ol.css?v=20261129120407">
+<link rel="stylesheet" href="lib/ol.css?v=20261129122320">
 <style>
   /* Polices des noms de lieux (licence SIL OFL, voir lib/polices) */
   @font-face { font-family: 'Oswald'; font-weight: 400; font-display: swap; src: url(lib/polices/oswald-latin-400-normal.woff2) format('woff2'); }
@@ -315,6 +315,7 @@
   .sub-it.nopos { cursor: default; opacity: 0.75; }
   .sub-it .np-done { margin-left: auto; flex: none; width: 26px; height: 26px; border-radius: 13px; border: 1px solid rgba(255, 255, 255, 0.25); background: none; color: var(--muted); font-size: 13px; cursor: pointer; }
   .sub-it .np-done.on { background: #2e8b57; border-color: #2e8b57; color: #fff; }
+  .sub-it .v + .np-done { margin-left: 0; }
   .sub-it .v { margin-left: auto; padding-left: 8px; font-size: 11.5px; font-weight: 700; color: #8fd3f0; white-space: nowrap; }
   .sub-it .v .none { color: var(--muted); font-weight: 500; }
   .sub-more { margin: 4px 6px 2px; border: 1px solid rgba(255, 255, 255, 0.16); background: transparent; color: var(--muted); border-radius: 7px; padding: 4px 9px; font: inherit; font-size: 11.5px; cursor: pointer; }
@@ -756,7 +757,7 @@
   </div>
   <div class="side-list" id="side-list"></div>
   <div class="side-list hidden" id="marks-list"></div>
-  <div class="side-foot"><button class="credits-btn sync-btn" id="sync-btn" title="Synchro entre tes appareils"><span class="sync-dot"></span>Synchro</button> <button class="credits-btn" id="credits-btn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg>Crédits</button><a class="beta" id="beta" href="https://github.com/sypia/leonida/commits/main" target="_blank" rel="noopener" title="Code source et liste des modifications sur GitHub">bêta 1.134 · 29.11.26</a></div>
+  <div class="side-foot"><button class="credits-btn sync-btn" id="sync-btn" title="Synchro entre tes appareils"><span class="sync-dot"></span>Synchro</button> <button class="credits-btn" id="credits-btn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg>Crédits</button><a class="beta" id="beta" href="https://github.com/sypia/leonida/commits/main" target="_blank" rel="noopener" title="Code source et liste des modifications sur GitHub">bêta 1.135 · 29.11.26</a></div>
 </div>
 <div class="panel side-toggle" id="side-toggle" title="Afficher / masquer le panneau" role="button" tabindex="0" aria-expanded="false">
   <svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg>
@@ -791,29 +792,29 @@
 
 <div class="panel status">Zoom <b id="z">–</b> · x <b id="cx">–</b> · y <b id="cy">–</b></div>
 
-<script src="lib/ol.js?v=20261129120407"></script>
-<script src="donnees/points_mapgenie.js?v=20261129120407"></script>
-<script src="lib/icones.js?v=20261129120407"></script>
-<script src="donnees/points_dexerto.js?v=20261129120407"></script>
-<script src="donnees/vehicules_dexerto.js?v=20261129120407"></script>
-<script src="donnees/points_gtadb.js?v=20261129120407"></script>
-<script src="donnees/points_scoop.js?v=20261129120407"></script>
-<script src="donnees/niadb.js?v=20261129120407"></script>
-<script src="donnees/niadb_vehicules.js?v=20261129120407"></script>
-<script src="donnees/vehicules_dexerto_perf.js?v=20261129120407"></script>
-<script src="donnees/planques_argent.js?v=20261129120407"></script>
-<script src="donnees/doublons.js?v=20261129120407"></script>
-<script src="donnees/corrections.js?v=20261129120407"></script>
-<script src="donnees/missions_principales.js?v=20261129120407"></script>
-<script src="donnees/photos_voisins.js?v=20261129120407"></script>
-<script src="donnees/missions_secondaires.js?v=20261129120407"></script>
-<script src="donnees/missions_ordre.js?v=20261129120407"></script>
-<script src="donnees/organisation.js?v=20261129120407"></script>
-<script src="donnees/regions.js?v=20261129120407"></script>
-<script src="donnees/eaux.js?v=20261129120407"></script>
-<script src="donnees/traduction_fr.js?v=20261129120407"></script>
-<script src="donnees/lieux_fr.js?v=20261129120407"></script>
-<script src="donnees/annonce.js?v=20261129120407"></script>
+<script src="lib/ol.js?v=20261129122320"></script>
+<script src="donnees/points_mapgenie.js?v=20261129122320"></script>
+<script src="lib/icones.js?v=20261129122320"></script>
+<script src="donnees/points_dexerto.js?v=20261129122320"></script>
+<script src="donnees/vehicules_dexerto.js?v=20261129122320"></script>
+<script src="donnees/points_gtadb.js?v=20261129122320"></script>
+<script src="donnees/points_scoop.js?v=20261129122320"></script>
+<script src="donnees/niadb.js?v=20261129122320"></script>
+<script src="donnees/niadb_vehicules.js?v=20261129122320"></script>
+<script src="donnees/vehicules_dexerto_perf.js?v=20261129122320"></script>
+<script src="donnees/planques_argent.js?v=20261129122320"></script>
+<script src="donnees/doublons.js?v=20261129122320"></script>
+<script src="donnees/corrections.js?v=20261129122320"></script>
+<script src="donnees/missions_principales.js?v=20261129122320"></script>
+<script src="donnees/photos_voisins.js?v=20261129122320"></script>
+<script src="donnees/missions_secondaires.js?v=20261129122320"></script>
+<script src="donnees/missions_ordre.js?v=20261129122320"></script>
+<script src="donnees/organisation.js?v=20261129122320"></script>
+<script src="donnees/regions.js?v=20261129122320"></script>
+<script src="donnees/eaux.js?v=20261129122320"></script>
+<script src="donnees/traduction_fr.js?v=20261129122320"></script>
+<script src="donnees/lieux_fr.js?v=20261129122320"></script>
+<script src="donnees/annonce.js?v=20261129122320"></script>
 <script>
 (function () {
   'use strict';
@@ -1809,7 +1810,7 @@
     else if (mode === 'all') countEl.innerHTML = catBarHtml(shown);
     else countEl.innerHTML = '';
     const n = { fav: 0, todo: 0, done: 0 };
-    for (const id in marks) { const m = marks[id]; if (m.fav) n.fav++; if (m.st) n[m.st]++; }
+    for (const id in marks) { if (!byIdEarly[id]) continue; const m = marks[id]; if (m.fav) n.fav++; if (m.st) n[m.st]++; }   // comme la liste ★ ◎ ✓ (sans les missions sans position)
     n.pins = pins.length;
     document.querySelectorAll('.tabs .tn').forEach(el => { el.textContent = n[el.dataset.n]; });
   }
@@ -1935,8 +1936,9 @@
       its.slice(0, subLimit).map(it => {
         const r = regionById[it.l.r], done = markOf(it.l.id).st === 'done';
         const nb = Number.isInteger(it.l.num) ? it.l.num + '. ' : '';
-        if (it.nopos) return `<div class="sub-it nopos${done ? ' done-cash' : ''}" data-nopos-id="${it.l.id}"><div><div class="t">${done ? '✓ ' : ''}${nb}${esc((lang === 'fr' && (window.MISSIONS_FR || {})[it.l.t]) || it.l.t)}</div><div class="s">${it.l.giver ? esc(it.l.giver) + ' · ' : ''}Position inconnue${it.l.who ? ' · ' + esc(it.l.who) : ''}</div></div><button class="np-done${done ? ' on' : ''}" title="${done ? 'Décocher' : 'Marquer comme faite'}">✓</button></div>`;
-        return `<div class="sub-it${done ? ' done-cash' : ''}" data-sub-id="${it.l.id}"><div><div class="t">${done ? '✓ ' : ''}${srt === 'ordre' ? nb : ''}${esc(it.l.t)}</div><div class="s">${srt === 'ordre' && it.l.giver ? esc(it.l.giver) + ' · ' : ''}${esc(r || '')}${here && srt !== 'dist' && srt !== 'az' ? (r ? ' · ' : '') + distTxt(it.d) : ''}</div></div><span class="v">${right(it)}</span></div>`;
+        const chk = `<button class="np-done${done ? ' on' : ''}" title="${done ? 'Décocher' : 'Marquer comme ' + doneWord(it.l.c).toLowerCase()}">✓</button>`;
+        if (it.nopos) return `<div class="sub-it nopos${done ? ' done-cash' : ''}" data-nopos-id="${it.l.id}"><div><div class="t">${nb}${esc((lang === 'fr' && (window.MISSIONS_FR || {})[it.l.t]) || it.l.t)}</div><div class="s">${it.l.giver ? esc(it.l.giver) + ' · ' : ''}Position inconnue${it.l.who ? ' · ' + esc(it.l.who) : ''}</div></div>${chk}</div>`;
+        return `<div class="sub-it${done ? ' done-cash' : ''}" data-sub-id="${it.l.id}"><div><div class="t">${srt === 'ordre' ? nb : ''}${esc(it.l.t)}</div><div class="s">${srt === 'ordre' && it.l.giver ? esc(it.l.giver) + ' · ' : ''}${esc(r || '')}${here && srt !== 'dist' && srt !== 'az' ? (r ? ' · ' : '') + distTxt(it.d) : ''}</div></div><span class="v">${right(it)}</span>${chk}</div>`;
       }).join('') +
       (its.length > subLimit ? `<button class="sub-more" data-sub-more>Voir les ${Math.min(30, its.length - subLimit)} suivants (${its.length - subLimit} de plus)</button>` : '');
     row.classList.add('sub-open');
@@ -1950,6 +1952,13 @@
     const np = e.target.closest('[data-nopos-id]');
     if (np) { if (e.target.closest('.np-done')) { setMark(+np.dataset.noposId, 'done'); renderSub(); } return; }
     const it = e.target.closest('[data-sub-id]');
+    if (it && e.target.closest('.np-done')) {   // coche sans quitter la liste
+      const id = +it.dataset.subId;
+      setMark(id, 'done');
+      if (popupFeature && popupFeature.get('loc').id === id) document.querySelectorAll('.marks button').forEach(b => b.classList.toggle('on', hasMark(id, b.dataset.mark)));
+      poiLayer.changed(); updateCounts(); renderSub();
+      return;
+    }
     if (it) goToFeature(byId[it.dataset.subId]);
   });
   document.getElementById('all-on').onclick = () => { soloPrev = null; DATA.categories.forEach(c => enabled.add(c.id)); saveEnabled(); syncChecks(); refreshPoints(); show.pins = true; saveShow(); applyPinsVisible(); renderMineList(); };

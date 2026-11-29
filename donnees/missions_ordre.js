@@ -111,7 +111,7 @@
     [3, 'Yago', 'Join a Street Race'], [3, 'Yago', 'Bumper to Bumper', J], [3, 'Yago', 'Race Against Yago', null, 3], [3, 'Yago', 'Brother to Brother', J],
     [3, 'Andy', 'Climbing the Cellerichain', L], [3, 'Andy', 'Pay the Cellerica Fee', L], [3, 'Andy', 'Peach!', L], [3, 'Andy', 'Read the Label', L], [3, 'Andy', 'Puff Puff Pass', L],
     [3, 'Yasmani', "Yasmani's Jewelry Jobs"], [3, 'Yasmani', "Yasmani's ATM Jobs"], [3, 'Yasmani', "Yasmani's Payday Loan Jobs"], [3, 'Yasmani', 'Steal the Gold Blammer'],
-    [3, 'Yasmani', "Yasmani's Bank Jobs"], [3, 'Yasmani', "That's Where the Money Is…"], [3, 'Yasmani', 'Tail the Security Van'],
+    [3, 'Yasmani', "Yasmani's Bank Jobs"], [4, 'Yasmani', "That's Where the Money Is…"], [3, 'Yasmani', 'Tail the Security Van'],
     [3, 'Randy', "Randy's Wish List"], [3, 'Randy', 'Dale Mamba'], [3, 'Randy', 'Mansion Thrax'], [3, 'Randy', 'Delivery Day'], [3, 'Randy', 'Collect the Tempesta'],
     [3, 'Tyrone', 'Take Out Kitty Litter'], [3, 'Tyrone', 'Spin On This'],
     [3, 'Dunk', "Dunk's Robbery Tips"],
@@ -125,6 +125,28 @@
     [0, 'Dodos Rising', 'Bring Out the Chimp'], [0, 'Dodos Rising', 'Sisters of the Sea'], [0, 'Dodos Rising', 'Twin Flames'], [0, 'Dodos Rising', 'Dodo Rise'],
     [0, 'Scarlet', 'Scarlet Sun']
   ];
+  // Chapitre : « That's Where the Money Is… » au chapitre 4 (GTABase et la liste des missions facultatives de PowerPyx).
+  // Kyle et Billy : ouvertes dès le chapitre 2 (Bloxodes, PowerPyx), mais le message qui les lance arrive souvent au chapitre 3.
+  const NOTE_CH = {
+    'Buddy?': " (le message de Kyle peut n'arriver qu'au chapitre 3, d'après GTABase et theclick.gg)",
+    'Mall Rats': " (Billy ne la propose souvent qu'au chapitre 3, d'après GTABase, oghub et theclick.gg)",
+    'The Impaler': " (souvent seulement au chapitre 3, après « Les glandeurs » (Mall Rats))",
+    'Hometown Heroes': " (souvent seulement au chapitre 3, après « Les glandeurs » (Mall Rats))"
+  };
+  // Noms de la version française, d'après gameta.gg (ses titres de missions principales sont les noms officiels).
+  // Les autres gardent leur nom anglais tant qu'on n'a pas trouvé leur nom français officiel.
+  Object.assign(window.MISSIONS_FR = window.MISSIONS_FR || {}, {
+    'Search for the Skunk Ape': 'Bases de la singerie-qui-pue', 'Maritime Dispute': 'Conflits maritimes',
+    'Buddy?': 'Mon pote ?', 'Veteran Hunted': 'Label vétéran',
+    'Thrillbillies': 'Thrillbilly', 'Twist Wrist, Smash, Grab': 'Self-défense', 'Mall Rats': 'Les glandeurs',
+    'The Impaler': "L'Impaler", 'Hometown Heroes': 'Héros locaux',
+    'Bumper to Bumper': 'Cul à cul', 'Brother to Brother': 'De frère à frère',
+    'Climbing the Cellerichain': 'Gravir la Cellerichaîne', 'Peach!': 'PÊCHE !', 'Read the Label': "Lire l'étiquette", 'Puff Puff Pass': 'Fais tourner',
+    'Mansion Thrax': 'Thrax de la villa', 'Dale Mamba': 'Allez la Mamba !',
+    'AudaCity Stunts': 'Cascades AudaCity', 'Catching a Whale': 'Chasse à la baleine', 'The Audacity': 'Quelle AudaCity !',
+    'The Last Mile: Backseat Pilot': 'Le dernier kilomètre : pilote de rechange', 'Sisters of the Sea': 'Sœurs de la mer',
+    'New Look': 'Nouveau style', 'Behind on Payments': 'Retard de paiement'   // missions principales hors numérotation
+  });
   const norm = (t) => String(t || '').toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
   const mine = D.locations.filter(l => l.c === 990002);
   const SRC = "_Source : liste, chapitre, personnage et missions ratables d'après PowerPyx._";
@@ -138,9 +160,12 @@
   LIST.forEach(([ch, giver, t, who, chEnd], i) => {
     const seq = i + 1, n = norm(t);
     const placed = mine.filter(l => norm(l.t) === n || norm(l.t).includes(n));   // ex. « Lost Vista (Dunk's Robbery Tips) »
-    if (placed.length) { placed.forEach(l => { l.seq = seq; l.giver = giver; }); return; }
+    if (placed.length) {
+      placed.forEach(l => { l.seq = seq; l.giver = giver; if (NOTE_CH[t]) l.d = (l.d || '').replace(/(\*\*Chapter:\*\* \d)/, '$1' + NOTE_CH[t]); });
+      return;
+    }
     const pl = PLACE[t];
-    const info = (who ? '**Playable:** ' + who + '\n' : '') + (ch ? '**Chapter:** ' + ch + '\n' : '') + (chEnd ? '**Missable:** seulement au chapitre ' + chEnd + '\n' : '');
+    const info = (who ? '**Playable:** ' + who + '\n' : '') + (ch ? '**Chapter:** ' + ch + (NOTE_CH[t] || '') + '\n' : '') + (chEnd ? '**Missable:** seulement au chapitre ' + chEnd + '\n' : '');
     if (pl && pl[0]) {
       D.locations.push({ id: 960300000 + seq, c: 990002, r: pl[0].r, x: pl[0].x + 8, y: pl[0].y + 8, seq, giver, t, chEnd: chEnd || undefined,
         d: '**Location:** ' + pl[1] + '\n**Location Accuracy:** Approximate\n' + info + (ch ? '' : '') + '_Source : départ d\'après ' + pl[2] + '._\n' + SRC });

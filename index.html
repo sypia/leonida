@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Leonida">
-<meta name="leonida-version" content="20261129000707">
+<meta name="leonida-version" content="20261129001312">
 <title>Leonida · Carte GTA VI</title>
 <meta name="description" content="Carte interactive de Leonida : lieux, objets à collectionner, cash, véhicules et missions. Coche ta progression et retrouve-la sur tous tes appareils.">
 <!-- Aperçu quand on partage un lien (messageries, réseaux) -->
@@ -28,7 +28,7 @@
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<link rel="stylesheet" href="lib/ol.css?v=20261129000707">
+<link rel="stylesheet" href="lib/ol.css?v=20261129001312">
 <style>
   /* Polices des noms de lieux (licence SIL OFL, voir lib/polices) */
   @font-face { font-family: 'Oswald'; font-weight: 400; font-display: swap; src: url(lib/polices/oswald-latin-400-normal.woff2) format('woff2'); }
@@ -153,7 +153,7 @@
   .set-blk { padding: 8px 0 6px; }
   .set-blk + .set-blk { border-top: 1px solid rgba(255, 255, 255, 0.07); }
   .set-sub { font-size: 12px; color: var(--muted); margin: 6px 0; }
-  .lvl { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-bottom: 6px; }
+  .lvl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-bottom: 6px; }
   .lvl button { min-width: 0; height: 32px; padding: 0 2px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.16); background: transparent;
     color: var(--muted); font: inherit; font-size: 11.5px; font-weight: 700; cursor: pointer; }
   @media (min-width: 601px) { .setp .lvl { gap: 3px; } .setp .lvl button { font-size: 10.5px; letter-spacing: -0.01em; padding: 0 1px; } }
@@ -284,6 +284,10 @@
   .grp-head .name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .grp-head .chev-b { display: grid; place-items: center; width: 26px; height: 26px; margin: -6px -4px -6px -8px; border-radius: 6px; flex: none; }
   .grp-head .chev-b:hover { background: rgba(255, 255, 255, 0.12); }
+  .grp-head .mine-ico, .pinr-ico { width: 13px; height: 13px; flex: none; color: #ff5a5f; display: grid; place-items: center; }
+  .grp-head .mine-ico svg, .pinr-ico svg { width: 13px; height: 13px; display: block; }
+  .mine-list { padding-left: 18px; }
+  .mine-list .pin-tip { padding: 4px 6px 8px; }
   .grp-head .gn { font-size: 10px; font-weight: 600; color: var(--muted); text-transform: none; letter-spacing: 0; }
   .grp:not(.grp-on) .grp-head .name { color: var(--muted); }
   .grp.collapsed .cats { display: none; }
@@ -694,7 +698,6 @@
       <button data-mode="fav" title="Tes favoris (second toucher : retour à tous les lieux)"><span class="ic">★</span> <span class="tn" data-n="fav">0</span></button>
       <button data-mode="todo" title="Tes lieux à visiter (second toucher : retour à tous les lieux)"><span class="ic">◎</span> <span class="tn" data-n="todo">0</span></button>
       <button data-mode="done" title="Ce que tu as coché (second toucher : retour à tous les lieux)"><span class="ic">✓</span> <span class="tn" data-n="done">0</span></button>
-      <button data-mode="pins" title="Tes épingles (second toucher : retour à tous les lieux)"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6-6.2-6-11a6 6 0 0 1 12 0c0 4.8-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg></span> <span class="tn" data-n="pins">0</span></button>
     </div>
       <button class="set-btn" id="set-btn" aria-expanded="false" aria-controls="disp" title="Réglages"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><span>Réglages</span></button>
     </div>
@@ -710,7 +713,6 @@
           <button class="chip-b" data-chap="1">1</button><button class="chip-b" data-chap="2">2</button><button class="chip-b" data-chap="3">3</button><button class="chip-b" data-chap="4">4</button><button class="chip-b" data-chap="5">5</button>
         </div>
         <div class="chap-note" id="chap-note"></div>
-        <button class="credits-btn sync-btn" id="set-sync" title="Synchro entre tes appareils"><span class="sync-dot"></span>Synchro entre tes appareils</button>
       </div>
       <div class="set-blk">
         <div class="disp-lab">Sur la carte</div>
@@ -742,7 +744,7 @@
   </div>
   <div class="side-list" id="side-list"></div>
   <div class="side-list hidden" id="marks-list"></div>
-  <div class="side-foot"><button class="credits-btn sync-btn" id="sync-btn" title="Synchro entre tes appareils"><span class="sync-dot"></span>Synchro</button> <button class="credits-btn" id="credits-btn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg>Crédits</button><a class="beta" id="beta" href="https://github.com/sypia/leonida/commits/main" target="_blank" rel="noopener" title="Code source et liste des modifications sur GitHub">bêta 1.103 · 29.11.26</a></div>
+  <div class="side-foot"><button class="credits-btn sync-btn" id="sync-btn" title="Synchro entre tes appareils"><span class="sync-dot"></span>Synchro</button> <button class="credits-btn" id="credits-btn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg>Crédits</button><a class="beta" id="beta" href="https://github.com/sypia/leonida/commits/main" target="_blank" rel="noopener" title="Code source et liste des modifications sur GitHub">bêta 1.104 · 29.11.26</a></div>
 </div>
 <div class="panel side-toggle" id="side-toggle" title="Afficher / masquer le panneau" role="button" tabindex="0" aria-expanded="false">
   <svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg>
@@ -777,24 +779,24 @@
 
 <div class="panel status">Zoom <b id="z">–</b> · x <b id="cx">–</b> · y <b id="cy">–</b></div>
 
-<script src="lib/ol.js?v=20261129000707"></script>
-<script src="donnees/points_mapgenie.js?v=20261129000707"></script>
-<script src="lib/icones.js?v=20261129000707"></script>
-<script src="donnees/points_dexerto.js?v=20261129000707"></script>
-<script src="donnees/points_gtadb.js?v=20261129000707"></script>
-<script src="donnees/points_scoop.js?v=20261129000707"></script>
-<script src="donnees/niadb.js?v=20261129000707"></script>
-<script src="donnees/niadb_vehicules.js?v=20261129000707"></script>
-<script src="donnees/planques_argent.js?v=20261129000707"></script>
-<script src="donnees/doublons.js?v=20261129000707"></script>
-<script src="donnees/corrections.js?v=20261129000707"></script>
-<script src="donnees/photos_voisins.js?v=20261129000707"></script>
-<script src="donnees/organisation.js?v=20261129000707"></script>
-<script src="donnees/regions.js?v=20261129000707"></script>
-<script src="donnees/eaux.js?v=20261129000707"></script>
-<script src="donnees/traduction_fr.js?v=20261129000707"></script>
-<script src="donnees/lieux_fr.js?v=20261129000707"></script>
-<script src="donnees/annonce.js?v=20261129000707"></script>
+<script src="lib/ol.js?v=20261129001312"></script>
+<script src="donnees/points_mapgenie.js?v=20261129001312"></script>
+<script src="lib/icones.js?v=20261129001312"></script>
+<script src="donnees/points_dexerto.js?v=20261129001312"></script>
+<script src="donnees/points_gtadb.js?v=20261129001312"></script>
+<script src="donnees/points_scoop.js?v=20261129001312"></script>
+<script src="donnees/niadb.js?v=20261129001312"></script>
+<script src="donnees/niadb_vehicules.js?v=20261129001312"></script>
+<script src="donnees/planques_argent.js?v=20261129001312"></script>
+<script src="donnees/doublons.js?v=20261129001312"></script>
+<script src="donnees/corrections.js?v=20261129001312"></script>
+<script src="donnees/photos_voisins.js?v=20261129001312"></script>
+<script src="donnees/organisation.js?v=20261129001312"></script>
+<script src="donnees/regions.js?v=20261129001312"></script>
+<script src="donnees/eaux.js?v=20261129001312"></script>
+<script src="donnees/traduction_fr.js?v=20261129001312"></script>
+<script src="donnees/lieux_fr.js?v=20261129001312"></script>
+<script src="donnees/annonce.js?v=20261129001312"></script>
 <script>
 (function () {
   'use strict';
@@ -1262,7 +1264,7 @@
     if (a) Object.keys(show).forEach(k => { if (a[k] === false) show[k] = false; });
     else if (localStorage.getItem('leonida.masquerVisites') === '1') show.done = false;
   } catch (e) {}
-  show.pins = show.fav = show.todo = true;   // seul « ce que j'ai déjà fait » peut encore être masqué (Réglages)
+  show.fav = show.todo = true;   // favoris et lieux à visiter toujours visibles ; « Mes lieux » se cache depuis sa rubrique
   const saveShow = () => { try { localStorage.setItem(SHOW_KEY, JSON.stringify(show)); } catch (e) {} };
   const hiddenByMarks = (id) => { const m = markOf(id); return (m.fav && !show.fav) || (m.st === 'todo' && !show.todo) || (m.st === 'done' && !show.done) || spoiler(id); };
   // --- Ma progression : chapitre en cours (retenu dans le navigateur) ---
@@ -1634,9 +1636,27 @@
   const CHECK = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
   const esc = (s) => String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
 
+  const PIN_ICO_S = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6-6.2-6-11a6 6 0 0 1 12 0c0 4.8-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg>';
+  // « Mes lieux » : tes épingles, comme une rubrique (afficher / masquer, liste, aller à une épingle)
+  function renderMineList() {
+    const box = listEl.querySelector('.mine-list'); if (!box) return;
+    try { renderMineInto(box); } catch (e) {}   // appelé avant l'initialisation des épingles : rien à faire
+  }
+  function renderMineInto(box) {
+    const list = pins.slice().sort((a, b) => b.t - a.t);
+    const g = box.closest('.grp');
+    g.classList.toggle('grp-on', !!show.pins);
+    g.querySelector('[data-mine-n]').textContent = list.length ? list.length : '';
+    box.innerHTML = list.map(p => `<div class="sub-it pinr" data-pinr="${esc(p.id)}" data-name="${esc(((p.txt || '') + ' ' + placeName(p)).toLowerCase())}"><span class="pinr-ico">${PIN_ICO_S}</span>
+        <div><div class="t">${p.txt ? esc(firstLine(p.txt)) : '<span style="color:var(--muted)">Lieu sans texte</span>'}</div><div class="s">${esc(placeName(p))}</div></div></div>`).join('') +
+      '<div class="pin-tip">Appui long sur la carte (ou clic droit) pour ajouter un lieu à toi.</div>';
+  }
   function buildPanel() {
     prepareFr();   // pour chercher une catégorie dans les deux langues
-    const html = [];
+    const html = [`<div class="grp grp-mine collapsed" data-g="mine">
+        <div class="grp-head"><span class="chev-b" data-fold title="Ouvrir ou fermer la liste"><svg class="chev" viewBox="0 0 10 10"><path d="M2 3.5l3 3 3-3" stroke="currentColor" fill="none" stroke-width="1.5"/></svg></span>
+        <span class="mine-ico">${PIN_ICO_S}</span><span class="name" title="Afficher ou masquer tes lieux sur la carte">Mes lieux</span>
+        <span class="gn" data-mine-n></span></div><div class="cats mine-list"></div></div>`];
     for (const g of groups) {
       const col = groupColor[g.id];
       const cats = g.cats.map(id => catById[id]).filter(c => c && catAllowed(c.id)).sort((a, b) => a.order - b.order);
@@ -1654,6 +1674,7 @@
     listEl.innerHTML = html.join('');
     delete listEl.dataset.view;
     syncChecks();
+    renderMineList();
   }
   function syncChecks() {
     if (subCat != null && !(enabled.size === 1 && enabled.has(subCat))) closeSub();
@@ -1691,7 +1712,19 @@
     if (fold) { fold.closest('.grp').classList.toggle('collapsed'); syncFoldBtn(); return; }
     const pb = e.target.closest('[data-price]');
     if (pb) { e.stopPropagation(); openVeh('value'); return; }
+    const pr = e.target.closest('[data-pinr]');
+    if (pr) {
+      const f = pinSource.getFeatures().find(x => x.get('pin').id === pr.dataset.pinr);
+      if (f) { if (!show.pins) { show.pins = true; saveShow(); applyPinsVisible(); renderMineList(); } goToPin(f, 'view'); }
+      return;
+    }
     const head = e.target.closest('.grp-head');
+    if (head && head.parentElement.dataset.g === 'mine') {
+      show.pins = !show.pins; saveShow(); applyPinsVisible();
+      if (show.pins) head.parentElement.classList.remove('collapsed');
+      renderMineList(); syncFoldBtn(); if (!show.pins && pinOpen) closePopup();
+      return;
+    }
     if (head) {
       // Le nom du groupe : n'affiche que ce groupe et l'ouvre ; second clic : retour à la sélection d'avant
       const grp = head.parentElement, g = groups.find(x => x.id === +grp.dataset.g);
@@ -1798,8 +1831,8 @@
     const it = e.target.closest('[data-sub-id]');
     if (it) goToFeature(byId[it.dataset.subId]);
   });
-  document.getElementById('all-on').onclick = () => { soloPrev = null; DATA.categories.forEach(c => enabled.add(c.id)); saveEnabled(); syncChecks(); refreshPoints(); };
-  document.getElementById('all-off').onclick = () => { soloPrev = null; DATA.categories.forEach(c => enabled.delete(c.id)); saveEnabled(); syncChecks(); refreshPoints(); closePopup(); };
+  document.getElementById('all-on').onclick = () => { soloPrev = null; DATA.categories.forEach(c => enabled.add(c.id)); saveEnabled(); syncChecks(); refreshPoints(); show.pins = true; saveShow(); applyPinsVisible(); renderMineList(); };
+  document.getElementById('all-off').onclick = () => { soloPrev = null; DATA.categories.forEach(c => enabled.delete(c.id)); saveEnabled(); syncChecks(); refreshPoints(); closePopup(); show.pins = false; saveShow(); applyPinsVisible(); renderMineList(); };
   const foldBtn = document.getElementById('fold-all');
   foldBtn.onclick = () => {
     const grps = listEl.querySelectorAll('.grp');
@@ -1938,11 +1971,11 @@
     }
     listEl.querySelectorAll('.grp').forEach(g => {
       let any = false;
-      g.querySelectorAll('.cat').forEach(c => {
+      g.querySelectorAll('.cat, .pinr').forEach(c => {
         const ok = !q || norm(c.dataset.name).includes(q);
         c.classList.toggle('hidden', !ok); any = any || ok;
       });
-      g.classList.toggle('hidden', !any);
+      g.classList.toggle('hidden', !any && !(g.dataset.g === 'mine' && !q));
       if (q) g.classList.remove('collapsed');
     });
     clearTimeout(searchTimer);
@@ -3125,7 +3158,6 @@
     if (!t) syncSoon();
   }
   document.getElementById('lvl-row').addEventListener('click', (e) => { const b = e.target.closest('[data-lvl]'); if (b) setHelpLevel(+b.dataset.lvl); });
-  document.getElementById('set-sync').onclick = () => openSyncDialog();
   renderLevel();
 
   function goToFeature(f) {
@@ -3356,7 +3388,7 @@
     pinSource.addFeatures(pins.map(p => pinFeature(p, 'own')));
     if (temp) pinSource.addFeature(temp);
     updateCounts();
-    if (mode === 'pins') renderPinsList();
+    renderMineList();
   }
 
   // Nom du quartier / de la ville et du comté sous une épingle

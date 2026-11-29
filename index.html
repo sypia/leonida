@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Leonida">
-<meta name="leonida-version" content="20261129012415">
+<meta name="leonida-version" content="20261129012801">
 <title>Leonida · Carte GTA VI</title>
 <meta name="description" content="Carte interactive de Leonida : lieux, objets à collectionner, cash, véhicules et missions. Coche ta progression et retrouve-la sur tous tes appareils.">
 <!-- Aperçu quand on partage un lien (messageries, réseaux) -->
@@ -28,7 +28,7 @@
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<link rel="stylesheet" href="lib/ol.css?v=20261129012415">
+<link rel="stylesheet" href="lib/ol.css?v=20261129012801">
 <style>
   /* Polices des noms de lieux (licence SIL OFL, voir lib/polices) */
   @font-face { font-family: 'Oswald'; font-weight: 400; font-display: swap; src: url(lib/polices/oswald-latin-400-normal.woff2) format('woff2'); }
@@ -751,7 +751,7 @@
   </div>
   <div class="side-list" id="side-list"></div>
   <div class="side-list hidden" id="marks-list"></div>
-  <div class="side-foot"><button class="credits-btn sync-btn" id="sync-btn" title="Synchro entre tes appareils"><span class="sync-dot"></span>Synchro</button> <button class="credits-btn" id="credits-btn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg>Crédits</button><a class="beta" id="beta" href="https://github.com/sypia/leonida/commits/main" target="_blank" rel="noopener" title="Code source et liste des modifications sur GitHub">bêta 1.114 · 29.11.26</a></div>
+  <div class="side-foot"><button class="credits-btn sync-btn" id="sync-btn" title="Synchro entre tes appareils"><span class="sync-dot"></span>Synchro</button> <button class="credits-btn" id="credits-btn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg>Crédits</button><a class="beta" id="beta" href="https://github.com/sypia/leonida/commits/main" target="_blank" rel="noopener" title="Code source et liste des modifications sur GitHub">bêta 1.115 · 29.11.26</a></div>
 </div>
 <div class="panel side-toggle" id="side-toggle" title="Afficher / masquer le panneau" role="button" tabindex="0" aria-expanded="false">
   <svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg>
@@ -786,25 +786,25 @@
 
 <div class="panel status">Zoom <b id="z">–</b> · x <b id="cx">–</b> · y <b id="cy">–</b></div>
 
-<script src="lib/ol.js?v=20261129012415"></script>
-<script src="donnees/points_mapgenie.js?v=20261129012415"></script>
-<script src="lib/icones.js?v=20261129012415"></script>
-<script src="donnees/points_dexerto.js?v=20261129012415"></script>
-<script src="donnees/points_gtadb.js?v=20261129012415"></script>
-<script src="donnees/points_scoop.js?v=20261129012415"></script>
-<script src="donnees/niadb.js?v=20261129012415"></script>
-<script src="donnees/niadb_vehicules.js?v=20261129012415"></script>
-<script src="donnees/planques_argent.js?v=20261129012415"></script>
-<script src="donnees/doublons.js?v=20261129012415"></script>
-<script src="donnees/corrections.js?v=20261129012415"></script>
-<script src="donnees/photos_voisins.js?v=20261129012415"></script>
-<script src="donnees/missions_secondaires.js?v=20261129012415"></script>
-<script src="donnees/organisation.js?v=20261129012415"></script>
-<script src="donnees/regions.js?v=20261129012415"></script>
-<script src="donnees/eaux.js?v=20261129012415"></script>
-<script src="donnees/traduction_fr.js?v=20261129012415"></script>
-<script src="donnees/lieux_fr.js?v=20261129012415"></script>
-<script src="donnees/annonce.js?v=20261129012415"></script>
+<script src="lib/ol.js?v=20261129012801"></script>
+<script src="donnees/points_mapgenie.js?v=20261129012801"></script>
+<script src="lib/icones.js?v=20261129012801"></script>
+<script src="donnees/points_dexerto.js?v=20261129012801"></script>
+<script src="donnees/points_gtadb.js?v=20261129012801"></script>
+<script src="donnees/points_scoop.js?v=20261129012801"></script>
+<script src="donnees/niadb.js?v=20261129012801"></script>
+<script src="donnees/niadb_vehicules.js?v=20261129012801"></script>
+<script src="donnees/planques_argent.js?v=20261129012801"></script>
+<script src="donnees/doublons.js?v=20261129012801"></script>
+<script src="donnees/corrections.js?v=20261129012801"></script>
+<script src="donnees/photos_voisins.js?v=20261129012801"></script>
+<script src="donnees/missions_secondaires.js?v=20261129012801"></script>
+<script src="donnees/organisation.js?v=20261129012801"></script>
+<script src="donnees/regions.js?v=20261129012801"></script>
+<script src="donnees/eaux.js?v=20261129012801"></script>
+<script src="donnees/traduction_fr.js?v=20261129012801"></script>
+<script src="donnees/lieux_fr.js?v=20261129012801"></script>
+<script src="donnees/annonce.js?v=20261129012801"></script>
 <script>
 (function () {
   'use strict';
@@ -956,7 +956,7 @@
 
   // Vue d'ensemble et zoom minimum (on ne peut pas trop dézoomer)
   // Sur ordinateur, le menu ouvert couvre la gauche : la carte se centre sur la partie visible, à sa droite
-  const menuPad = () => { try { return !isPhone() && sideOpen() ? Math.round(document.getElementById('side').getBoundingClientRect().right) : 0; } catch (e) { return 0; } };
+  const menuPad = () => { try { return !isPhone() && sideOpen() ? (() => { const sd = document.getElementById('side'); return sd.offsetLeft + sd.offsetWidth; })() : 0; } catch (e) { return 0; } };
   function fitAll(duration) {
     view.fit(LAND, { padding: [30, 30, 30, 30 + menuPad()], duration: duration || 0 });
   }
@@ -997,10 +997,21 @@
 
   function applyRes(r) {
     const size = map.getSize();
-    const cx = anchorCoord[0] - (anchorPx[0] - size[0] / 2) * r;
-    const cy = anchorCoord[1] + (anchorPx[1] - size[1] / 2) * r;
+    let cx = anchorCoord[0] - (anchorPx[0] - size[0] / 2) * r;
+    let cy = anchorCoord[1] + (anchorPx[1] - size[1] / 2) * r;
+    // En dézoomant, la vue glisse peu à peu vers la vue d'ensemble : au dézoom maximal, la carte est pile centrée
+    const mx = maxRes();
+    if (r > view.getResolution() && r > mx / 2) {
+      const t = Math.min(1, (r - mx / 2) / (mx / 2)), c = overviewCenter(r);
+      cx += (c[0] - cx) * t; cy += (c[1] - cy) * t;
+    }
     view.setResolution(r);
     view.setCenter([cx, cy]);
+  }
+  // Centre de la vue d'ensemble pour une résolution donnée (décalé à droite du menu sur ordinateur)
+  function overviewCenter(r) {
+    const c = ol.extent.getCenter(LAND);
+    return [c[0] - menuPad() * r / 2, c[1]];
   }
 
   function step() {
@@ -2058,7 +2069,13 @@
     document.getElementById('side').classList.toggle('closed', !open);
     document.body.classList.toggle('side-closed', !open);
     toggleEl.setAttribute('aria-expanded', open ? 'true' : 'false');
-    try { if (!isPhone()) rebuildView(false); } catch (e) {}   // ordinateur : la carte se recentre à droite du menu (ou sur toute la largeur)
+    try {
+      if (!isPhone()) {
+        const out = view.getResolution() >= view.getMaxResolution() * 0.97;   // vue d'ensemble : on la recadre tout de suite
+        rebuildView(false);
+        if (out || view.getResolution() >= view.getMaxResolution() * 0.97) { targetRes = null; fitAll(250); }
+      }
+    } catch (e) {}   // ordinateur : la carte se recentre à droite du menu (ou sur toute la largeur)
   }
   // Téléphone : glisser le menu vers le bas pour le refermer. Depuis la zone du titre, ou depuis la liste
   // quand elle est déjà tout en haut (sinon le glissement fait simplement remonter la liste). Le menu suit le doigt.

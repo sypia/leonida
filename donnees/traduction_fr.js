@@ -161,7 +161,7 @@ window.TRAD_FR = (function () {
     'Kitty Litter Lab': 'Labo Kitty Litter',
     // Catégories reprises de la carte Dexerto
     'Story Mission': 'Mission principale',
-    'Strangers & Freaks': 'Inconnus et détraqués',
+    'Strangers & Freaks': 'Missions secondaires',
     'Easter Egg': 'Easter egg',
     'Car Theft Request': 'Vol de voiture sur commande',
     'Safehouse': 'Planque',

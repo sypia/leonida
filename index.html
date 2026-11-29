@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Leonida">
-<meta name="leonida-version" content="20261129011256">
+<meta name="leonida-version" content="20261129011551">
 <title>Leonida · Carte GTA VI</title>
 <meta name="description" content="Carte interactive de Leonida : lieux, objets à collectionner, cash, véhicules et missions. Coche ta progression et retrouve-la sur tous tes appareils.">
 <!-- Aperçu quand on partage un lien (messageries, réseaux) -->
@@ -28,7 +28,7 @@
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<link rel="stylesheet" href="lib/ol.css?v=20261129011256">
+<link rel="stylesheet" href="lib/ol.css?v=20261129011551">
 <style>
   /* Polices des noms de lieux (licence SIL OFL, voir lib/polices) */
   @font-face { font-family: 'Oswald'; font-weight: 400; font-display: swap; src: url(lib/polices/oswald-latin-400-normal.woff2) format('woff2'); }
@@ -575,6 +575,12 @@
   .popup .pin-actions button.primary { background: #2fbf71; border-color: #2fbf71; color: #08130d; }
   .popup .pin-actions button.primary:hover { background: #3ad07f; }
   .popup .pin-actions button.danger { background: rgba(239, 71, 111, 0.2); border-color: #ef476f; color: #ff8fa8; }
+  .popup .pin-desc { margin-top: 4px; font-size: 13px; line-height: 1.45; white-space: pre-wrap; word-break: break-word; color: var(--text); opacity: 0.9; }
+  .popup .pin-title {
+    display: block; width: 100%; margin-top: 9px; padding: 8px 10px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(0, 0, 0, 0.25); color: var(--text); font: inherit; font-size: 14px; font-weight: 600; outline: none;
+  }
+  .popup .pin-title:focus { border-color: rgba(255, 255, 255, 0.35); }
   .popup .pin-text {
     display: block; width: 100%; min-height: 66px; margin-top: 9px; padding: 8px 10px; resize: vertical;
     border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(0, 0, 0, 0.25);
@@ -640,7 +646,7 @@
     body.ram-on .side-toggle, body.ram-on .me-btn { display: none; }
     .side-foot { border-top: 0; padding: 6px 72px calc(var(--sb) + 9px) 14px; }   /* « Crédits » centré sur la flèche, à sa gauche */
     .popup { width: min(300px, 86vw); }
-    .popup .pin-text { font-size: 16px; }   /* 16 px : évite le zoom automatique d'iOS */
+    .popup .pin-text, .popup .pin-title { font-size: 16px; }   /* 16 px : évite le zoom automatique d'iOS */
     .popup .pin-hint { display: none; }
   }
   /* ===== Style « liseré » : bordures en dégradé, faites par le fond du bouton (deux couches) pour un trait net.
@@ -745,7 +751,7 @@
   </div>
   <div class="side-list" id="side-list"></div>
   <div class="side-list hidden" id="marks-list"></div>
-  <div class="side-foot"><button class="credits-btn sync-btn" id="sync-btn" title="Synchro entre tes appareils"><span class="sync-dot"></span>Synchro</button> <button class="credits-btn" id="credits-btn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg>Crédits</button><a class="beta" id="beta" href="https://github.com/sypia/leonida/commits/main" target="_blank" rel="noopener" title="Code source et liste des modifications sur GitHub">bêta 1.111 · 29.11.26</a></div>
+  <div class="side-foot"><button class="credits-btn sync-btn" id="sync-btn" title="Synchro entre tes appareils"><span class="sync-dot"></span>Synchro</button> <button class="credits-btn" id="credits-btn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg>Crédits</button><a class="beta" id="beta" href="https://github.com/sypia/leonida/commits/main" target="_blank" rel="noopener" title="Code source et liste des modifications sur GitHub">bêta 1.112 · 29.11.26</a></div>
 </div>
 <div class="panel side-toggle" id="side-toggle" title="Afficher / masquer le panneau" role="button" tabindex="0" aria-expanded="false">
   <svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg>
@@ -780,25 +786,25 @@
 
 <div class="panel status">Zoom <b id="z">–</b> · x <b id="cx">–</b> · y <b id="cy">–</b></div>
 
-<script src="lib/ol.js?v=20261129011256"></script>
-<script src="donnees/points_mapgenie.js?v=20261129011256"></script>
-<script src="lib/icones.js?v=20261129011256"></script>
-<script src="donnees/points_dexerto.js?v=20261129011256"></script>
-<script src="donnees/points_gtadb.js?v=20261129011256"></script>
-<script src="donnees/points_scoop.js?v=20261129011256"></script>
-<script src="donnees/niadb.js?v=20261129011256"></script>
-<script src="donnees/niadb_vehicules.js?v=20261129011256"></script>
-<script src="donnees/planques_argent.js?v=20261129011256"></script>
-<script src="donnees/doublons.js?v=20261129011256"></script>
-<script src="donnees/corrections.js?v=20261129011256"></script>
-<script src="donnees/photos_voisins.js?v=20261129011256"></script>
-<script src="donnees/missions_secondaires.js?v=20261129011256"></script>
-<script src="donnees/organisation.js?v=20261129011256"></script>
-<script src="donnees/regions.js?v=20261129011256"></script>
-<script src="donnees/eaux.js?v=20261129011256"></script>
-<script src="donnees/traduction_fr.js?v=20261129011256"></script>
-<script src="donnees/lieux_fr.js?v=20261129011256"></script>
-<script src="donnees/annonce.js?v=20261129011256"></script>
+<script src="lib/ol.js?v=20261129011551"></script>
+<script src="donnees/points_mapgenie.js?v=20261129011551"></script>
+<script src="lib/icones.js?v=20261129011551"></script>
+<script src="donnees/points_dexerto.js?v=20261129011551"></script>
+<script src="donnees/points_gtadb.js?v=20261129011551"></script>
+<script src="donnees/points_scoop.js?v=20261129011551"></script>
+<script src="donnees/niadb.js?v=20261129011551"></script>
+<script src="donnees/niadb_vehicules.js?v=20261129011551"></script>
+<script src="donnees/planques_argent.js?v=20261129011551"></script>
+<script src="donnees/doublons.js?v=20261129011551"></script>
+<script src="donnees/corrections.js?v=20261129011551"></script>
+<script src="donnees/photos_voisins.js?v=20261129011551"></script>
+<script src="donnees/missions_secondaires.js?v=20261129011551"></script>
+<script src="donnees/organisation.js?v=20261129011551"></script>
+<script src="donnees/regions.js?v=20261129011551"></script>
+<script src="donnees/eaux.js?v=20261129011551"></script>
+<script src="donnees/traduction_fr.js?v=20261129011551"></script>
+<script src="donnees/lieux_fr.js?v=20261129011551"></script>
+<script src="donnees/annonce.js?v=20261129011551"></script>
 <script>
 (function () {
   'use strict';
@@ -3381,7 +3387,9 @@
   // ===========================================================================
   const PINS_KEY = 'leonida.epingles.v1';
   const PIN_COLOR = '#ff5a5f';
-  const PIN_MAX = 300;   // longueur max du texte
+  const PIN_MAX = 300;   // longueur max du texte (titre + description, stockés ensemble : la première ligne est le titre)
+  const PIN_TITLE_MAX = 60;
+  const pinParts = (txt) => { const t = String(txt || ''), i = t.indexOf('\n'); return i < 0 ? [t.trim(), ''] : [t.slice(0, i).trim(), t.slice(i + 1).trim()]; };
   const validPin = (p) => p && typeof p.x === 'number' && typeof p.y === 'number' && isFinite(p.x) && isFinite(p.y);
   const cleanPin = (p) => ({ id: String(p.id), x: Math.round(p.x), y: Math.round(p.y), txt: String(p.txt || '').slice(0, PIN_MAX), t: +p.t || Date.now() });
   let pins = [];
@@ -3480,19 +3488,23 @@
   function pinCardHtml(f, state) {
     const p = f.get('pin'), kind = f.get('kind');
     const place = placeName(p);
-    const title = p.txt ? `<h3 class="pin-txt">${esc(p.txt)}</h3>` : '<h3 class="pin-txt none">Épingle sans texte</h3>';
+    const [tt, dd] = pinParts(p.txt);
+    const title = (tt ? `<h3 class="pin-txt">${esc(tt)}</h3>` : '<h3 class="pin-txt none">Lieu sans titre</h3>') +
+      (dd ? `<div class="pin-desc">${esc(dd)}</div>` : '');
     const head = (t) => `<div class="body noimg"><div class="cat-line"><span class="badge pin-b">${PIN_ICO}</span>${t}</div>`;
     if (state === 'edit') {
-      return head(kind === 'draft' ? 'Nouvelle épingle' : 'Modifier l\'épingle') +
-        `<textarea class="pin-text" maxlength="${PIN_MAX}" placeholder="Ton petit texte (facultatif)">${esc(p.txt)}</textarea>
-        <div class="pin-hint">Entrée pour enregistrer, Maj + Entrée pour aller à la ligne</div>
+      const [et, ed] = pinParts(p.txt);
+      return head(kind === 'draft' ? 'Nouveau lieu' : 'Modifier le lieu') +
+        `<input class="pin-title" maxlength="${PIN_TITLE_MAX}" placeholder="Titre" value="${esc(et)}">
+        <textarea class="pin-text" maxlength="${PIN_MAX - PIN_TITLE_MAX - 1}" placeholder="Description (facultatif)">${esc(ed)}</textarea>
+        <div class="pin-hint">Entrée dans le titre ou Ctrl + Entrée pour enregistrer</div>
         <div class="pin-actions two"><button data-pa="cancel">Annuler</button><button data-pa="save" class="primary">Enregistrer</button></div></div>`;
     }
     if (state === 'shared') {
-      return head('Épingle partagée') + title + `<div class="region">${esc(place)}</div>
+      return head('Lieu partagé') + title + `<div class="region">${esc(place)}</div>
         <div class="pin-actions two"><button data-pa="ignore">Ignorer</button><button data-pa="keep" class="primary">Enregistrer sur ma carte</button></div></div>`;
     }
-    return head('Épingle') + title + `<div class="region">${esc(place)}</div>
+    return head('Mon lieu') + title + `<div class="region">${esc(place)}</div>
       <div class="pin-actions"><button data-pa="edit">✎ Modifier</button><button data-pa="share">↗ Partager</button><button data-pa="del">✕ Supprimer</button></div>
       <div class="share-msg" aria-live="polite"></div></div>`;
   }
@@ -3549,12 +3561,16 @@
       }, 80);
     }
     if (state === 'edit') {
-      const ta = cardEl.querySelector('.pin-text');
-      ta.onkeydown = (e) => {
-        if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); savePin(); }
+      const ti = cardEl.querySelector('.pin-title'), ta = cardEl.querySelector('.pin-text');
+      ti.onkeydown = (e) => {
+        if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); savePin(); }
         if (e.key === 'Escape') { e.preventDefault(); cancelEdit(); }
       };
-      setTimeout(() => { try { ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); } catch (e) {} }, 30);
+      ta.onkeydown = (e) => {
+        if (e.key === 'Enter' && (e.ctrlKey || e.metaKey) && !e.isComposing) { e.preventDefault(); savePin(); }
+        if (e.key === 'Escape') { e.preventDefault(); cancelEdit(); }
+      };
+      setTimeout(() => { try { ti.focus(); ti.setSelectionRange(ti.value.length, ti.value.length); } catch (e) {} }, 30);
     }
   }
   // Appelée à chaque fermeture de fiche : retire le brouillon ou l'épingle reçue non enregistrés
@@ -3576,9 +3592,12 @@
   }
   function savePin() {
     const f = pinOpen; if (!f) return;
-    const ta = cardEl.querySelector('.pin-text');
+    const ti = cardEl.querySelector('.pin-title'), ta = cardEl.querySelector('.pin-text');
     const p = f.get('pin');
-    p.txt = ta ? ta.value.trim().slice(0, PIN_MAX) : p.txt;
+    if (ti) {
+      const t = ti.value.replace(/\s+/g, ' ').trim().slice(0, PIN_TITLE_MAX), d = ta ? ta.value.trim() : '';
+      p.txt = (d ? t + '\n' + d : t).slice(0, PIN_MAX);
+    }
     p.t = Date.now();
     if (f.get('kind') !== 'own') { p.id = newPinId(); pins.push(p); }
     savePins();

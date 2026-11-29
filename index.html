@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Leonida">
-<meta name="leonida-version" content="20261129005611">
+<meta name="leonida-version" content="20261129010227">
 <title>Leonida · Carte GTA VI</title>
 <meta name="description" content="Carte interactive de Leonida : lieux, objets à collectionner, cash, véhicules et missions. Coche ta progression et retrouve-la sur tous tes appareils.">
 <!-- Aperçu quand on partage un lien (messageries, réseaux) -->
@@ -28,7 +28,7 @@
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<link rel="stylesheet" href="lib/ol.css?v=20261129005611">
+<link rel="stylesheet" href="lib/ol.css?v=20261129010227">
 <style>
   /* Polices des noms de lieux (licence SIL OFL, voir lib/polices) */
   @font-face { font-family: 'Oswald'; font-weight: 400; font-display: swap; src: url(lib/polices/oswald-latin-400-normal.woff2) format('woff2'); }
@@ -745,7 +745,7 @@
   </div>
   <div class="side-list" id="side-list"></div>
   <div class="side-list hidden" id="marks-list"></div>
-  <div class="side-foot"><button class="credits-btn sync-btn" id="sync-btn" title="Synchro entre tes appareils"><span class="sync-dot"></span>Synchro</button> <button class="credits-btn" id="credits-btn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg>Crédits</button><a class="beta" id="beta" href="https://github.com/sypia/leonida/commits/main" target="_blank" rel="noopener" title="Code source et liste des modifications sur GitHub">bêta 1.109 · 29.11.26</a></div>
+  <div class="side-foot"><button class="credits-btn sync-btn" id="sync-btn" title="Synchro entre tes appareils"><span class="sync-dot"></span>Synchro</button> <button class="credits-btn" id="credits-btn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg>Crédits</button><a class="beta" id="beta" href="https://github.com/sypia/leonida/commits/main" target="_blank" rel="noopener" title="Code source et liste des modifications sur GitHub">bêta 1.110 · 29.11.26</a></div>
 </div>
 <div class="panel side-toggle" id="side-toggle" title="Afficher / masquer le panneau" role="button" tabindex="0" aria-expanded="false">
   <svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg>
@@ -780,25 +780,25 @@
 
 <div class="panel status">Zoom <b id="z">–</b> · x <b id="cx">–</b> · y <b id="cy">–</b></div>
 
-<script src="lib/ol.js?v=20261129005611"></script>
-<script src="donnees/points_mapgenie.js?v=20261129005611"></script>
-<script src="lib/icones.js?v=20261129005611"></script>
-<script src="donnees/points_dexerto.js?v=20261129005611"></script>
-<script src="donnees/points_gtadb.js?v=20261129005611"></script>
-<script src="donnees/points_scoop.js?v=20261129005611"></script>
-<script src="donnees/niadb.js?v=20261129005611"></script>
-<script src="donnees/niadb_vehicules.js?v=20261129005611"></script>
-<script src="donnees/planques_argent.js?v=20261129005611"></script>
-<script src="donnees/doublons.js?v=20261129005611"></script>
-<script src="donnees/corrections.js?v=20261129005611"></script>
-<script src="donnees/photos_voisins.js?v=20261129005611"></script>
-<script src="donnees/missions_secondaires.js?v=20261129005611"></script>
-<script src="donnees/organisation.js?v=20261129005611"></script>
-<script src="donnees/regions.js?v=20261129005611"></script>
-<script src="donnees/eaux.js?v=20261129005611"></script>
-<script src="donnees/traduction_fr.js?v=20261129005611"></script>
-<script src="donnees/lieux_fr.js?v=20261129005611"></script>
-<script src="donnees/annonce.js?v=20261129005611"></script>
+<script src="lib/ol.js?v=20261129010227"></script>
+<script src="donnees/points_mapgenie.js?v=20261129010227"></script>
+<script src="lib/icones.js?v=20261129010227"></script>
+<script src="donnees/points_dexerto.js?v=20261129010227"></script>
+<script src="donnees/points_gtadb.js?v=20261129010227"></script>
+<script src="donnees/points_scoop.js?v=20261129010227"></script>
+<script src="donnees/niadb.js?v=20261129010227"></script>
+<script src="donnees/niadb_vehicules.js?v=20261129010227"></script>
+<script src="donnees/planques_argent.js?v=20261129010227"></script>
+<script src="donnees/doublons.js?v=20261129010227"></script>
+<script src="donnees/corrections.js?v=20261129010227"></script>
+<script src="donnees/photos_voisins.js?v=20261129010227"></script>
+<script src="donnees/missions_secondaires.js?v=20261129010227"></script>
+<script src="donnees/organisation.js?v=20261129010227"></script>
+<script src="donnees/regions.js?v=20261129010227"></script>
+<script src="donnees/eaux.js?v=20261129010227"></script>
+<script src="donnees/traduction_fr.js?v=20261129010227"></script>
+<script src="donnees/lieux_fr.js?v=20261129010227"></script>
+<script src="donnees/annonce.js?v=20261129010227"></script>
 <script>
 (function () {
   'use strict';
@@ -1198,8 +1198,8 @@
   const LEVELS = [null,
     { n: 'Touriste', d: 'Bars, restos, boutiques, services, transports et lieux à voir.' },
     { n: 'Explorateur', d: 'En plus : activités, courses, objets à collectionner et missions.' },
-    { n: 'Chasseur', d: 'En plus : cash, braquages, véhicules à voler (sans leur prix) et opérations illégales.' },
-    { n: 'Tricheur', d: 'Tout : easter eggs, prix des véhicules et billets dorés, avec les astuces et les codes déjà ouverts.' }];
+    { n: 'Chasseur', d: 'En plus : braquages, véhicules à voler, planques et opérations illégales, sans les prix des véhicules ni les montants des planques.' },
+    { n: 'Tricheur', d: "Tout : easter eggs, prix des véhicules, montants des planques et billets dorés, avec les astuces et les codes déjà ouverts." }];
   const GROUP_LEVEL = { 990100: 1, 27132: 1, 27131: 1, 991001: 1, 991002: 1,
     990000: 2, 27123: 2, 27136: 2, 27137: 2, 27141: 2, 27138: 2, 27134: 2, 27144: 2,
     27129: 3, 27130: 3, 27140: 3, 990400: 4 };   // 990400 : Easter eggs, la vraie triche
@@ -1825,7 +1825,7 @@
   const priceRubOf = (l) => { const m = (l.dEn || '').match(/\*\*Price:?\*\*:?\s*\$?([\d,]+)/); return m ? +m[1].replace(/,/g, '') : null; };
   function subSortsFor(c, its) {
     const out = herePos() ? [['dist', 'Distance'], ['az', 'A-Z']] : [['az', 'A-Z']], k = cashKindOf(c);   // sans position : pas de distance
-    const noPrice = k === 'vehicule' && !pricesShown();   // prix des véhicules : Tricheur seulement
+    const noPrice = (k === 'vehicule' || k === 'planque') && !pricesShown();   // prix des véhicules et montants des planques : Tricheur seulement
     if (k && !noPrice && its.some(it => cashOf(it.l, k))) out.push(['gain', k === 'course' ? 'Gain' : k === 'vehicule' ? 'Revente' : 'Butin']);
     if (!noPrice && its.some(it => priceRubOf(it.l) != null)) out.push(['price', 'Prix']);
     if (k !== 'vehicule' && its.some(it => priceOf(it.l) != null)) out.push(['value', 'Valeur']);
@@ -2131,17 +2131,26 @@
   // Missions, inconnus et détraqués, easter eggs : le texte libre et les liens vers les guides sont des indices
   const AIDE_CATS = new Set([990001, 990002, 990003]);
   const PRICE_KEYS = new Set(['sell value', 'valeur de revente', 'cost to register', "cout d'immatriculation"]);
+  // Planques d'argent sous Tricheur : pas de montant (champs retirés, sommes masquées dans le texte)
+  const STASH_KEYS = new Set(['take value', 'butin', 'other estimate', 'autre estimation']);
+  const MONEY_RE = /\$\s?\d[\d,.'\u202f\u00a0 ]*\d|\$\s?\d|\d[\d,.'\u202f\u00a0 ]*\s?\$/g;
   function descHtml(d, l) {
     const top = [], more = [], foot = [], aide = [], badges = [];
     const hintCat = l && AIDE_CATS.has(l.c);
     const vehNoPrice = l && !pricesShown() && PRICE_CATS.has((catById[l.c] || {}).en);
+    const stashNoPrice = l && !pricesShown() && l.c === 990301;
     let cur = top;
     d.split(/\r?\n/).forEach(line => {
+      if (stashNoPrice) {
+        if (/^_Même montant\b/.test(line.trim())) return;
+        line = line.replace(MONEY_RE, '(montant caché)');
+      }
       const s = line.trim();
       if (/^_(Source|Photos?|Vidéo de|Même montant)\b/.test(s)) { foot.push(line); return; }   // crédit et légende des photos : toujours visibles, en bas
       const m = s.match(/^\*\*([^*]+?)\s*:?\s*\*\*\s*:?\s*(.*)$/);
       if (m) {
         const k = norm(m[1]).replace(/\s*:$/, '').trim();
+        if (stashNoPrice && (STASH_KEYS.has(k) || REL_KEYS.has(k))) return;   // montant et sa fiabilité : Tricheur seulement
         if (REL_KEYS.has(k)) { const c = REL_CLS[norm(m[2]).trim()] || 'no'; badges.push(`<span class="rel rel-${c}" title="${REL_TIP[c]}">${esc(m[2].trim())}</span>`); return; }
         if (ACC_KEYS.has(k)) { const v = m[2].trim(); badges.push(`<span class="rel rel-acc" title="Position déduite d'une description, pas relevée en jeu">${esc(ACC_TXT[v] || v)}</span>`); return; }
         if (vehNoPrice && PRICE_KEYS.has(k)) return;   // prix des véhicules : Tricheur seulement
@@ -2865,15 +2874,15 @@
     }).filter(Boolean);
     const here = herePos();
     const from = here || (() => { const c = view.getCenter(); return { x: c[0], y: -c[1] }; })();
-    if (cashFilter === 'vehicule' && !pricesShown()) cashFilter = 'all';
+    if ((cashFilter === 'vehicule' || cashFilter === 'planque') && !pricesShown()) cashFilter = 'all';
     const items = cashItems.filter(it => (cashFilter === 'all' || it.kind === cashFilter) && critPass(it) && !(cashAttested && (it.rel === 'no' || it.rel === 'div'))
-      && locAllowed(it.l) && !(it.kind === 'vehicule' && !pricesShown()))
+      && locAllowed(it.l) && !((it.kind === 'vehicule' || it.kind === 'planque') && !pricesShown()))
       .map(it => Object.assign(it, { d: Math.hypot(it.l.x - from.x, it.l.y - from.y), done: markOf(it.l.id).st === 'done' }));
     items.sort((a, b) => (a.done - b.done) || (cashSort === 'value' ? (b.v.max - a.v.max) || (a.d - b.d) : (a.d - b.d) || (b.v.max - a.v.max)));
     const note = cashSort === 'dist' && !here
       ? '<div class="cash-note">Distances depuis le centre de la carte. Pour partir de ta position : appui long sur la carte (ou clic droit), puis « Je suis là ».</div>' : '';
     listEl.innerHTML = `<div class="pf-top"><div class="seg">${[['value', 'Par gain'], ['dist', 'Par distance']].map(([k, t]) => `<button data-cs="${k}" class="${k === cashSort ? 'sel' : ''}">${t}</button>`).join('')}</div>` +
-      `<select class="pf-sel" data-cf-sel aria-label="Type">${CASH_KINDS.filter(([k]) => k !== 'vehicule' || pricesShown()).map(([k, t]) => `<option value="${k}"${k === cashFilter ? ' selected' : ''}>${k === 'all' ? 'Tous les types' : t}</option>`).join('')}</select></div>
+      `<select class="pf-sel" data-cf-sel aria-label="Type">${CASH_KINDS.filter(([k]) => (k !== 'vehicule' && k !== 'planque') || pricesShown()).map(([k, t]) => `<option value="${k}"${k === cashFilter ? ' selected' : ''}>${k === 'all' ? 'Tous les types' : t}</option>`).join('')}</select></div>
       <div class="price-filter"><button data-ca class="ca${cashAttested ? ' sel' : ''}" title="Masque les montants qui viennent d'une seule source ou sur lesquels les sources ne sont pas d'accord. Les montants de la carte du jeu restent.">${cashAttested ? '✓ ' : ''}Attestées seulement</button></div>` +
       // Lignes de difficulté : braquages avec « Tout » ou « Braquages », véhicules avec « Véhicules à revendre »
       Object.entries(CASH_CRIT).filter(([k]) => cashFilter === k || (cashFilter === 'all' && k === 'braquage'))

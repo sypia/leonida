@@ -55,3 +55,53 @@
   });
   window.MISSIONS_SANS_POS = unplaced;
 })();
+
+// Missions secondaires (Strangers & Freaks) : liste complète, dans l'ordre de PowerPyx (par chapitre puis par personnage).
+// Chapitre d'ouverture, personnage imposé et missions ratables d'après PowerPyx. « Tous » : disponible à n'importe quel chapitre.
+// Celles déjà placées (Dexerto, Shirley) reçoivent leur rang ; les autres sont « Position inconnue ».
+(function () {
+  const D = window.MG_DATA;
+  if (!D) return;
+  const J = 'Jason uniquement', L = 'Lucia uniquement';
+  // [chapitre (0 = n'importe lequel), donneur, titre, personnage, chapitre de fin si ratable]
+  const LIST = [
+    [1, 'Shirley', "Get Shirley's Rum"], [1, 'Shirley', 'Steal the Scooter'],
+    [1, 'Kenton', 'Search the Dive Sites'], [1, 'Kenton', 'Check in with Kenton'], [3, 'Kenton', 'Maritime Dispute'],
+    [1, 'Cal', 'Catch a Bigger Fish'],
+    [1, 'Kirk', 'Search for the Skunk Ape'], [1, 'Kirk', 'Search for Tree Effigies'], [1, 'Kirk', 'Help Kirk find Mr. Mangrove'],
+    [2, 'Kyle', 'Check Out McKittrick Farm'], [2, 'Kyle', 'Collect Chemicals for Kyle'], [2, 'Kyle', 'Buddy?'],
+    [2, 'Alvan', "Gellhorn's Missing Tourists"], [2, 'Alvan', 'Missing Person'],
+    [2, 'Moses', 'Steal Vehicles for Moses'], [2, 'Moses', "Collect Moses' Gift"],
+    [2, 'Bret Vogel', 'Veteran Hunted', J], [2, 'Bret Vogel', "Bret's Target Decks"],
+    [2, 'Billy', 'Thrillbillies'], [2, 'Billy', 'Twist Wrist, Smash, Grab'], [2, 'Billy', 'Mall Rats'], [2, 'Billy', 'The Impaler'], [2, 'Billy', 'Hometown Heroes'],
+    [3, 'Yago', 'Join a Street Race'], [3, 'Yago', 'Bumper to Bumper', J], [3, 'Yago', 'Race Against Yago', null, 3], [3, 'Yago', 'Brother to Brother', J],
+    [3, 'Andy', 'Climbing the Cellerichain', L], [3, 'Andy', 'Pay the Cellerica Fee', L], [3, 'Andy', 'Peach!', L], [3, 'Andy', 'Read the Label', L], [3, 'Andy', 'Puff Puff Pass', L],
+    [3, 'Yasmani', "Yasmani's Jewelry Jobs"], [3, 'Yasmani', "Yasmani's ATM Jobs"], [3, 'Yasmani', "Yasmani's Payday Loan Jobs"], [3, 'Yasmani', 'Steal the Gold Blammer'],
+    [3, 'Yasmani', "Yasmani's Bank Jobs"], [3, 'Yasmani', "That's Where the Money Is…"], [3, 'Yasmani', 'Tail the Security Van'],
+    [3, 'Randy', "Randy's Wish List"], [3, 'Randy', 'Dale Mamba'], [3, 'Randy', 'Mansion Thrax'], [3, 'Randy', 'Delivery Day'], [3, 'Randy', 'Collect the Tempesta'],
+    [3, 'Tyrone', 'Take Out Kitty Litter'], [3, 'Tyrone', 'Spin On This'],
+    [3, 'Dunk', "Dunk's Robbery Tips"],
+    [3, 'Papa Audacity', 'The Unknown Stuntman'], [3, 'Papa Audacity', 'Trial by Tire'], [3, 'Papa Audacity', 'Quit Your Job, Sell Your House'],
+    [3, 'Papa Audacity', 'AudaCity Stunts'], [3, 'Papa Audacity', 'Catching a Whale'], [3, 'Papa Audacity', 'The Audacity'],
+    [4, 'Eddie Acosta', "Attend Eddie Acosta's Party"],
+    [4, 'Pilot Pete', 'The Last Mile: Passing the Torch', J], [4, 'Pilot Pete', 'The Last Mile: Backseat Pilot', J],
+    [4, 'Pilot Pete', "Pete's Deliveries: Southpoint Airfield", J], [4, 'Pilot Pete', "Pete's Deliveries: Avery Allen & Co.", J], [4, 'Pilot Pete', 'Deliver Packages', J],
+    [4, 'Shayna', 'This is a Free Call From…', L, 4],
+    [0, 'Dr. Merle', 'The Final Flush'], [0, 'Freddie', "Retest Freddie's Defenses"],
+    [0, 'Dodos Rising', 'Bring Out the Chimp'], [0, 'Dodos Rising', 'Sisters of the Sea'], [0, 'Dodos Rising', 'Twin Flames'], [0, 'Dodos Rising', 'Dodo Rise'],
+    [0, 'Scarlet', 'Scarlet Sun']
+  ];
+  const norm = (t) => String(t || '').toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+  const mine = D.locations.filter(l => l.c === 990002);
+  const SRC = "_Source : liste, chapitre, personnage et missions ratables d'après PowerPyx._";
+  const out = window.MISSIONS_SANS_POS || [];
+  LIST.forEach(([ch, giver, t, who, chEnd], i) => {
+    const seq = i + 1, n = norm(t);
+    const placed = mine.filter(l => norm(l.t) === n || norm(l.t).includes(n));   // ex. « Lost Vista (Dunk's Robbery Tips) »
+    if (placed.length) { placed.forEach(l => { l.seq = seq; l.giver = giver; }); return; }
+    const d = '**Summary:** Position inconnue : aucune source fiable ne place encore son départ.\n' + (who ? '**Playable:** ' + who + '\n' : '') +
+      (ch ? '**Chapter:** ' + ch + '\n' : '') + (chEnd ? '**Missable:** seulement au chapitre ' + chEnd + '\n' : '') + SRC;
+    out.push({ id: 960300000 + seq, c: 990002, seq, ch, chEnd: chEnd || 0, giver, t, who: who || null, d });
+  });
+  window.MISSIONS_SANS_POS = out;
+})();

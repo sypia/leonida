@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Leonida">
-<meta name="leonida-version" content="20261129002013">
+<meta name="leonida-version" content="20261129002917">
 <title>Leonida · Carte GTA VI</title>
 <meta name="description" content="Carte interactive de Leonida : lieux, objets à collectionner, cash, véhicules et missions. Coche ta progression et retrouve-la sur tous tes appareils.">
 <!-- Aperçu quand on partage un lien (messageries, réseaux) -->
@@ -28,7 +28,7 @@
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<link rel="stylesheet" href="lib/ol.css?v=20261129002013">
+<link rel="stylesheet" href="lib/ol.css?v=20261129002917">
 <style>
   /* Polices des noms de lieux (licence SIL OFL, voir lib/polices) */
   @font-face { font-family: 'Oswald'; font-weight: 400; font-display: swap; src: url(lib/polices/oswald-latin-400-normal.woff2) format('woff2'); }
@@ -289,8 +289,7 @@
   .grp-head .mine-ico, .pinr-ico { width: 16px; height: 16px; flex: none; color: #ff5a5f; display: grid; place-items: center; }
   .grp-head .mine-ico svg { width: 16px; height: 16px; display: block; }
   .pinr-ico svg { width: 13px; height: 13px; display: block; }
-  .mine-list { padding-left: 18px; }
-  .mine-list .pin-tip { padding: 4px 6px 8px; }
+  .mine-sub .pin-tip { padding: 4px 6px 4px; }
   .grp-head .gn { font-size: 10px; font-weight: 600; color: var(--muted); text-transform: none; letter-spacing: 0; }
   .grp:not(.grp-on) .grp-head .name { color: var(--muted); }
   .grp.collapsed .cats { display: none; }
@@ -305,7 +304,7 @@
   .cat.on .box { border-color: transparent; }
   /* Sous-menu d'une catégorie isolée */
   .cat.sub-open { background: rgba(76, 201, 240, 0.1); }
-  .cat-sub { margin: 2px 0 8px 26px; padding: 6px 6px 4px; border-left: 2px solid rgba(76, 201, 240, 0.45); }
+  .cat-sub, .mine-sub { margin: 2px 0 8px 26px; padding: 6px 6px 4px; border-left: 2px solid rgba(76, 201, 240, 0.45); }
   .sub-seg { margin-bottom: 4px; }
   .sub-from { font-size: 10.5px; color: var(--muted); margin: 0 2px 3px; }
   .sub-from:empty { display: none; }
@@ -722,6 +721,7 @@
         <div class="chips">
           <label class="chip"><input type="checkbox" id="show-names"><span>Noms des lieux</span></label>
           <label class="chip"><input type="checkbox" id="show-borders"><span>Frontières</span></label>
+          <label class="chip" title="Le point rose (maison quand tu zoomes) de ta planque du chapitre en cours"><input type="checkbox" id="show-home"><span>Ma planque</span></label>
           <label class="chip" title="Les lieux marqués Trouvé, Fait ou Visité disparaissent de la carte (ils restent dans l'onglet ✓)"><input type="checkbox" id="hide-done"><span>Masquer ce que j'ai déjà fait</span></label>
         </div>
       </div>
@@ -747,7 +747,7 @@
   </div>
   <div class="side-list" id="side-list"></div>
   <div class="side-list hidden" id="marks-list"></div>
-  <div class="side-foot"><button class="credits-btn sync-btn" id="sync-btn" title="Synchro entre tes appareils"><span class="sync-dot"></span>Synchro</button> <button class="credits-btn" id="credits-btn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg>Crédits</button><a class="beta" id="beta" href="https://github.com/sypia/leonida/commits/main" target="_blank" rel="noopener" title="Code source et liste des modifications sur GitHub">bêta 1.105 · 29.11.26</a></div>
+  <div class="side-foot"><button class="credits-btn sync-btn" id="sync-btn" title="Synchro entre tes appareils"><span class="sync-dot"></span>Synchro</button> <button class="credits-btn" id="credits-btn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg>Crédits</button><a class="beta" id="beta" href="https://github.com/sypia/leonida/commits/main" target="_blank" rel="noopener" title="Code source et liste des modifications sur GitHub">bêta 1.106 · 29.11.26</a></div>
 </div>
 <div class="panel side-toggle" id="side-toggle" title="Afficher / masquer le panneau" role="button" tabindex="0" aria-expanded="false">
   <svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg>
@@ -782,24 +782,24 @@
 
 <div class="panel status">Zoom <b id="z">–</b> · x <b id="cx">–</b> · y <b id="cy">–</b></div>
 
-<script src="lib/ol.js?v=20261129002013"></script>
-<script src="donnees/points_mapgenie.js?v=20261129002013"></script>
-<script src="lib/icones.js?v=20261129002013"></script>
-<script src="donnees/points_dexerto.js?v=20261129002013"></script>
-<script src="donnees/points_gtadb.js?v=20261129002013"></script>
-<script src="donnees/points_scoop.js?v=20261129002013"></script>
-<script src="donnees/niadb.js?v=20261129002013"></script>
-<script src="donnees/niadb_vehicules.js?v=20261129002013"></script>
-<script src="donnees/planques_argent.js?v=20261129002013"></script>
-<script src="donnees/doublons.js?v=20261129002013"></script>
-<script src="donnees/corrections.js?v=20261129002013"></script>
-<script src="donnees/photos_voisins.js?v=20261129002013"></script>
-<script src="donnees/organisation.js?v=20261129002013"></script>
-<script src="donnees/regions.js?v=20261129002013"></script>
-<script src="donnees/eaux.js?v=20261129002013"></script>
-<script src="donnees/traduction_fr.js?v=20261129002013"></script>
-<script src="donnees/lieux_fr.js?v=20261129002013"></script>
-<script src="donnees/annonce.js?v=20261129002013"></script>
+<script src="lib/ol.js?v=20261129002917"></script>
+<script src="donnees/points_mapgenie.js?v=20261129002917"></script>
+<script src="lib/icones.js?v=20261129002917"></script>
+<script src="donnees/points_dexerto.js?v=20261129002917"></script>
+<script src="donnees/points_gtadb.js?v=20261129002917"></script>
+<script src="donnees/points_scoop.js?v=20261129002917"></script>
+<script src="donnees/niadb.js?v=20261129002917"></script>
+<script src="donnees/niadb_vehicules.js?v=20261129002917"></script>
+<script src="donnees/planques_argent.js?v=20261129002917"></script>
+<script src="donnees/doublons.js?v=20261129002917"></script>
+<script src="donnees/corrections.js?v=20261129002917"></script>
+<script src="donnees/photos_voisins.js?v=20261129002917"></script>
+<script src="donnees/organisation.js?v=20261129002917"></script>
+<script src="donnees/regions.js?v=20261129002917"></script>
+<script src="donnees/eaux.js?v=20261129002917"></script>
+<script src="donnees/traduction_fr.js?v=20261129002917"></script>
+<script src="donnees/lieux_fr.js?v=20261129002917"></script>
+<script src="donnees/annonce.js?v=20261129002917"></script>
 <script>
 (function () {
   'use strict';
@@ -1261,7 +1261,7 @@
   // Ligne « Afficher » : ce qui est décoché disparaît de la carte (onglet « Tous »).
   // Reprend l'ancien réglage « Masquer les lieux visités ».
   const SHOW_KEY = 'leonida.afficher.v1';
-  const show = { pins: true, fav: true, todo: true, done: true };
+  const show = { pins: true, fav: true, todo: true, done: true, home: true };
   try {
     const a = JSON.parse(localStorage.getItem(SHOW_KEY) || 'null');
     if (a) Object.keys(show).forEach(k => { if (a[k] === false) show[k] = false; });
@@ -1645,14 +1645,23 @@
     const box = listEl.querySelector('.mine-list'); if (!box) return;
     try { renderMineInto(box); } catch (e) {}   // appelé avant l'initialisation des épingles : rien à faire
   }
+  let mineSort = 'dist';
   function renderMineInto(box) {
-    const list = pins.slice().sort((a, b) => b.t - a.t);
+    const here = herePos();
+    const sorts = here ? [['dist', 'Distance'], ['az', 'A-Z']] : [['az', 'A-Z']];
+    const srt = sorts.some(x => x[0] === mineSort) ? mineSort : sorts[0][0];
+    const nameOf = (p) => p.txt ? firstLine(p.txt) : '';
+    const list = pins.map(p => ({ p, d: here ? Math.hypot(p.x - here.x, p.y - here.y) : 0 }))
+      .sort((a, b) => srt === 'dist' ? a.d - b.d : (nameOf(a.p) || '~').localeCompare(nameOf(b.p) || '~', 'fr'));
     const g = box.closest('.grp');
     g.classList.toggle('grp-on', !!show.pins);
     g.querySelector('[data-mine-n]').textContent = list.length ? list.length : '';
-    box.innerHTML = list.map(p => `<div class="sub-it pinr" data-pinr="${esc(p.id)}" data-name="${esc(((p.txt || '') + ' ' + placeName(p)).toLowerCase())}"><span class="pinr-ico">${PIN_ICO_S}</span>
-        <div><div class="t">${p.txt ? esc(firstLine(p.txt)) : '<span style="color:var(--muted)">Lieu sans texte</span>'}</div><div class="s">${esc(placeName(p))}</div></div></div>`).join('') +
-      '<div class="pin-tip">Appui long sur la carte (ou clic droit) pour ajouter un lieu à toi.</div>';
+    const tip = '<div class="pin-tip">Appui long sur la carte (ou clic droit) pour ajouter un lieu à toi.</div>';
+    box.innerHTML = '<div class="mine-sub">' + (list.length > 1 && sorts.length > 1 ? `<div class="seg sub-seg">${sorts.map(([k, t]) => `<button data-mine-sort="${k}" class="${k === srt ? 'sel' : ''}">${t}</button>`).join('')}</div>` : '') +
+      `<div class="sub-from">${list.length > 1 && srt === 'dist' ? 'Depuis ta position' : ''}</div>` +
+      list.map(({ p, d }) => `<div class="sub-it pinr" data-pinr="${esc(p.id)}" data-name="${esc(((p.txt || '') + ' ' + placeName(p)).toLowerCase())}"><span class="pinr-ico">${PIN_ICO_S}</span>
+        <div><div class="t">${p.txt ? esc(nameOf(p)) : '<span style="color:var(--muted)">Lieu sans texte</span>'}</div><div class="s">${esc(placeName(p))}</div></div>${here ? `<span class="v">${distTxt(d)}</span>` : ''}</div>`).join('') +
+      tip + '</div>';
   }
   // Pictos des rubriques (couleur de la rubrique), choisis sur la planche du 29.11
   const GROUP_ICO = {
@@ -1734,6 +1743,8 @@
     if (fold) { fold.closest('.grp').classList.toggle('collapsed'); syncFoldBtn(); return; }
     const pb = e.target.closest('[data-price]');
     if (pb) { e.stopPropagation(); openVeh('value'); return; }
+    const ms = e.target.closest('[data-mine-sort]');
+    if (ms) { mineSort = ms.dataset.mineSort; renderMineList(); return; }
     const pr = e.target.closest('[data-pinr]');
     if (pr) {
       const f = pinSource.getFeatures().find(x => x.get('pin').id === pr.dataset.pinr);
@@ -1801,7 +1812,7 @@
   const subSort = {};
   const priceRubOf = (l) => { const m = (l.dEn || '').match(/\*\*Price:?\*\*:?\s*\$?([\d,]+)/); return m ? +m[1].replace(/,/g, '') : null; };
   function subSortsFor(c, its) {
-    const out = [['dist', 'Distance']], k = cashKindOf(c);
+    const out = herePos() ? [['dist', 'Distance'], ['az', 'A-Z']] : [['az', 'A-Z']], k = cashKindOf(c);   // sans position : pas de distance
     if (k && its.some(it => cashOf(it.l, k))) out.push(['gain', k === 'course' ? 'Gain' : k === 'vehicule' ? 'Revente' : 'Butin']);
     if (its.some(it => priceRubOf(it.l) != null)) out.push(['price', 'Prix']);
     if (k !== 'vehicule' && its.some(it => priceOf(it.l) != null)) out.push(['value', 'Valeur']);
@@ -1816,14 +1827,15 @@
     if (!row) return;
     const c = catById[subCat], k = cashKindOf(c);
     const here = herePos();
-    const from = here || (() => { const ctr = view.getCenter(); return { x: ctr[0], y: -ctr[1] }; })();
+    const from = here || { x: 0, y: 0 };
     const its = allFeatures.filter(f => f.get('loc').c === subCat && !spoiler(f.get('loc').id))
       .map(f => { const l = f.get('loc'); return { f, l, d: Math.hypot(l.x - from.x, l.y - from.y) }; });
     const sorts = subSortsFor(c, its);
-    let srt = subSort[subCat]; if (!sorts.some(x => x[0] === srt)) srt = 'dist';
+    let srt = subSort[subCat]; if (!sorts.some(x => x[0] === srt)) srt = sorts[0][0];
     const val = (it) => srt === 'gain' ? (cashOf(it.l, k) || {}).max : srt === 'price' ? priceRubOf(it.l) : srt === 'value' ? priceOf(it.l) : null;
     its.sort((a, b) => {
       if (srt === 'dist') return a.d - b.d;
+      if (srt === 'az') return a.l.t.localeCompare(b.l.t, 'fr');
       const va = val(a), vb = val(b);
       if ((va == null) !== (vb == null)) return va == null ? 1 : -1;   // sans montant : à la fin
       return (srt === 'price' ? va - vb : vb - va) || a.d - b.d;       // prix : le moins cher d'abord
@@ -1831,15 +1843,15 @@
     const right = (it) => {
       if (srt === 'gain') { const v = cashOf(it.l, k); return v ? (v.min !== v.max ? money(v.min) + ' à ' + v.max.toLocaleString('fr-CH') : money(v.max)) : '<span class="none">?</span>'; }
       if (srt === 'price' || srt === 'value') { const v = val(it); return v != null ? money(v) : '<span class="none">?</span>'; }
-      return distTxt(it.d);
+      return here ? distTxt(it.d) : '';
     };
     const sub = document.createElement('div');
     sub.className = 'cat-sub';
     sub.innerHTML = (sorts.length > 1 ? `<div class="seg sub-seg">${sorts.map(([key, t]) => `<button data-sub-sort="${key}" class="${key === srt ? 'sel' : ''}">${t}</button>`).join('')}</div>` : '') +
-      `<div class="sub-from">${srt === 'dist' ? (here ? 'Depuis ta position' : 'Depuis le centre de la carte') : ''}</div>` +
+      `<div class="sub-from">${srt === 'dist' ? 'Depuis ta position' : ''}</div>` +
       its.slice(0, subLimit).map(it => {
         const r = regionById[it.l.r], done = markOf(it.l.id).st === 'done';
-        return `<div class="sub-it${done ? ' done-cash' : ''}" data-sub-id="${it.l.id}"><div><div class="t">${done ? '✓ ' : ''}${esc(it.l.t)}</div><div class="s">${esc(r || '')}${srt !== 'dist' ? (r ? ' · ' : '') + distTxt(it.d) : ''}</div></div><span class="v">${right(it)}</span></div>`;
+        return `<div class="sub-it${done ? ' done-cash' : ''}" data-sub-id="${it.l.id}"><div><div class="t">${done ? '✓ ' : ''}${esc(it.l.t)}</div><div class="s">${esc(r || '')}${here && srt !== 'dist' && srt !== 'az' ? (r ? ' · ' : '') + distTxt(it.d) : ''}</div></div><span class="v">${right(it)}</span></div>`;
       }).join('') +
       (its.length > subLimit ? `<button class="sub-more" data-sub-more>Voir les ${Math.min(30, its.length - subLimit)} suivants (${its.length - subLimit} de plus)</button>` : '');
     row.classList.add('sub-open');
@@ -3199,6 +3211,9 @@
     const b = e.target.closest('button[data-mode]');
     if (b) setMode(b.dataset.mode === mode ? 'all' : b.dataset.mode);   // second toucher : retour à tous les lieux
   });
+  const showHomeEl = document.getElementById('show-home');
+  showHomeEl.checked = show.home;
+  showHomeEl.onchange = () => { show.home = showHomeEl.checked; saveShow(); try { homeLayer.setVisible(show.home); } catch (e) {} };
   const hideDoneEl = document.getElementById('hide-done');
   hideDoneEl.checked = !show.done;
   hideDoneEl.onchange = () => { show.done = !hideDoneEl.checked; saveShow(); refreshPoints(); };
@@ -3643,6 +3658,8 @@
     if (here) hereSource.addFeature(new ol.Feature(new ol.geom.Point([here.x, -here.y])));
     if (listEl.dataset.view === 'cash') showCashList();
     if (listEl.dataset.view === 'veh') showVehList();
+    if (subCat != null) renderSub();   // la sous-liste suit la position (posée ou retirée)
+    renderMineList();
   }
   setHere(here);
 
@@ -3656,6 +3673,7 @@
   const HOME_ZOOM = 5.2;
   const homeLayer = new ol.layer.Vector({ source: homeSource, zIndex: 20, style: (f, res) => zoomForRes(res) >= HOME_ZOOM ? HOME_ICON : HOME_DOT });
   map.addLayer(homeLayer);
+  homeLayer.setVisible(show.home);
   function homeFor(ch) {
     const list = (window.PLANQUES || []).filter(([c]) => c <= ch);
     return list.length ? list[list.length - 1][1] : null;

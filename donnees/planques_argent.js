@@ -210,3 +210,24 @@
   afterRel(1091962, "_Selon VicePulse : 2 000 $ de cocaïne sur les tables de l'entrepôt._");
   afterRel(1091954, "_Selon VicePulse : jusqu'à 2 000 $ par cabane._");
 })();
+
+// Sécurité des planques, seulement quand la fiche le dit (sinon inconnue : la planque reste visible quel que soit le filtre)
+// None : rien à affronter, on ramasse ; Low : quelques occupants ou la police à éviter.
+(function () {
+  const D = window.MG_DATA;
+  if (!D) return;
+  const SEC = {
+    960001002: 'None',   // Apollo Aggregates : « entrepôt sans gardes »
+    960001003: 'None',   // Three Sheets : cour derrière le magasin, clôture à escalader
+    960001004: 'Low',    // Maison de Jason : passer discrètement devant la police
+    960001005: 'Low',    // Pearl House : deux occupants à éliminer
+    960001007: 'None',   // billet doré de la Sahara Arena, par terre
+    960001008: 'None',   // ticket doré du terminal, par terre
+    960001009: 'None',   // yacht abandonné : il faut seulement un bateau
+    960001010: 'None',   // cabine téléphonique en haut de la tour Badger
+    960001011: 'None'    // autos tamponneuses, la nuit
+  };
+  D.locations.forEach(l => {
+    if (SEC[l.id]) l.d = (l.d || '').replace(/\s+$/, '') + '\n**Security:** ' + SEC[l.id];
+  });
+})();

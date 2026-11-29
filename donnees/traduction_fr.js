@@ -215,7 +215,7 @@ window.TRAD_FR = (function () {
     'Three Sheets Liquor Parrot Stash': 'Cachette du perroquet, Three Sheets Liquor', 'Badger R&D Tower Phone Box': 'Cabine téléphonique de la tour Badger R&D', 'Gellhorn Fun Fair Bumper Cars': 'Autos tamponneuses de la fête foraine de Gellhorn', "Jason's House Floorboards": 'Plancher de la maison de Jason',
     'Pearl House Hair Salon Back Room': 'Arrière-salle du Pearl House Hair Salon',
     'Room 701, the Y Hotel': 'Chambre 701, Y Hotel',
-    'Scoop Container': 'Conteneur Scoop',
+    'Scoop Container': 'Conteneur Scoop', 'Grotti Cheetah 1010': 'Grotti Guépard 1010', "Vanessa's Pfister Growler": 'Pfister Growler de Vanessa', "Mandy's Secrets": 'Les secrets de Mandy',
     // Lieux de méditation
     'Ascent Meditation': "Méditation de l'ascension",
     'Jutting Cliff Meditation Spot': 'Lieu de méditation de la falaise en surplomb',

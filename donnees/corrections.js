@@ -41,7 +41,7 @@
   const g = D.locations.find(l => l.id === 1096679);   // Southside Storage
   if (!g) return;
   D.locations.push({
-    id: 960010101, c: 29095, r: g.r, x: g.x + 8, y: g.y + 8, chFrom: 3, chEnd: 3, t: 'Grotti Guépard 1010',
+    id: 960010101, c: 29095, r: g.r, x: g.x + 8, y: g.y + 8, chFrom: 3, chEnd: 3, t: 'Grotti Cheetah 1010',
     d: "**Location:** Southside Storage, the keypad garage next to Slator Towing Inc in Salton (not shown on the game map at first).\n" +
       "_Récompense des 5 Fresques 1010 : un indice arrive une fois la dernière photographiée. Le garage devient aussi à toi._\n" + RATABLE + '\n' +
       '**Chapter:** 3\n\n**Type:** Super\n**Era:** 1995\n**Seats:** 2\n**Storage:** 2\n\n**Hint:** le code du clavier a un rapport avec le nom de l\'artiste (selon IGN)\n**Codes:** clavier du garage : 1010\n' + SRC
@@ -82,4 +82,26 @@
   // Planque du chapitre 3 : l'ordinateur de Vanessa
   const bay = D.locations.find(l => l.t === 'Bayside Apartments 201');
   if (bay) bay.d = (bay.d || '') + '\n' + HINT + ' Il mène à sa Pfister Growler rose.\n**Codes:** ordinateur : Muffins, Queen, 15 ; garage : 92665\n' + SRC;
+})();
+
+// Les secrets de Mandy (Key Lento) : indices d'une théorie de joueurs, jamais confirmée par Rockstar.
+// Sources : games.gg (doigt dans l'évier pendant Pipework, sang sur le lave-linge, tombe possible dans le jardin),
+// Beat Cop (théorie non confirmée, indices signalés par des joueurs), FandomWire (mission Pipework, chapitre 1).
+// Easter egg (Tricheur) ; en Chasseur, la fiche de la maison de Mandy (gtadb.org) donne seulement un indice.
+(function () {
+  const D = window.MG_DATA;
+  if (!D) return;
+  const home = D.locations.find(l => l.id === 980001018);   // « Mandy's House » (gtadb.org)
+  if (!home) return;
+  const SRC = '_Sources : [games.gg](https://games.gg/grand-theft-auto-vi/guides/who-is-mandy-in-gta-6/), [Beat Cop](https://beatcopgame.com/?p=75920), ' +
+    '[FandomWire](https://fandomwire.com/gta-6-hidden-detail-why-you-shouldnt-trust-mandy/)._';
+  D.locations.push({
+    id: 960010103, c: 990003, r: home.r, x: home.x + 8, y: home.y + 8, t: "Mandy's Secrets",
+    d: "**Location:** Mandy's house, Peach Palm Dr, Key Lento.\n" +
+      "_Pendant la mission Pipework (chapitre 1), Jason retire de l'évier de Mandy un objet qui ressemble à un doigt humain, et elle le reprend aussitôt. " +
+      "Autour de la maison, des joueurs signalent du sang sur le lave-linge et le sèche-linge, et ce qui ressemble à une tombe peu profonde dans le jardin._\n" +
+      "_Théorie de joueurs : Rockstar n'a jamais confirmé que Mandy est une tueuse en série, et rien ne confirme qu'il y a un corps._\n" + SRC
+  });
+  window.LIEUX_FR = Object.assign(window.LIEUX_FR || {}, { 960010103: 'Maison de Mandy, Peach Palm Dr, Key Lento.' });
+  home.d = (home.d || '') + '\n**Hint:** jette un œil au jardin et à la buanderie.';
 })();

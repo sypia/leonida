@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Leonida">
-<meta name="leonida-version" content="20261129093544">
+<meta name="leonida-version" content="20261129094010">
 <title>Leonida · Carte GTA VI</title>
 <meta name="description" content="Carte interactive de Leonida : lieux, objets à collectionner, cash, véhicules et missions. Coche ta progression et retrouve-la sur tous tes appareils.">
 <!-- Aperçu quand on partage un lien (messageries, réseaux) -->
@@ -28,7 +28,7 @@
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<link rel="stylesheet" href="lib/ol.css?v=20261129093544">
+<link rel="stylesheet" href="lib/ol.css?v=20261129094010">
 <style>
   /* Polices des noms de lieux (licence SIL OFL, voir lib/polices) */
   @font-face { font-family: 'Oswald'; font-weight: 400; font-display: swap; src: url(lib/polices/oswald-latin-400-normal.woff2) format('woff2'); }
@@ -751,7 +751,7 @@
   </div>
   <div class="side-list" id="side-list"></div>
   <div class="side-list hidden" id="marks-list"></div>
-  <div class="side-foot"><button class="credits-btn sync-btn" id="sync-btn" title="Synchro entre tes appareils"><span class="sync-dot"></span>Synchro</button> <button class="credits-btn" id="credits-btn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg>Crédits</button><a class="beta" id="beta" href="https://github.com/sypia/leonida/commits/main" target="_blank" rel="noopener" title="Code source et liste des modifications sur GitHub">bêta 1.120 · 29.11.26</a></div>
+  <div class="side-foot"><button class="credits-btn sync-btn" id="sync-btn" title="Synchro entre tes appareils"><span class="sync-dot"></span>Synchro</button> <button class="credits-btn" id="credits-btn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg>Crédits</button><a class="beta" id="beta" href="https://github.com/sypia/leonida/commits/main" target="_blank" rel="noopener" title="Code source et liste des modifications sur GitHub">bêta 1.121 · 29.11.26</a></div>
 </div>
 <div class="panel side-toggle" id="side-toggle" title="Afficher / masquer le panneau" role="button" tabindex="0" aria-expanded="false">
   <svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg>
@@ -786,25 +786,25 @@
 
 <div class="panel status">Zoom <b id="z">–</b> · x <b id="cx">–</b> · y <b id="cy">–</b></div>
 
-<script src="lib/ol.js?v=20261129093544"></script>
-<script src="donnees/points_mapgenie.js?v=20261129093544"></script>
-<script src="lib/icones.js?v=20261129093544"></script>
-<script src="donnees/points_dexerto.js?v=20261129093544"></script>
-<script src="donnees/points_gtadb.js?v=20261129093544"></script>
-<script src="donnees/points_scoop.js?v=20261129093544"></script>
-<script src="donnees/niadb.js?v=20261129093544"></script>
-<script src="donnees/niadb_vehicules.js?v=20261129093544"></script>
-<script src="donnees/planques_argent.js?v=20261129093544"></script>
-<script src="donnees/doublons.js?v=20261129093544"></script>
-<script src="donnees/corrections.js?v=20261129093544"></script>
-<script src="donnees/photos_voisins.js?v=20261129093544"></script>
-<script src="donnees/missions_secondaires.js?v=20261129093544"></script>
-<script src="donnees/organisation.js?v=20261129093544"></script>
-<script src="donnees/regions.js?v=20261129093544"></script>
-<script src="donnees/eaux.js?v=20261129093544"></script>
-<script src="donnees/traduction_fr.js?v=20261129093544"></script>
-<script src="donnees/lieux_fr.js?v=20261129093544"></script>
-<script src="donnees/annonce.js?v=20261129093544"></script>
+<script src="lib/ol.js?v=20261129094010"></script>
+<script src="donnees/points_mapgenie.js?v=20261129094010"></script>
+<script src="lib/icones.js?v=20261129094010"></script>
+<script src="donnees/points_dexerto.js?v=20261129094010"></script>
+<script src="donnees/points_gtadb.js?v=20261129094010"></script>
+<script src="donnees/points_scoop.js?v=20261129094010"></script>
+<script src="donnees/niadb.js?v=20261129094010"></script>
+<script src="donnees/niadb_vehicules.js?v=20261129094010"></script>
+<script src="donnees/planques_argent.js?v=20261129094010"></script>
+<script src="donnees/doublons.js?v=20261129094010"></script>
+<script src="donnees/corrections.js?v=20261129094010"></script>
+<script src="donnees/photos_voisins.js?v=20261129094010"></script>
+<script src="donnees/missions_secondaires.js?v=20261129094010"></script>
+<script src="donnees/organisation.js?v=20261129094010"></script>
+<script src="donnees/regions.js?v=20261129094010"></script>
+<script src="donnees/eaux.js?v=20261129094010"></script>
+<script src="donnees/traduction_fr.js?v=20261129094010"></script>
+<script src="donnees/lieux_fr.js?v=20261129094010"></script>
+<script src="donnees/annonce.js?v=20261129094010"></script>
 <script>
 (function () {
   'use strict';
@@ -3628,6 +3628,38 @@
       setTimeout(() => { try { ti.focus(); ti.setSelectionRange(ti.value.length, ti.value.length); } catch (e) {} }, 30);
     }
   }
+  // Clavier du téléphone : quand on écrit dans la fiche du bas (titre ou description d'une épingle),
+  // la fiche remonte juste au-dessus du clavier et se raccourcit à la place visible ; elle redescend quand le clavier se ferme.
+  // iOS ne déplace pas ce qui est collé en bas de l'écran, et dans l'app de l'écran d'accueil la page ne défile jamais.
+  (function () {
+    const vv = window.visualViewport;
+    if (!vv) return;
+    const editing = () => { const a = document.activeElement; return a && !sheetEl.classList.contains('hidden') && sheetEl.contains(a) && /^(INPUT|TEXTAREA)$/.test(a.tagName) ? a : null; };
+    let lifted = false;
+    function fit() {
+      const a = editing();
+      if (!a) { if (lifted) { sheetEl.style.bottom = ''; sheetEl.style.maxHeight = ''; lifted = false; } return; }
+      sheetEl.style.bottom = '';
+      const bottom = sheetEl.getBoundingClientRect().bottom;   // bas de la fiche à sa place normale
+      const kb = Math.round(bottom - (vv.offsetTop + vv.height));   // hauteur cachée par le clavier
+      if (kb > 40) {
+        sheetEl.style.bottom = kb + 'px';
+        sheetEl.style.maxHeight = Math.max(120, Math.round(vv.height - 12)) + 'px';
+        lifted = true;
+      } else { sheetEl.style.maxHeight = ''; lifted = false; }
+      // le champ en cours reste visible dans la fiche
+      const ar = a.getBoundingClientRect(), sr = sheetEl.getBoundingClientRect();
+      if (ar.bottom > sr.bottom - 8) sheetEl.scrollTop += ar.bottom - sr.bottom + 8;
+      else if (ar.top < sr.top + 8) sheetEl.scrollTop -= sr.top - ar.top + 8;
+    }
+    const soon = () => { fit(); setTimeout(fit, 120); setTimeout(fit, 350); };   // le clavier s'ouvre en animation
+    vv.addEventListener('resize', fit);
+    vv.addEventListener('scroll', fit);
+    document.addEventListener('focusin', soon);
+    document.addEventListener('focusout', () => setTimeout(fit, 60));   // passer du titre à la description ne fait pas redescendre
+    new MutationObserver(() => setTimeout(fit, 0)).observe(sheetEl, { childList: true, attributes: true, attributeFilter: ['class'] });
+  })();
+
   // Appelée à chaque fermeture de fiche : retire le brouillon ou l'épingle reçue non enregistrés
   function pinCardClosed() {
     if (!pinOpen && !temp) return;

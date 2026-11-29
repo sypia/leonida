@@ -33,6 +33,33 @@
     [85, 5, 'Bird in the Hand', JL], [86, 5, 'Taking Liberties', _], [87, 5, 'VC Baby', _], [88, 5, 'Doggie Bag', _],
     [89, 5, 'Operation Savage Glory', _], [90, 5, 'Protective Custody', JL], [91, 5, 'The End of the Road', _]
   ];
+  // Noms français officiels : Red Bull et Dexerto.fr (mêmes noms ; Playnews confirme « Permission de sortie », « Bourbier »).
+  // Petites variantes entre les deux (« Juste une égratignure », « Service de voiture », « Y a quoi dans le sac ? ») : version Dexerto.fr.
+  const FR = ['Prologue', 'Partie de pêche', 'Aux armes', 'Juste une égratignure', 'Frais de labo', 'Attention indésirable', 'Plomberie', 'Hé, Arnold !',
+    'Island Dreams', 'Feng Shui', 'Enfin libre', 'Buckme', 'Nettoyer après Donnie', 'Terre à terre', 'Ciel dégagé', 'Permission de sortie', 'Bourbier',
+    'Bye Bye Don', 'Recalibrage', 'Piège à touristes', 'Home Sweet Home', "Sortie d'hôpital",
+    'Y a quoi dans le sac ?', 'Traque ambulance', 'Nouvelle adresse', 'Virées entre filles', 'Moses', 'Véhicule quotidien', 'Et moi Dunk !',
+    'Course matinale', 'Pause café', 'Délits et délices', 'Heurts de départ',
+    'Bienvenue à Vice City', 'Came de choix', 'Rencontre avec les Heder', 'Origine douteuse', 'Mami a toujours raison', 'Urgence immobilière', 'Tyrone',
+    'Litière cachotière', 'Service de voiture', 'En vedette', 'Boobie Time', 'Premières impressions', 'La main dans le sac', 'Crosstown Traffic',
+    'Enquête de solvabilité', 'Voler la Zorrusso pour Randy', 'Sinfrontera National Bank', 'Experte en sécurité', 'Conduire ou mourir',
+    'En bonne compagnie', 'Le chaînon manquant', 'Un plan bien monté', 'Cooties', 'Une banlieue came', 'Explosifs cachés', 'Le coup du cartel',
+    'Ocean Beach', 'Une autre vie', 'Voitures de fonction', 'Avocat', 'Fête de cristal', 'Poids lourd', 'Shooting photo', 'Prise de masse',
+    'Montre en main', 'Afflux de liquidités', "Amat'heure", 'Sale boulot', 'Bagage encombrant', 'Babysitting nocturne', 'Nouvelles pièces à conviction',
+    'Mise à sac musclée', "Jeu d'enfant", "Têtes d'affiche", 'Surveillance rapprochée', 'Méthode de livraison', 'Une équipe en béton',
+    'Restauration complète', 'Trafic aérien', 'La dernière chevauchée', 'Repartir de zéro',
+    'Vol de coucou', 'En quête de liberté', 'VC Baby', 'Flair marin', 'Opération Savage Glory', 'Garde préventive', 'La fin du chemin'];
+  const NOMS_FR = window.MISSIONS_FR = window.MISSIONS_FR || {};
+  LIST.filter(x => Number.isInteger(x[0])).forEach((x, i) => { NOMS_FR[x[2]] = FR[i]; });
+  // Départs placés d'après les guides (deux sources d'accord, ou objectif en jeu qui nomme le lieu), sur un lieu déjà présent
+  const at = (re) => D.locations.find(l => l.c !== 990001 && l.c !== 990002 && re.test(l.t));
+  const PLACE = {
+    'Prologue': [at(/^Main Prison Building$/), 'Hamlet Correctional (prison de Hamlet)', 'Promptowy et Dork'],
+    'Gone Fishing': [at(/^Sunrise RV Park$/), 'Marais de Pelican Valley, Sunrise RV Park', 'Promptowy, Dork et GTA Vice Guides'],
+    'Discharge Time': [at(/^Vice City Hospital$/), 'Vice City Hospital, Rockridge', 'Promptowy, Dork et GTA Vice Guides'],
+    'Daily Driver': [at(/^Traders Union$/), "Port Gellhorn, autour de l'ancien Traders Union", 'Promptowy et Dork']
+  };
+  window.MISSIONS_PLACEES = PLACE;
   const norm = (t) => String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
   const placed = {};
   D.locations.forEach(l => { if (l.c === 990001) placed[norm(l.t)] = l; });
@@ -45,6 +72,13 @@
     const order = Number.isInteger(num) ? '**Story Order:** ' + num + ' / 91\n' : '';
     if (l) { l.num = num; if (order) l.d = /\*\*Chapter:\*\*[^\n]*/.test(l.d || '') ? l.d.replace(/(\*\*Chapter:\*\*[^\n]*)/, '$1\n' + order.trim()) : order + (l.d || ''); return; }
     const d = '**Summary:** Position inconnue : aucune source fiable ne place encore son départ.\n' + (who ? '**Playable:** ' + who + '\n' : '') + '**Chapter:** ' + ch + '\n' + order + SRC;
+    const pl = PLACE[t];
+    if (pl && pl[0]) {
+      D.locations.push({ id: 960200000 + Math.round(num * 10), c: 990001, r: pl[0].r, x: pl[0].x + 8, y: pl[0].y + 8, num, t,
+        d: '**Location:** ' + pl[1] + '\n**Location Accuracy:** Approximate\n' + (who ? '**Playable:** ' + who + '\n' : '') + '**Chapter:** ' + ch + '\n' + order +
+          '_Source : départ d\'après ' + pl[2] + '._\n' + SRC });
+      return;
+    }
     if (t === 'Top Billing' && jack) {
       D.locations.push({ id: 960200043, c: 990001, r: jack.r, x: jack.x + 8, y: jack.y + 8, num, t,
         d: '**Location:** Jack of Hearts, Crosstown (backstage)\n**Location Accuracy:** Approximate\n' + (who ? '**Playable:** ' + who + '\n' : '') + '**Chapter:** ' + ch + '\n' + order +
@@ -95,12 +129,24 @@
   const mine = D.locations.filter(l => l.c === 990002);
   const SRC = "_Source : liste, chapitre, personnage et missions ratables d'après PowerPyx._";
   const out = window.MISSIONS_SANS_POS || [];
+  const at = (re) => D.locations.find(l => l.c !== 990001 && l.c !== 990002 && re.test(l.t));
+  const PLACE = {
+    'Thrillbillies': [at(/^Thrillbilly Mud Club Bar$/), 'Thrillbilly Mud Club', "objectif en jeu « Check Out the Mud Club » (PowerPyx), Dork et GTA Vice Guides"],
+    'Maritime Dispute': [at(/^Kenton$/), 'Chez Kenton, Key Lento', "objectif en jeu « Stop by Kenton's Shop » (PowerPyx)"],
+    'The Final Flush': [at(/^Frank's Waffles$/), "Frank's Waffles, Tequesta", "objectif en jeu « Meet at Frank's Waffles » (PowerPyx)"]
+  };
   LIST.forEach(([ch, giver, t, who, chEnd], i) => {
     const seq = i + 1, n = norm(t);
     const placed = mine.filter(l => norm(l.t) === n || norm(l.t).includes(n));   // ex. « Lost Vista (Dunk's Robbery Tips) »
     if (placed.length) { placed.forEach(l => { l.seq = seq; l.giver = giver; }); return; }
-    const d = '**Summary:** Position inconnue : aucune source fiable ne place encore son départ.\n' + (who ? '**Playable:** ' + who + '\n' : '') +
-      (ch ? '**Chapter:** ' + ch + '\n' : '') + (chEnd ? '**Missable:** seulement au chapitre ' + chEnd + '\n' : '') + SRC;
+    const pl = PLACE[t];
+    const info = (who ? '**Playable:** ' + who + '\n' : '') + (ch ? '**Chapter:** ' + ch + '\n' : '') + (chEnd ? '**Missable:** seulement au chapitre ' + chEnd + '\n' : '');
+    if (pl && pl[0]) {
+      D.locations.push({ id: 960300000 + seq, c: 990002, r: pl[0].r, x: pl[0].x + 8, y: pl[0].y + 8, seq, giver, t, chEnd: chEnd || undefined,
+        d: '**Location:** ' + pl[1] + '\n**Location Accuracy:** Approximate\n' + info + (ch ? '' : '') + '_Source : départ d\'après ' + pl[2] + '._\n' + SRC });
+      return;
+    }
+    const d = '**Summary:** Position inconnue : aucune source fiable ne place encore son départ.\n' + info + SRC;
     out.push({ id: 960300000 + seq, c: 990002, seq, ch, chEnd: chEnd || 0, giver, t, who: who || null, d });
   });
   window.MISSIONS_SANS_POS = out;

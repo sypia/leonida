@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Leonida">
-<meta name="leonida-version" content="20261129012801">
+<meta name="leonida-version" content="20261129013337">
 <title>Leonida · Carte GTA VI</title>
 <meta name="description" content="Carte interactive de Leonida : lieux, objets à collectionner, cash, véhicules et missions. Coche ta progression et retrouve-la sur tous tes appareils.">
 <!-- Aperçu quand on partage un lien (messageries, réseaux) -->
@@ -28,7 +28,7 @@
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<link rel="stylesheet" href="lib/ol.css?v=20261129012801">
+<link rel="stylesheet" href="lib/ol.css?v=20261129013337">
 <style>
   /* Polices des noms de lieux (licence SIL OFL, voir lib/polices) */
   @font-face { font-family: 'Oswald'; font-weight: 400; font-display: swap; src: url(lib/polices/oswald-latin-400-normal.woff2) format('woff2'); }
@@ -751,7 +751,7 @@
   </div>
   <div class="side-list" id="side-list"></div>
   <div class="side-list hidden" id="marks-list"></div>
-  <div class="side-foot"><button class="credits-btn sync-btn" id="sync-btn" title="Synchro entre tes appareils"><span class="sync-dot"></span>Synchro</button> <button class="credits-btn" id="credits-btn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg>Crédits</button><a class="beta" id="beta" href="https://github.com/sypia/leonida/commits/main" target="_blank" rel="noopener" title="Code source et liste des modifications sur GitHub">bêta 1.115 · 29.11.26</a></div>
+  <div class="side-foot"><button class="credits-btn sync-btn" id="sync-btn" title="Synchro entre tes appareils"><span class="sync-dot"></span>Synchro</button> <button class="credits-btn" id="credits-btn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg>Crédits</button><a class="beta" id="beta" href="https://github.com/sypia/leonida/commits/main" target="_blank" rel="noopener" title="Code source et liste des modifications sur GitHub">bêta 1.116 · 29.11.26</a></div>
 </div>
 <div class="panel side-toggle" id="side-toggle" title="Afficher / masquer le panneau" role="button" tabindex="0" aria-expanded="false">
   <svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg>
@@ -786,25 +786,25 @@
 
 <div class="panel status">Zoom <b id="z">–</b> · x <b id="cx">–</b> · y <b id="cy">–</b></div>
 
-<script src="lib/ol.js?v=20261129012801"></script>
-<script src="donnees/points_mapgenie.js?v=20261129012801"></script>
-<script src="lib/icones.js?v=20261129012801"></script>
-<script src="donnees/points_dexerto.js?v=20261129012801"></script>
-<script src="donnees/points_gtadb.js?v=20261129012801"></script>
-<script src="donnees/points_scoop.js?v=20261129012801"></script>
-<script src="donnees/niadb.js?v=20261129012801"></script>
-<script src="donnees/niadb_vehicules.js?v=20261129012801"></script>
-<script src="donnees/planques_argent.js?v=20261129012801"></script>
-<script src="donnees/doublons.js?v=20261129012801"></script>
-<script src="donnees/corrections.js?v=20261129012801"></script>
-<script src="donnees/photos_voisins.js?v=20261129012801"></script>
-<script src="donnees/missions_secondaires.js?v=20261129012801"></script>
-<script src="donnees/organisation.js?v=20261129012801"></script>
-<script src="donnees/regions.js?v=20261129012801"></script>
-<script src="donnees/eaux.js?v=20261129012801"></script>
-<script src="donnees/traduction_fr.js?v=20261129012801"></script>
-<script src="donnees/lieux_fr.js?v=20261129012801"></script>
-<script src="donnees/annonce.js?v=20261129012801"></script>
+<script src="lib/ol.js?v=20261129013337"></script>
+<script src="donnees/points_mapgenie.js?v=20261129013337"></script>
+<script src="lib/icones.js?v=20261129013337"></script>
+<script src="donnees/points_dexerto.js?v=20261129013337"></script>
+<script src="donnees/points_gtadb.js?v=20261129013337"></script>
+<script src="donnees/points_scoop.js?v=20261129013337"></script>
+<script src="donnees/niadb.js?v=20261129013337"></script>
+<script src="donnees/niadb_vehicules.js?v=20261129013337"></script>
+<script src="donnees/planques_argent.js?v=20261129013337"></script>
+<script src="donnees/doublons.js?v=20261129013337"></script>
+<script src="donnees/corrections.js?v=20261129013337"></script>
+<script src="donnees/photos_voisins.js?v=20261129013337"></script>
+<script src="donnees/missions_secondaires.js?v=20261129013337"></script>
+<script src="donnees/organisation.js?v=20261129013337"></script>
+<script src="donnees/regions.js?v=20261129013337"></script>
+<script src="donnees/eaux.js?v=20261129013337"></script>
+<script src="donnees/traduction_fr.js?v=20261129013337"></script>
+<script src="donnees/lieux_fr.js?v=20261129013337"></script>
+<script src="donnees/annonce.js?v=20261129013337"></script>
 <script>
 (function () {
   'use strict';
@@ -995,6 +995,22 @@
   const maxRes = () => view.getMaxResolution();
   const clampRes = (r) => Math.min(maxRes(), Math.max(minRes(), r));
 
+  // Menu ouvert ou fermé depuis le dernier dézoom : la vue (limites, centrage) est refaite au prochain dézoom
+  let viewStale = false, zoomedOut = false;
+  function willZoomOut() {
+    zoomedOut = true;
+    if (viewStale) { viewStale = false; const c = view.getCenter(), r = view.getResolution(); rebuildView(false); view.setCenter(c); view.setResolution(Math.min(r, view.getMaxResolution())); }
+  }
+  // Au dézoom maximal, la carte est toujours pile au centre (après un dézoom, ou un glissement si rien n'a changé)
+  map.on('moveend', () => {
+    const out = zoomedOut; zoomedOut = false;
+    if (targetRes != null || view.getAnimating()) return;
+    const r = view.getResolution(), mx = view.getMaxResolution();
+    if (r < mx * 0.995 || (viewStale && !out)) return;
+    const c = overviewCenter(mx), cur = view.getCenter();
+    if (Math.abs(c[0] - cur[0]) / mx > 0.5 || Math.abs(c[1] - cur[1]) / mx > 0.5 || r !== mx)
+      view.animate({ center: c, resolution: mx, duration: 220, easing: ol.easing.easeOut });
+  });
   function applyRes(r) {
     const size = map.getSize();
     let cx = anchorCoord[0] - (anchorPx[0] - size[0] / 2) * r;
@@ -1028,6 +1044,7 @@
   }
 
   function zoomBy(factor, pixel, smoothness) {
+    if (factor > 1) willZoomOut();
     if (view.getAnimating()) view.cancelAnimations();
     const now = performance.now();
     const sameGesture = now - lastEvt < 250 && anchorPx &&
@@ -1082,6 +1099,7 @@
   viewport.addEventListener('gesturechange', (e) => {
     e.preventDefault();
     if (gestureStartRes == null) return;
+    if (e.scale < 1) willZoomOut();
     targetRes = clampRes(gestureStartRes / e.scale);
     follow = 1;
     if (!raf) raf = requestAnimationFrame(step);
@@ -1092,6 +1110,7 @@
   // Boutons, clavier, indicateurs
   // ---------------------------------------------------------------------------
   const animZoom = (delta) => {
+    if (delta < 0) willZoomOut();
     targetRes = null;
     view.animate({ zoom: view.getZoom() + delta, duration: 260, easing: ol.easing.easeOut });
   };
@@ -1106,7 +1125,7 @@
       const dlg = document.getElementById('dialog');
       if (dlg && !dlg.classList.contains('hidden')) { dlg.classList.add('hidden'); setHash(''); } else closePopup();
     }
-    if (e.key === '0' || e.key === 'Home') { targetRes = null; fitAll(450); }
+    if (e.key === '0' || e.key === 'Home') { willZoomOut(); targetRes = null; fitAll(450); }
     if (e.key === 'f' || e.key === 'F') toggleFullscreen();
   });
 
@@ -1374,12 +1393,15 @@
     return styleCache[k];
   }
   // Petit point (de loin) : couleur de la rubrique ; anneau doré si favori, estompé si fait
-  function dotStyle(color, m) {
+  // Entre les zooms 2 et 4, le point grandit avec la carte jusqu'à la taille du picto, qui prend le relais au zoom 4
+  const DOT_R = 3.2, DOT_GROW_FROM = 2;
+  function dotStyle(color, m, z) {
     const fav = !!m.fav, dim = m.st === 'done' && mode === 'all';
-    const k = 'dot' + color + (fav ? 'f' : '') + (dim ? 'd' : '');
+    const r = Math.round(DOT_R * Math.pow(2, Math.max(0, Math.min(CLUSTER_OFF_ZOOM, z) - DOT_GROW_FROM)) * 4) / 4;
+    const k = 'dot' + color + (fav ? 'f' : '') + (dim ? 'd' : '') + r;
     if (!styleCache[k]) styleCache[k] = new ol.style.Style({ image: new ol.style.Circle({
-      radius: 3.2, fill: new ol.style.Fill({ color: dim ? hexA(color, 0.4) : color }),
-      stroke: new ol.style.Stroke({ color: fav ? '#ffd166' : 'rgba(10, 18, 24, 0.75)', width: fav ? 1.6 : 1 }) }) });
+      radius: r, fill: new ol.style.Fill({ color: dim ? hexA(color, 0.5) : color }),
+      stroke: new ol.style.Stroke({ color: fav ? '#ffd166' : 'rgba(10, 18, 24, 0.75)', width: (fav ? 1.6 : 1) * Math.max(1, r / 6) }) }) });
     return styleCache[k];
   }
   function clusterStyle(n) {
@@ -1408,7 +1430,8 @@
     updateWhileInteracting: true,
     style: (f, res) => {
       const id = f.get('loc').id;
-      if (zoomForRes(res) < CLUSTER_OFF_ZOOM && id !== selectedId) return dotStyle(f.get('color'), markOf(id));
+      const zr = zoomForRes(res);
+      if (zr < CLUSTER_OFF_ZOOM && id !== selectedId) return dotStyle(f.get('color'), markOf(id), zr);
       const base = pointStyle(f.get('color'), f.get('icon'), f.get('loc').id === selectedId, markOf(f.get('loc').id));
       const off = spreadOff[f.get('loc').id];
       return off ? spreadStyle(f, base, off, res) : base;
@@ -2069,13 +2092,7 @@
     document.getElementById('side').classList.toggle('closed', !open);
     document.body.classList.toggle('side-closed', !open);
     toggleEl.setAttribute('aria-expanded', open ? 'true' : 'false');
-    try {
-      if (!isPhone()) {
-        const out = view.getResolution() >= view.getMaxResolution() * 0.97;   // vue d'ensemble : on la recadre tout de suite
-        rebuildView(false);
-        if (out || view.getResolution() >= view.getMaxResolution() * 0.97) { targetRes = null; fitAll(250); }
-      }
-    } catch (e) {}   // ordinateur : la carte se recentre à droite du menu (ou sur toute la largeur)
+    try { if (!isPhone()) viewStale = true; } catch (e) {}   // ordinateur : la carte se recadre au prochain dézoom, pas tout de suite   // ordinateur : la carte se recentre à droite du menu (ou sur toute la largeur)
   }
   // Téléphone : glisser le menu vers le bas pour le refermer. Depuis la zone du titre, ou depuis la liste
   // quand elle est déjà tout en haut (sinon le glissement fait simplement remonter la liste). Le menu suit le doigt.

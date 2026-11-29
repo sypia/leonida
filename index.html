@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Leonida">
-<meta name="leonida-version" content="20261129002917">
+<meta name="leonida-version" content="20261129003509">
 <title>Leonida · Carte GTA VI</title>
 <meta name="description" content="Carte interactive de Leonida : lieux, objets à collectionner, cash, véhicules et missions. Coche ta progression et retrouve-la sur tous tes appareils.">
 <!-- Aperçu quand on partage un lien (messageries, réseaux) -->
@@ -28,7 +28,7 @@
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<link rel="stylesheet" href="lib/ol.css?v=20261129002917">
+<link rel="stylesheet" href="lib/ol.css?v=20261129003509">
 <style>
   /* Polices des noms de lieux (licence SIL OFL, voir lib/polices) */
   @font-face { font-family: 'Oswald'; font-weight: 400; font-display: swap; src: url(lib/polices/oswald-latin-400-normal.woff2) format('woff2'); }
@@ -747,7 +747,7 @@
   </div>
   <div class="side-list" id="side-list"></div>
   <div class="side-list hidden" id="marks-list"></div>
-  <div class="side-foot"><button class="credits-btn sync-btn" id="sync-btn" title="Synchro entre tes appareils"><span class="sync-dot"></span>Synchro</button> <button class="credits-btn" id="credits-btn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg>Crédits</button><a class="beta" id="beta" href="https://github.com/sypia/leonida/commits/main" target="_blank" rel="noopener" title="Code source et liste des modifications sur GitHub">bêta 1.106 · 29.11.26</a></div>
+  <div class="side-foot"><button class="credits-btn sync-btn" id="sync-btn" title="Synchro entre tes appareils"><span class="sync-dot"></span>Synchro</button> <button class="credits-btn" id="credits-btn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg>Crédits</button><a class="beta" id="beta" href="https://github.com/sypia/leonida/commits/main" target="_blank" rel="noopener" title="Code source et liste des modifications sur GitHub">bêta 1.107 · 29.11.26</a></div>
 </div>
 <div class="panel side-toggle" id="side-toggle" title="Afficher / masquer le panneau" role="button" tabindex="0" aria-expanded="false">
   <svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg>
@@ -782,24 +782,24 @@
 
 <div class="panel status">Zoom <b id="z">–</b> · x <b id="cx">–</b> · y <b id="cy">–</b></div>
 
-<script src="lib/ol.js?v=20261129002917"></script>
-<script src="donnees/points_mapgenie.js?v=20261129002917"></script>
-<script src="lib/icones.js?v=20261129002917"></script>
-<script src="donnees/points_dexerto.js?v=20261129002917"></script>
-<script src="donnees/points_gtadb.js?v=20261129002917"></script>
-<script src="donnees/points_scoop.js?v=20261129002917"></script>
-<script src="donnees/niadb.js?v=20261129002917"></script>
-<script src="donnees/niadb_vehicules.js?v=20261129002917"></script>
-<script src="donnees/planques_argent.js?v=20261129002917"></script>
-<script src="donnees/doublons.js?v=20261129002917"></script>
-<script src="donnees/corrections.js?v=20261129002917"></script>
-<script src="donnees/photos_voisins.js?v=20261129002917"></script>
-<script src="donnees/organisation.js?v=20261129002917"></script>
-<script src="donnees/regions.js?v=20261129002917"></script>
-<script src="donnees/eaux.js?v=20261129002917"></script>
-<script src="donnees/traduction_fr.js?v=20261129002917"></script>
-<script src="donnees/lieux_fr.js?v=20261129002917"></script>
-<script src="donnees/annonce.js?v=20261129002917"></script>
+<script src="lib/ol.js?v=20261129003509"></script>
+<script src="donnees/points_mapgenie.js?v=20261129003509"></script>
+<script src="lib/icones.js?v=20261129003509"></script>
+<script src="donnees/points_dexerto.js?v=20261129003509"></script>
+<script src="donnees/points_gtadb.js?v=20261129003509"></script>
+<script src="donnees/points_scoop.js?v=20261129003509"></script>
+<script src="donnees/niadb.js?v=20261129003509"></script>
+<script src="donnees/niadb_vehicules.js?v=20261129003509"></script>
+<script src="donnees/planques_argent.js?v=20261129003509"></script>
+<script src="donnees/doublons.js?v=20261129003509"></script>
+<script src="donnees/corrections.js?v=20261129003509"></script>
+<script src="donnees/photos_voisins.js?v=20261129003509"></script>
+<script src="donnees/organisation.js?v=20261129003509"></script>
+<script src="donnees/regions.js?v=20261129003509"></script>
+<script src="donnees/eaux.js?v=20261129003509"></script>
+<script src="donnees/traduction_fr.js?v=20261129003509"></script>
+<script src="donnees/lieux_fr.js?v=20261129003509"></script>
+<script src="donnees/annonce.js?v=20261129003509"></script>
 <script>
 (function () {
   'use strict';
@@ -1661,7 +1661,7 @@
       `<div class="sub-from">${list.length > 1 && srt === 'dist' ? 'Depuis ta position' : ''}</div>` +
       list.map(({ p, d }) => `<div class="sub-it pinr" data-pinr="${esc(p.id)}" data-name="${esc(((p.txt || '') + ' ' + placeName(p)).toLowerCase())}"><span class="pinr-ico">${PIN_ICO_S}</span>
         <div><div class="t">${p.txt ? esc(nameOf(p)) : '<span style="color:var(--muted)">Lieu sans texte</span>'}</div><div class="s">${esc(placeName(p))}</div></div>${here ? `<span class="v">${distTxt(d)}</span>` : ''}</div>`).join('') +
-      tip + '</div>';
+      (list.length ? '' : tip) + '</div>';
   }
   // Pictos des rubriques (couleur de la rubrique), choisis sur la planche du 29.11
   const GROUP_ICO = {
@@ -1682,6 +1682,12 @@
     27129: '<path d="M9.2 3.5h5.6L13.4 7h-2.8z"/><path d="M10 7h4c3 2.6 5 5.8 5 9.2A4 4 0 0 1 15 20.5H9A4 4 0 0 1 5 16.2C5 12.8 7 9.6 10 7z"/><path d="M14 11.6c-.4-.8-1.1-1.2-2-1.2-1.1 0-1.9.6-1.9 1.4 0 2 3.9 1 3.9 3.1 0 .9-.9 1.5-2 1.5-.9 0-1.7-.4-2.1-1.2M12 9.4v1M12 16.4v1"/>',
     27140: '<circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>'
   };
+  // Nombre de lieux d'une catégorie, chapitre compris (missions du chapitre, planques jusqu'au chapitre)
+  const CHAP_CATS = [990001, 990005];
+  function catCount(id) {
+    if (!chapter || !CHAP_CATS.includes(id)) return countByCat[id] || 0;
+    return DATA.locations.filter(l => l.c === id && !spoiler(l.id)).length;
+  }
   function buildPanel() {
     prepareFr();   // pour chercher une catégorie dans les deux langues
     const html = [`<div class="grp grp-mine collapsed" data-g="mine">
@@ -1698,7 +1704,7 @@
         <span class="gn" data-gn="${g.id}"></span></div><div class="cats">`);
       for (const c of cats) {
         html.push(`<div class="cat" data-c="${c.id}" data-name="${esc([c.en, c.fr || '', g.en, g.fr || ''].join(' ').toLowerCase())}">
-          <span class="box" style="--col:${col}">${CHECK}</span><span class="ico" style="color:${col}">${iconHtml(iconKeyOf(c))}</span><span class="label">${esc(c.title)}</span>${PRICE_CATS.has(c.en) ? '<span class="price-btn" data-price="' + c.id + '" title="Trier par prix de revente">$ ↓</span>' : ''}<span class="n">${countByCat[c.id] || 0}</span></div>`);
+          <span class="box" style="--col:${col}">${CHECK}</span><span class="ico" style="color:${col}">${iconHtml(iconKeyOf(c))}</span><span class="label">${esc(c.title)}</span>${PRICE_CATS.has(c.en) ? '<span class="price-btn" data-price="' + c.id + '" title="Trier par prix de revente">$ ↓</span>' : ''}<span class="n">${catCount(c.id)}</span></div>`);
       }
       html.push('</div></div>');
     }
@@ -3688,6 +3694,8 @@
     else note.textContent = 'Ta planque : ' + (hf ? hf.get('loc').t : '?') + '.' + (chapter === 5 && window.PLANQUE_5 ? ' ' + window.PLANQUE_5 + '.' : '') +
       ' Seules les missions du chapitre ' + chapter + ' sont affichées.';
     refreshPoints();
+    CHAP_CATS.forEach(id => { const n = listEl.querySelector('.cat[data-c="' + id + '"] .n'); if (n) n.textContent = catCount(id); });
+    if (subCat != null) renderSub();   // la sous-liste ouverte suit le chapitre
   }
   document.getElementById('chap-row').addEventListener('click', (e) => {
     const b = e.target.closest('[data-chap]'); if (!b) return;

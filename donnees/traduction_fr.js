@@ -582,6 +582,7 @@ window.TRAD_FR = (function () {
     if (titres[t]) return titres[t];
     let m;
     if ((m = t.match(/^Meteorite (\d+)$/))) return 'Météorite ' + m[1];
+    if ((m = t.match(/^(.+) \(Spawn (\d)\)$/))) return m[1] + ' (emplacement ' + m[2] + ')';
     if ((m = t.match(/^Cocaine Flamingo (\d+)$/))) return 'Flamant rose à la cocaïne ' + m[1];
     if ((m = t.match(/^Gold Doubloon (\d+)$/))) return "Doublon d'or " + m[1];
     if ((m = t.match(/^Book Swap (\d+)$/))) return 'Boîte à livres ' + m[1];

@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Leonida">
-<meta name="leonida-version" content="20261129011551">
+<meta name="leonida-version" content="20261129011922">
 <title>Leonida · Carte GTA VI</title>
 <meta name="description" content="Carte interactive de Leonida : lieux, objets à collectionner, cash, véhicules et missions. Coche ta progression et retrouve-la sur tous tes appareils.">
 <!-- Aperçu quand on partage un lien (messageries, réseaux) -->
@@ -28,7 +28,7 @@
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<link rel="stylesheet" href="lib/ol.css?v=20261129011551">
+<link rel="stylesheet" href="lib/ol.css?v=20261129011922">
 <style>
   /* Polices des noms de lieux (licence SIL OFL, voir lib/polices) */
   @font-face { font-family: 'Oswald'; font-weight: 400; font-display: swap; src: url(lib/polices/oswald-latin-400-normal.woff2) format('woff2'); }
@@ -751,7 +751,7 @@
   </div>
   <div class="side-list" id="side-list"></div>
   <div class="side-list hidden" id="marks-list"></div>
-  <div class="side-foot"><button class="credits-btn sync-btn" id="sync-btn" title="Synchro entre tes appareils"><span class="sync-dot"></span>Synchro</button> <button class="credits-btn" id="credits-btn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg>Crédits</button><a class="beta" id="beta" href="https://github.com/sypia/leonida/commits/main" target="_blank" rel="noopener" title="Code source et liste des modifications sur GitHub">bêta 1.112 · 29.11.26</a></div>
+  <div class="side-foot"><button class="credits-btn sync-btn" id="sync-btn" title="Synchro entre tes appareils"><span class="sync-dot"></span>Synchro</button> <button class="credits-btn" id="credits-btn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg>Crédits</button><a class="beta" id="beta" href="https://github.com/sypia/leonida/commits/main" target="_blank" rel="noopener" title="Code source et liste des modifications sur GitHub">bêta 1.113 · 29.11.26</a></div>
 </div>
 <div class="panel side-toggle" id="side-toggle" title="Afficher / masquer le panneau" role="button" tabindex="0" aria-expanded="false">
   <svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg>
@@ -786,25 +786,25 @@
 
 <div class="panel status">Zoom <b id="z">–</b> · x <b id="cx">–</b> · y <b id="cy">–</b></div>
 
-<script src="lib/ol.js?v=20261129011551"></script>
-<script src="donnees/points_mapgenie.js?v=20261129011551"></script>
-<script src="lib/icones.js?v=20261129011551"></script>
-<script src="donnees/points_dexerto.js?v=20261129011551"></script>
-<script src="donnees/points_gtadb.js?v=20261129011551"></script>
-<script src="donnees/points_scoop.js?v=20261129011551"></script>
-<script src="donnees/niadb.js?v=20261129011551"></script>
-<script src="donnees/niadb_vehicules.js?v=20261129011551"></script>
-<script src="donnees/planques_argent.js?v=20261129011551"></script>
-<script src="donnees/doublons.js?v=20261129011551"></script>
-<script src="donnees/corrections.js?v=20261129011551"></script>
-<script src="donnees/photos_voisins.js?v=20261129011551"></script>
-<script src="donnees/missions_secondaires.js?v=20261129011551"></script>
-<script src="donnees/organisation.js?v=20261129011551"></script>
-<script src="donnees/regions.js?v=20261129011551"></script>
-<script src="donnees/eaux.js?v=20261129011551"></script>
-<script src="donnees/traduction_fr.js?v=20261129011551"></script>
-<script src="donnees/lieux_fr.js?v=20261129011551"></script>
-<script src="donnees/annonce.js?v=20261129011551"></script>
+<script src="lib/ol.js?v=20261129011922"></script>
+<script src="donnees/points_mapgenie.js?v=20261129011922"></script>
+<script src="lib/icones.js?v=20261129011922"></script>
+<script src="donnees/points_dexerto.js?v=20261129011922"></script>
+<script src="donnees/points_gtadb.js?v=20261129011922"></script>
+<script src="donnees/points_scoop.js?v=20261129011922"></script>
+<script src="donnees/niadb.js?v=20261129011922"></script>
+<script src="donnees/niadb_vehicules.js?v=20261129011922"></script>
+<script src="donnees/planques_argent.js?v=20261129011922"></script>
+<script src="donnees/doublons.js?v=20261129011922"></script>
+<script src="donnees/corrections.js?v=20261129011922"></script>
+<script src="donnees/photos_voisins.js?v=20261129011922"></script>
+<script src="donnees/missions_secondaires.js?v=20261129011922"></script>
+<script src="donnees/organisation.js?v=20261129011922"></script>
+<script src="donnees/regions.js?v=20261129011922"></script>
+<script src="donnees/eaux.js?v=20261129011922"></script>
+<script src="donnees/traduction_fr.js?v=20261129011922"></script>
+<script src="donnees/lieux_fr.js?v=20261129011922"></script>
+<script src="donnees/annonce.js?v=20261129011922"></script>
 <script>
 (function () {
   'use strict';
@@ -1323,13 +1323,15 @@
     else if (mode === 'all') list = allFeatures.filter(f => { const l = f.get('loc'); return enabled.has(l.c) && locAllowed(l) && !hiddenByMarks(l.id); });
     else list = allFeatures.filter(f => hasMark(f.get('loc').id, mode));
     pointSource.addFeatures(list);
+    try { computeSpread(); } catch (e) {}   // la place de chaque picto change avec ce qui est affiché
     updateCounts();
     if (mode !== 'all') renderMarksList();
   }
 
-  // Regroupement en bulles quand on est loin ; désactivé à partir du zoom 4
+  // Plus de bulles chiffrées : de loin, un petit point de la couleur de la rubrique ; le picto dès qu'il a la place
   const CLUSTER_OFF_ZOOM = 4;
-  const clusterSource = new ol.source.Cluster({ distance: 34, minDistance: 10, source: pointSource });
+  const ROOM_PX = 24;            // px d'écran libres autour d'un point pour y mettre son picto (sous le zoom 4)
+  let roomy = null;              // ids des lieux qui ont la place (null : pas encore calculé)
 
   const styleCache = {};
   function hexA(hex, a) {
@@ -1356,6 +1358,15 @@
     }
     return styleCache[k];
   }
+  // Petit point (de loin) : couleur de la rubrique ; anneau doré si favori, estompé si fait
+  function dotStyle(color, m) {
+    const fav = !!m.fav, dim = m.st === 'done' && mode === 'all';
+    const k = 'dot' + color + (fav ? 'f' : '') + (dim ? 'd' : '');
+    if (!styleCache[k]) styleCache[k] = new ol.style.Style({ image: new ol.style.Circle({
+      radius: 3.2, fill: new ol.style.Fill({ color: dim ? hexA(color, 0.4) : color }),
+      stroke: new ol.style.Stroke({ color: fav ? '#ffd166' : 'rgba(10, 18, 24, 0.75)', width: fav ? 1.6 : 1 }) }) });
+    return styleCache[k];
+  }
   function clusterStyle(n) {
     const k = 'c' + n;
     if (!styleCache[k]) {
@@ -1377,13 +1388,12 @@
   }
   let selectedId = null;
   const poiLayer = new ol.layer.Vector({
-    source: clusterSource,
+    source: pointSource,
     updateWhileAnimating: true,
     updateWhileInteracting: true,
-    style: (cf, res) => {
-      const fs = cf.get('features') || [cf];   // sans regroupement, la couche lit directement les points
-      if (fs.length > 1) return clusterStyle(fs.length);
-      const f = fs[0];
+    style: (f, res) => {
+      const id = f.get('loc').id;
+      if (zoomForRes(res) < CLUSTER_OFF_ZOOM && id !== selectedId && !(roomy && roomy.has(id))) return dotStyle(f.get('color'), markOf(id));
       const base = pointStyle(f.get('color'), f.get('icon'), f.get('loc').id === selectedId, markOf(f.get('loc').id));
       const off = spreadOff[f.get('loc').id];
       return off ? spreadStyle(f, base, off, res) : base;
@@ -1400,6 +1410,23 @@
   function computeSpread() {
     const res = view.getResolution();
     spreadRes = res; spreadOff = {};
+    if (zoomForRes(res) < SPREAD_ZOOM) {
+      // Qui a la place pour son picto : aucun autre point à moins de ROOM_PX
+      const D = ROOM_PX, fs = pointSource.getFeatures();
+      const P = fs.map(f => { const c = f.getGeometry().getCoordinates(); return [c[0] / res, -c[1] / res]; });
+      const grid = new Map(), cell = (x, y) => Math.floor(x / D) + ',' + Math.floor(y / D);
+      P.forEach((p, i) => { const k = cell(p[0], p[1]); if (!grid.has(k)) grid.set(k, []); grid.get(k).push(i); });
+      roomy = new Set();
+      P.forEach((p, i) => {
+        let alone = true;
+        for (let a = -1; a <= 1 && alone; a++) for (let b = -1; b <= 1 && alone; b++) {
+          for (const j of (grid.get(cell(p[0] + a * D, p[1] + b * D)) || [])) {
+            if (j !== i && Math.hypot(P[j][0] - p[0], P[j][1] - p[1]) < D) { alone = false; break; }
+          }
+        }
+        if (alone) roomy.add(fs[i].get('loc').id);
+      });
+    } else roomy = null;
     if (zoomForRes(res) >= SPREAD_ZOOM) {
       const D = SPREAD_GAP, fs = pointSource.getFeatures();
       const P = fs.map(f => { const c = f.getGeometry().getCoordinates(); return [c[0] / res, -c[1] / res]; });
@@ -1637,12 +1664,7 @@
   document.getElementById('show-borders').onchange = (e) => { showBorders = e.target.checked; applyLayerToggles(); };
   applyLayerToggles();
 
-  function updateClustering() {
-    const z = zoomForRes(view.getResolution());
-    // Zoom fort : plus de bulles du tout (même pour des points au même endroit, qu'on écarte ensuite)
-    const src = z >= CLUSTER_OFF_ZOOM ? pointSource : clusterSource;
-    if (poiLayer.getSource() !== src) poiLayer.setSource(src);
-  }
+  function updateClustering() {}   // plus de bulles : les points restent des points (voir dotStyle)
 
   // --- Panneau des catégories ---
   const listEl = document.getElementById('side-list');
@@ -2661,7 +2683,7 @@
     }
     // On récupère tout ce qui est sous le clic et on garde le plus proche du curseur
     const hits = [];
-    map.forEachFeatureAtPixel(e.pixel, f => { hits.push(f); }, { layerFilter: l => l === poiLayer, hitTolerance: 5 });
+    map.forEachFeatureAtPixel(e.pixel, f => { hits.push(f); }, { layerFilter: l => l === poiLayer, hitTolerance: isPhone() ? 10 : 6 });   // petits points : on vise large
     if (!hits.length) { closePopup(); hlSource.clear(); return; }
     const dist = (f) => { const fs = f.get('features') || [f]; const p = map.getPixelFromCoordinate(fs.length === 1 ? shownCoord(fs[0]) : f.getGeometry().getCoordinates()); return Math.hypot(p[0] - e.pixel[0], p[1] - e.pixel[1]); };
     hits.sort((a, b) => dist(a) - dist(b));

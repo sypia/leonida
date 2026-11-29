@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Leonida">
-<meta name="leonida-version" content="20261129000248">
+<meta name="leonida-version" content="20261129000707">
 <title>Leonida · Carte GTA VI</title>
 <meta name="description" content="Carte interactive de Leonida : lieux, objets à collectionner, cash, véhicules et missions. Coche ta progression et retrouve-la sur tous tes appareils.">
 <!-- Aperçu quand on partage un lien (messageries, réseaux) -->
@@ -28,7 +28,7 @@
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<link rel="stylesheet" href="lib/ol.css?v=20261129000248">
+<link rel="stylesheet" href="lib/ol.css?v=20261129000707">
 <style>
   /* Polices des noms de lieux (licence SIL OFL, voir lib/polices) */
   @font-face { font-family: 'Oswald'; font-weight: 400; font-display: swap; src: url(lib/polices/oswald-latin-400-normal.woff2) format('woff2'); }
@@ -717,13 +717,7 @@
         <div class="chips">
           <label class="chip"><input type="checkbox" id="show-names"><span>Noms des lieux</span></label>
           <label class="chip"><input type="checkbox" id="show-borders"><span>Frontières</span></label>
-        </div>
-        <div class="set-sub">Tes marques</div>
-        <div class="chips" id="show-row">
-          <label class="chip"><input type="checkbox" data-show="pins"><span>Épingles</span></label>
-          <label class="chip"><input type="checkbox" data-show="fav"><span>★ Favoris</span></label>
-          <label class="chip"><input type="checkbox" data-show="todo"><span>◎ À visiter</span></label>
-          <label class="chip"><input type="checkbox" data-show="done"><span>✓ Cochés</span></label>
+          <label class="chip" title="Les lieux marqués Trouvé, Fait ou Visité disparaissent de la carte (ils restent dans l'onglet ✓)"><input type="checkbox" id="hide-done"><span>Masquer ce que j'ai déjà fait</span></label>
         </div>
       </div>
     </div>
@@ -748,7 +742,7 @@
   </div>
   <div class="side-list" id="side-list"></div>
   <div class="side-list hidden" id="marks-list"></div>
-  <div class="side-foot"><button class="credits-btn sync-btn" id="sync-btn" title="Synchro entre tes appareils"><span class="sync-dot"></span>Synchro</button> <button class="credits-btn" id="credits-btn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg>Crédits</button><a class="beta" id="beta" href="https://github.com/sypia/leonida/commits/main" target="_blank" rel="noopener" title="Code source et liste des modifications sur GitHub">bêta 1.102 · 29.11.26</a></div>
+  <div class="side-foot"><button class="credits-btn sync-btn" id="sync-btn" title="Synchro entre tes appareils"><span class="sync-dot"></span>Synchro</button> <button class="credits-btn" id="credits-btn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg>Crédits</button><a class="beta" id="beta" href="https://github.com/sypia/leonida/commits/main" target="_blank" rel="noopener" title="Code source et liste des modifications sur GitHub">bêta 1.103 · 29.11.26</a></div>
 </div>
 <div class="panel side-toggle" id="side-toggle" title="Afficher / masquer le panneau" role="button" tabindex="0" aria-expanded="false">
   <svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg>
@@ -783,24 +777,24 @@
 
 <div class="panel status">Zoom <b id="z">–</b> · x <b id="cx">–</b> · y <b id="cy">–</b></div>
 
-<script src="lib/ol.js?v=20261129000248"></script>
-<script src="donnees/points_mapgenie.js?v=20261129000248"></script>
-<script src="lib/icones.js?v=20261129000248"></script>
-<script src="donnees/points_dexerto.js?v=20261129000248"></script>
-<script src="donnees/points_gtadb.js?v=20261129000248"></script>
-<script src="donnees/points_scoop.js?v=20261129000248"></script>
-<script src="donnees/niadb.js?v=20261129000248"></script>
-<script src="donnees/niadb_vehicules.js?v=20261129000248"></script>
-<script src="donnees/planques_argent.js?v=20261129000248"></script>
-<script src="donnees/doublons.js?v=20261129000248"></script>
-<script src="donnees/corrections.js?v=20261129000248"></script>
-<script src="donnees/photos_voisins.js?v=20261129000248"></script>
-<script src="donnees/organisation.js?v=20261129000248"></script>
-<script src="donnees/regions.js?v=20261129000248"></script>
-<script src="donnees/eaux.js?v=20261129000248"></script>
-<script src="donnees/traduction_fr.js?v=20261129000248"></script>
-<script src="donnees/lieux_fr.js?v=20261129000248"></script>
-<script src="donnees/annonce.js?v=20261129000248"></script>
+<script src="lib/ol.js?v=20261129000707"></script>
+<script src="donnees/points_mapgenie.js?v=20261129000707"></script>
+<script src="lib/icones.js?v=20261129000707"></script>
+<script src="donnees/points_dexerto.js?v=20261129000707"></script>
+<script src="donnees/points_gtadb.js?v=20261129000707"></script>
+<script src="donnees/points_scoop.js?v=20261129000707"></script>
+<script src="donnees/niadb.js?v=20261129000707"></script>
+<script src="donnees/niadb_vehicules.js?v=20261129000707"></script>
+<script src="donnees/planques_argent.js?v=20261129000707"></script>
+<script src="donnees/doublons.js?v=20261129000707"></script>
+<script src="donnees/corrections.js?v=20261129000707"></script>
+<script src="donnees/photos_voisins.js?v=20261129000707"></script>
+<script src="donnees/organisation.js?v=20261129000707"></script>
+<script src="donnees/regions.js?v=20261129000707"></script>
+<script src="donnees/eaux.js?v=20261129000707"></script>
+<script src="donnees/traduction_fr.js?v=20261129000707"></script>
+<script src="donnees/lieux_fr.js?v=20261129000707"></script>
+<script src="donnees/annonce.js?v=20261129000707"></script>
 <script>
 (function () {
   'use strict';
@@ -1268,6 +1262,7 @@
     if (a) Object.keys(show).forEach(k => { if (a[k] === false) show[k] = false; });
     else if (localStorage.getItem('leonida.masquerVisites') === '1') show.done = false;
   } catch (e) {}
+  show.pins = show.fav = show.todo = true;   // seul « ce que j'ai déjà fait » peut encore être masqué (Réglages)
   const saveShow = () => { try { localStorage.setItem(SHOW_KEY, JSON.stringify(show)); } catch (e) {} };
   const hiddenByMarks = (id) => { const m = markOf(id); return (m.fav && !show.fav) || (m.st === 'todo' && !show.todo) || (m.st === 'done' && !show.done) || spoiler(id); };
   // --- Ma progression : chapitre en cours (retenu dans le navigateur) ---
@@ -3150,13 +3145,9 @@
     const b = e.target.closest('button[data-mode]');
     if (b) setMode(b.dataset.mode === mode ? 'all' : b.dataset.mode);   // second toucher : retour à tous les lieux
   });
-  document.querySelectorAll('#show-row input[data-show]').forEach(el => {
-    el.checked = show[el.dataset.show];
-    el.onchange = () => {
-      show[el.dataset.show] = el.checked; saveShow();
-      if (el.dataset.show === 'pins') applyPinsVisible(); else refreshPoints();
-    };
-  });
+  const hideDoneEl = document.getElementById('hide-done');
+  hideDoneEl.checked = !show.done;
+  hideDoneEl.onchange = () => { show.done = !hideDoneEl.checked; saveShow(); refreshPoints(); };
 
   // Export / import des marques (sauvegarde dans un fichier)
   document.getElementById('marks-export').onclick = () => {

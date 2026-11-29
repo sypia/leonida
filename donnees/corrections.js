@@ -44,11 +44,42 @@
     id: 960010101, c: 29095, r: g.r, x: g.x + 8, y: g.y + 8, chFrom: 3, chEnd: 3, t: 'Grotti Guépard 1010',
     d: "**Location:** Southside Storage, the keypad garage next to Slator Towing Inc in Salton (not shown on the game map at first).\n" +
       "_Récompense des 5 Fresques 1010 : un indice arrive une fois la dernière photographiée. Le garage devient aussi à toi._\n" + RATABLE + '\n' +
-      '**Chapter:** 3\n\n**Type:** Super\n**Era:** 1995\n**Seats:** 2\n**Storage:** 2\n\n**Codes:** clavier du garage : 1010\n' + SRC
+      '**Chapter:** 3\n\n**Type:** Super\n**Era:** 1995\n**Seats:** 2\n**Storage:** 2\n\n**Hint:** le code du clavier a un rapport avec le nom de l\'artiste (selon IGN)\n**Codes:** clavier du garage : 1010\n' + SRC
   });
   window.LIEUX_FR = Object.assign(window.LIEUX_FR || {}, {
     960010101: "Southside Storage, le garage à clavier à côté de Slator Towing Inc, à Salton (absent de la carte du jeu au départ)."
   });
   // Performances du '95 Grotti Cheetah de base (NiaDB) : la version 1010 peut différer
   window.PERF_VEHICULES = Object.assign(window.PERF_VEHICULES || {}, { 960010101: ["'95 Grotti Cheetah", 1, 633, 350, 6.6, 5.9, 6.5, 4.4, 3.0] });
+})();
+
+// Pfister Growler rose de Vanessa : récompense de l'énigme de l'ordinateur de Vanessa (appartement de Boobie, planque du chapitre 3).
+// Sources : GTA Boom (garage à côté d'Auntie's Place, code 92665, prix relevés en jeu), Vice (Del Rio Boulevard Garage, sud de La Perle),
+// Beebom (mot de passe Muffins, Queen, 15), Metaforge (perdu en quittant l'appartement, 1re mission du chapitre 4), Yahoo (objets à inspecter).
+// Position : « Del Rio Boulevard Garage » de Map Genie (1096677). Performances : Pfister Growler de base sur NiaDB.
+(function () {
+  const D = window.MG_DATA;
+  if (!D) return;
+  const SRC = '_Sources : [GTA Boom](https://www.gtaboom.com/gta-6-vanessas-garage-and-pink-growler-7339), ' +
+    '[Vice](https://www.vice.com/en/article/gta-6-pink-porsche-location-garage-code/), [Beebom](https://beebom.com/gta-6-chapter-3-missables-items/), ' +
+    '[Metaforge](https://metaforge.app/gta-6/gta-6-chapter-3-missables-point-of-no-return)._';
+  const HINT = "**Hint:** l'ordinateur de Vanessa, dans la chambre de l'appartement de Boobie. Pour le mot de passe, inspecte le roman dans la salle de bain, le bloc-notes près du lit et le cadre avec le collier de son chien près de la porte. Le code du garage est ensuite dans ses messages WhatUp.";
+  const g = D.locations.find(l => l.id === 1096677);   // Del Rio Boulevard Garage
+  if (g) {
+    D.locations.push({
+      id: 960010102, c: 29095, r: g.r, x: g.x + 8, y: g.y + 8, chFrom: 3, chEnd: 3, t: "Vanessa's Pfister Growler",
+      d: "**Location:** Del Rio Boulevard Garage, next to Auntie's Place in southern La Perle.\n" +
+        "_Récompense de l'énigme de l'ordinateur de Vanessa, l'ancienne locataire de l'appartement de Boobie (planque du chapitre 3). Le garage devient aussi à toi._\n" +
+        "_Ratable : seulement au chapitre 3. L'accès se perd en quittant l'appartement de Boobie, à la première mission du chapitre 4._\n" +
+        '**Sell Value:** $20,600\n**Cost to Register:** $29,450\n**Chapter:** 3\n\n' + HINT + '\n' +
+        "**Codes:** ordinateur : Muffins, Queen, 15 ; garage : 92665\n" + SRC
+    });
+    window.LIEUX_FR = Object.assign(window.LIEUX_FR || {}, {
+      960010102: "Del Rio Boulevard Garage, à côté d'Auntie's Place, dans le sud de La Perle."
+    });
+    window.PERF_VEHICULES = Object.assign(window.PERF_VEHICULES || {}, { 960010102: ['Pfister Growler', 1, 635, 279, 5.5, 6.3, 6.8, 3.9, 3.0] });
+  }
+  // Planque du chapitre 3 : l'ordinateur de Vanessa
+  const bay = D.locations.find(l => l.t === 'Bayside Apartments 201');
+  if (bay) bay.d = (bay.d || '') + '\n' + HINT + ' Il mène à sa Pfister Growler rose.\n**Codes:** ordinateur : Muffins, Queen, 15 ; garage : 92665\n' + SRC;
 })();

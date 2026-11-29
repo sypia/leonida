@@ -3,7 +3,7 @@
 // Rubriques propres à la carte :
 //   **Reliability:** Attested (plusieurs sources concordent) / Not attested (une seule source) / Sources disagree
 //   **Location Accuracy:** Approximate (position déduite d'une description) / Assumed place (le lieu lui-même est supposé)
-//   **Tips:** et **Codes:** : rangés derrière le bouton « Aide » de la fiche, fermé par défaut
+//   **Tips:** et **Hint:** : rangés derrière le bouton « Aide » de la fiche, fermé par défaut ; **Codes:** : Tricheur seulement
 //   **Other Estimate:** montant donné par une autre source que la carte du jeu
 (function () {
   const D = window.MG_DATA;
@@ -140,7 +140,7 @@
     afterTake(id, DIV);
     more(id, ['**Other Estimate:** ' + v + ' (Bloxodes)', ecart, BX]);
   });
-  more(1091982, ['**Codes:** coffre 9256 (affiché sur la fiche du lieu dans la carte du jeu, selon Bloxodes)']);
+  more(1091982, ['**Hint:** le code du coffre est affiché sur la fiche du lieu, dans la carte du jeu (selon Bloxodes)', '**Codes:** coffre 9256 (selon Bloxodes)']);
   // Codes fixes de l'histoire (Beebom, repris par Roonby). Les coffres des magasins et des banques, eux, changent de code à chaque braquage.
   more(1090290, ["**Codes:** box de Brian : 7700 (selon Beebom et Roonby)"]);
   more(1090294, ["**Codes:** coffre du garage : 7777 (selon Beebom et Roonby ; signalé par des joueurs)",

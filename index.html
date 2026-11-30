@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Leonida">
-<meta name="leonida-version" content="20261130112248">
+<meta name="leonida-version" content="20261130115141">
 <title>Leonida · Carte GTA VI</title>
 <meta name="description" content="Carte interactive de Leonida : lieux, objets à collectionner, cash, véhicules et missions. Coche ta progression et retrouve-la sur tous tes appareils.">
 <!-- Aperçu quand on partage un lien (messageries, réseaux) -->
@@ -28,7 +28,7 @@
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<link rel="stylesheet" href="lib/ol.css?v=20261130112248">
+<link rel="stylesheet" href="lib/ol.css?v=20261130115141">
 <style>
   /* Polices des noms de lieux (licence SIL OFL, voir lib/polices) */
   @font-face { font-family: 'Oswald'; font-weight: 400; font-display: swap; src: url(lib/polices/oswald-latin-400-normal.woff2) format('woff2'); }
@@ -497,7 +497,8 @@
   .viewer .v-nav { position: absolute; z-index: 2; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 22px; border: 0; background: rgba(255, 255, 255, 0.14); color: #fff; font-size: 22px; cursor: pointer; }
   .viewer .v-prev { left: 12px; } .viewer .v-next { right: 12px; }
   .viewer.single .v-nav { display: none; }
-  @media (max-width: 600px), (hover: none) { .viewer .v-nav { display: none; } }   /* sur téléphone : on glisse sur le côté */
+  @media (max-width: 600px), (hover: none) { .viewer .v-nav { display: none; } }
+  @media (hover: hover) and (pointer: fine) { .viewer .v-close { display: none; } .viewer { cursor: zoom-out; } }   /* ordi : un clic sur la photo la referme */   /* sur téléphone : on glisse sur le côté */
   .popup .ph-strip { display: flex; gap: 4px; padding: 4px 4px 0; overflow-x: auto; }
   .popup .ph-strip img { height: 44px; border-radius: 4px; cursor: pointer; opacity: 0.6; }
   .popup .ph-strip img.sel { opacity: 1; outline: 2px solid #fff; }
@@ -757,7 +758,7 @@
   </div>
   <div class="side-list" id="side-list"></div>
   <div class="side-list hidden" id="marks-list"></div>
-  <div class="side-foot"><button class="credits-btn sync-btn" id="sync-btn" title="Synchro entre tes appareils"><span class="sync-dot"></span>Synchro</button> <button class="credits-btn" id="credits-btn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg>Crédits</button><a class="beta" id="beta" href="https://github.com/sypia/leonida/commits/main" target="_blank" rel="noopener" title="Code source et liste des modifications sur GitHub">bêta 1.136 · 30.11.26</a></div>
+  <div class="side-foot"><button class="credits-btn sync-btn" id="sync-btn" title="Synchro entre tes appareils"><span class="sync-dot"></span>Synchro</button> <button class="credits-btn" id="credits-btn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg>Crédits</button><a class="beta" id="beta" href="https://github.com/sypia/leonida/commits/main" target="_blank" rel="noopener" title="Code source et liste des modifications sur GitHub">bêta 1.137 · 30.11.26</a></div>
 </div>
 <div class="panel side-toggle" id="side-toggle" title="Afficher / masquer le panneau" role="button" tabindex="0" aria-expanded="false">
   <svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg>
@@ -792,29 +793,29 @@
 
 <div class="panel status">Zoom <b id="z">–</b> · x <b id="cx">–</b> · y <b id="cy">–</b></div>
 
-<script src="lib/ol.js?v=20261130112248"></script>
-<script src="donnees/points_mapgenie.js?v=20261130112248"></script>
-<script src="lib/icones.js?v=20261130112248"></script>
-<script src="donnees/points_dexerto.js?v=20261130112248"></script>
-<script src="donnees/vehicules_dexerto.js?v=20261130112248"></script>
-<script src="donnees/points_gtadb.js?v=20261130112248"></script>
-<script src="donnees/points_scoop.js?v=20261130112248"></script>
-<script src="donnees/niadb.js?v=20261130112248"></script>
-<script src="donnees/niadb_vehicules.js?v=20261130112248"></script>
-<script src="donnees/vehicules_dexerto_perf.js?v=20261130112248"></script>
-<script src="donnees/planques_argent.js?v=20261130112248"></script>
-<script src="donnees/doublons.js?v=20261130112248"></script>
-<script src="donnees/corrections.js?v=20261130112248"></script>
-<script src="donnees/missions_principales.js?v=20261130112248"></script>
-<script src="donnees/photos_voisins.js?v=20261130112248"></script>
-<script src="donnees/missions_secondaires.js?v=20261130112248"></script>
-<script src="donnees/missions_ordre.js?v=20261130112248"></script>
-<script src="donnees/organisation.js?v=20261130112248"></script>
-<script src="donnees/regions.js?v=20261130112248"></script>
-<script src="donnees/eaux.js?v=20261130112248"></script>
-<script src="donnees/traduction_fr.js?v=20261130112248"></script>
-<script src="donnees/lieux_fr.js?v=20261130112248"></script>
-<script src="donnees/annonce.js?v=20261130112248"></script>
+<script src="lib/ol.js?v=20261130115141"></script>
+<script src="donnees/points_mapgenie.js?v=20261130115141"></script>
+<script src="lib/icones.js?v=20261130115141"></script>
+<script src="donnees/points_dexerto.js?v=20261130115141"></script>
+<script src="donnees/vehicules_dexerto.js?v=20261130115141"></script>
+<script src="donnees/points_gtadb.js?v=20261130115141"></script>
+<script src="donnees/points_scoop.js?v=20261130115141"></script>
+<script src="donnees/niadb.js?v=20261130115141"></script>
+<script src="donnees/niadb_vehicules.js?v=20261130115141"></script>
+<script src="donnees/vehicules_dexerto_perf.js?v=20261130115141"></script>
+<script src="donnees/planques_argent.js?v=20261130115141"></script>
+<script src="donnees/doublons.js?v=20261130115141"></script>
+<script src="donnees/corrections.js?v=20261130115141"></script>
+<script src="donnees/missions_principales.js?v=20261130115141"></script>
+<script src="donnees/photos_voisins.js?v=20261130115141"></script>
+<script src="donnees/missions_secondaires.js?v=20261130115141"></script>
+<script src="donnees/missions_ordre.js?v=20261130115141"></script>
+<script src="donnees/organisation.js?v=20261130115141"></script>
+<script src="donnees/regions.js?v=20261130115141"></script>
+<script src="donnees/eaux.js?v=20261130115141"></script>
+<script src="donnees/traduction_fr.js?v=20261130115141"></script>
+<script src="donnees/lieux_fr.js?v=20261130115141"></script>
+<script src="donnees/annonce.js?v=20261130115141"></script>
 <script>
 (function () {
   'use strict';
@@ -2707,10 +2708,16 @@
   // Souris : molette pour zoomer, glisser pour se déplacer, double clic
   viewerEl.addEventListener('wheel', (e) => { e.preventDefault(); vZoomAt(vs * Math.exp(-e.deltaY / 300), e.clientX, e.clientY); vApply(false); }, { passive: false });
   let vm = null;
-  viewerEl.addEventListener('mousedown', (e) => { if (e.target.closest('button')) return; vm = { x: e.clientX, y: e.clientY, tx: vtx, ty: vty }; });
+  let vDown = null;
+  viewerEl.addEventListener('mousedown', (e) => { if (e.target.closest('button')) return; vDown = { x: e.clientX, y: e.clientY }; vm = { x: e.clientX, y: e.clientY, tx: vtx, ty: vty }; });
+  // Ordi : un clic (sans glisser) referme la photo, à la place de la croix
+  viewerEl.addEventListener('click', (e) => {
+    if (!matchMedia('(hover: hover) and (pointer: fine)').matches || e.target.closest('button') || !vDown) return;
+    if (Math.hypot(e.clientX - vDown.x, e.clientY - vDown.y) < 6) closeViewer();
+    vDown = null;
+  });
   window.addEventListener('mousemove', (e) => { if (!vm || vs <= 1) return; vtx = vm.tx + e.clientX - vm.x; vty = vm.ty + e.clientY - vm.y; vClamp(); vApply(false); });
   window.addEventListener('mouseup', () => { vm = null; });
-  viewerEl.addEventListener('dblclick', (e) => { if (vs > 1) { vs = 1; vtx = 0; vty = 0; } else vZoomAt(2.5, e.clientX, e.clientY); vApply(true); });
   // Téléphone : glisser la fiche vers le bas pour la refermer, comme le menu.
   // Depuis n'importe où si la fiche est déjà tout en haut ; sinon le glissement fait remonter son contenu.
   (function () {

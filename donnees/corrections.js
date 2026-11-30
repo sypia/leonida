@@ -105,3 +105,19 @@
   window.LIEUX_FR = Object.assign(window.LIEUX_FR || {}, { 960010103: 'Maison de Mandy, Peach Palm Dr, Key Lento.' });
   home.d = (home.d || '') + '\n**Hint:** jette un œil au jardin et à la buanderie.';
 })();
+
+// Deux easter eggs ajoutés sur la carte Dexerto (relevé du 30 novembre 2026), positions converties avec le calage habituel.
+(function () {
+  const D = window.MG_DATA;
+  if (!D) return;
+  const SRC = '_Source : carte Dexerto_';
+  D.locations.push(
+    { id: 960010104, c: 990003, r: 5648, x: 31336.1, y: 33108.3, t: 'Driscoll Tower',
+      d: "**Tips:** Gratte-ciel du centre-ville, sur le même pâté de maisons que l'agence Fleeca. On entre par la porte sud, puis ascenseur et escaliers jusqu'à l'héliport : un parachute et une carte à collectionner t'y attendent.\n" +
+        '[Guide Dexerto (en anglais)](https://www.dexerto.com/wikis/gta-6/easter-eggs/driscoll-tower/)\n' + SRC,
+      m: ['https://media.dexerto.fr/media/driscoll-tower-gta-7.jpg'] },
+    { id: 960010105, c: 990003, r: 5641, x: 32366.8, y: 28689.7, t: 'Robot Doll Easter egg',
+      d: "_Dans un entrepôt de Vice City, d'après la photo de Dexerto. Dexerto ne donne pas d'autre détail._\n" + SRC,
+      m: ['https://media.dexerto.fr/media/GTA%206%20robot%20doll%20warehouse%20Easter%20egg.jpg'] }
+  );
+})();

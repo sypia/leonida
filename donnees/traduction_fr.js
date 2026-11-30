@@ -311,7 +311,7 @@ window.TRAD_FR = (function () {
     'Lovers Lookout': 'Belvédère des amoureux',
     'Mermaid Display': 'Vitrine de sirène',
     'NoFlusher Homestead': 'Ferme de NoFlusher',
-    'Pet Cemetery': 'Cimetière des animaux',
+    'Pet Cemetery': 'Cimetière des animaux', 'Robot Doll Easter egg': 'Easter egg de la poupée robot',
     'Plunge Masters Deep Sea Chalet': 'Chalet des grands fonds Plunge Masters',
     'Promotional Sand Vehicles': 'Véhicules promotionnels en sable',
     'Selkie Hole': 'Trou de la selkie',

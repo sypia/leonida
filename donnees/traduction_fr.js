@@ -211,7 +211,7 @@ window.TRAD_FR = (function () {
 
   // Titres complets traduits tels quels (le reste passe par les règles plus bas)
   const titres = {
-    'Crab Research Outpost': 'Avant-poste de recherche sur les crabes', 'Millport Container Stash': 'Conteneur du port de Millport', 'Sahara Arena Golden Bill': 'Billet doré de la Sahara Arena', 'VCIA Golden Ticket': 'Ticket doré de l\'aéroport (VCIA)', 'Abandoned Yacht Stash': 'Yacht abandonné', 'Apollo Aggregates Warehouse': 'Entrepôt Apollo Aggregates (ours en peluche)',
+    'Crab Research Outpost': 'Avant-poste de recherche sur les crabes', 'Millport Container Stash': 'Conteneur du port de Millport', 'Abandoned Yacht Stash': 'Yacht abandonné', 'Apollo Aggregates Warehouse': 'Entrepôt Apollo Aggregates (ours en peluche)',
     'Three Sheets Liquor Parrot Stash': 'Cachette du perroquet, Three Sheets Liquor', 'Badger R&D Tower Phone Box': 'Cabine téléphonique de la tour Badger R&D', 'Gellhorn Fun Fair Bumper Cars': 'Autos tamponneuses de la fête foraine de Gellhorn', "Jason's House Floorboards": 'Plancher de la maison de Jason',
     'Pearl House Hair Salon Back Room': 'Arrière-salle du Pearl House Hair Salon',
     'Room 701, the Y Hotel': 'Chambre 701, Y Hotel',

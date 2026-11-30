@@ -93,20 +93,7 @@
     mag.d = (mag.d || '') + "\n**Tips:** C'est un conteneur Scoop : il s'ouvre avec l'outil de découpe (Cut-Off Tool), débloqué au chapitre 3.\n_Source : MapMaster (position du conteneur Scoop, fusionné ici)_";
     D.locations = D.locations.filter(l => l.id !== 970146252);
   }
-  // « Billet doré » de la Sahara Arena (l'aréna de basket de Vice City)
-  add(960001007, 1091643, 'Sahara Arena Golden Bill', [
-    '**Take Value:** $100,000', NO, APPROX,
-    "_Un billet doré de 100 000 $ sous un banc, au fond du couloir de l'étage. Montant énorme pour un objet ramassé par terre : à vérifier en jeu._",
-    "**Tips:** Entre dans l'aréna, monte l'escalier et va tout au bout du couloir de l'étage.",
-    VP, "_Vidéo de TulaMinsan. La vidéo parle de l'aréna de basket de Vice City : c'est la Sahara Arena, avec sa sculpture de panier au centre._"
-  ]);
-  // « Ticket doré » d'un terminal de Vice City : le terminal n'est pas précisé, l'aéroport est supposé
-  add(960001008, 1098212, 'VCIA Golden Ticket', [
-    '**Take Value:** $100,000', NO, ASSUMED,
-    "_Un ticket doré de 100 000 $ par terre, dans un couloir de terminal. Montant énorme pour un objet ramassé par terre : à vérifier en jeu._",
-    "**Tips:** La vidéo dit seulement « le terminal de Vice City ». Ce point est mis au terminal central de l'aéroport (VCIA), mais ce pourrait être un autre terminal, par exemple celui du port.",
-    VP, '_Vidéo de dkdynamite, montant non recoupé._'
-  ]);
+  // Billet doré de la Sahara Arena et ticket doré du terminal (100 000 $ chacun) : retirés le 30.11.26, ce sont des faux d'après Séb
   // Yacht abandonné à l'ouest de Mariana County : peut-être le yacht chaviré de Belpoint (montre Ark Royal chez Map Genie)
   add(960001009, 1099393, 'Abandoned Yacht Stash', [
     '**Take Value:** $5,000', NO, APPROX,
@@ -221,8 +208,6 @@
     960001003: 'None',   // Three Sheets : cour derrière le magasin, clôture à escalader
     960001004: 'Low',    // Maison de Jason : passer discrètement devant la police
     960001005: 'Low',    // Pearl House : deux occupants à éliminer
-    960001007: 'None',   // billet doré de la Sahara Arena, par terre
-    960001008: 'None',   // ticket doré du terminal, par terre
     960001009: 'None',   // yacht abandonné : il faut seulement un bateau
     960001010: 'None',   // cabine téléphonique en haut de la tour Badger
     960001011: 'None'    // autos tamponneuses, la nuit

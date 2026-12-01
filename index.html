@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Leonida">
-<meta name="leonida-version" content="20261130115359">
+<meta name="leonida-version" content="20261201100513">
 <title>Leonida · Carte GTA VI</title>
 <meta name="description" content="Carte interactive de Leonida : lieux, objets à collectionner, cash, véhicules et missions. Coche ta progression et retrouve-la sur tous tes appareils.">
 <!-- Aperçu quand on partage un lien (messageries, réseaux) -->
@@ -28,7 +28,7 @@
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<link rel="stylesheet" href="lib/ol.css?v=20261130115359">
+<link rel="stylesheet" href="lib/ol.css?v=20261201100513">
 <style>
   /* Polices des noms de lieux (licence SIL OFL, voir lib/polices) */
   @font-face { font-family: 'Oswald'; font-weight: 400; font-display: swap; src: url(lib/polices/oswald-latin-400-normal.woff2) format('woff2'); }
@@ -759,7 +759,7 @@
   </div>
   <div class="side-list" id="side-list"></div>
   <div class="side-list hidden" id="marks-list"></div>
-  <div class="side-foot"><button class="credits-btn sync-btn" id="sync-btn" title="Synchro entre tes appareils"><span class="sync-dot"></span>Synchro</button> <button class="credits-btn" id="credits-btn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg>Crédits</button><a class="beta" id="beta" href="https://github.com/sypia/leonida/commits/main" target="_blank" rel="noopener" title="Code source et liste des modifications sur GitHub">bêta 1.138 · 30.11.26</a></div>
+  <div class="side-foot"><button class="credits-btn sync-btn" id="sync-btn" title="Synchro entre tes appareils"><span class="sync-dot"></span>Synchro</button> <button class="credits-btn" id="credits-btn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg>Crédits</button><a class="beta" id="beta" href="https://github.com/sypia/leonida/commits/main" target="_blank" rel="noopener" title="Code source et liste des modifications sur GitHub">bêta 1.139 · 01.12.26</a></div>
 </div>
 <div class="panel side-toggle" id="side-toggle" title="Afficher / masquer le panneau" role="button" tabindex="0" aria-expanded="false">
   <svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg>
@@ -794,29 +794,29 @@
 
 <div class="panel status">Zoom <b id="z">–</b> · x <b id="cx">–</b> · y <b id="cy">–</b></div>
 
-<script src="lib/ol.js?v=20261130115359"></script>
-<script src="donnees/points_mapgenie.js?v=20261130115359"></script>
-<script src="lib/icones.js?v=20261130115359"></script>
-<script src="donnees/points_dexerto.js?v=20261130115359"></script>
-<script src="donnees/vehicules_dexerto.js?v=20261130115359"></script>
-<script src="donnees/points_gtadb.js?v=20261130115359"></script>
-<script src="donnees/points_scoop.js?v=20261130115359"></script>
-<script src="donnees/niadb.js?v=20261130115359"></script>
-<script src="donnees/niadb_vehicules.js?v=20261130115359"></script>
-<script src="donnees/vehicules_dexerto_perf.js?v=20261130115359"></script>
-<script src="donnees/planques_argent.js?v=20261130115359"></script>
-<script src="donnees/doublons.js?v=20261130115359"></script>
-<script src="donnees/corrections.js?v=20261130115359"></script>
-<script src="donnees/missions_principales.js?v=20261130115359"></script>
-<script src="donnees/photos_voisins.js?v=20261130115359"></script>
-<script src="donnees/missions_secondaires.js?v=20261130115359"></script>
-<script src="donnees/missions_ordre.js?v=20261130115359"></script>
-<script src="donnees/organisation.js?v=20261130115359"></script>
-<script src="donnees/regions.js?v=20261130115359"></script>
-<script src="donnees/eaux.js?v=20261130115359"></script>
-<script src="donnees/traduction_fr.js?v=20261130115359"></script>
-<script src="donnees/lieux_fr.js?v=20261130115359"></script>
-<script src="donnees/annonce.js?v=20261130115359"></script>
+<script src="lib/ol.js?v=20261201100513"></script>
+<script src="donnees/points_mapgenie.js?v=20261201100513"></script>
+<script src="lib/icones.js?v=20261201100513"></script>
+<script src="donnees/points_dexerto.js?v=20261201100513"></script>
+<script src="donnees/vehicules_dexerto.js?v=20261201100513"></script>
+<script src="donnees/points_gtadb.js?v=20261201100513"></script>
+<script src="donnees/points_scoop.js?v=20261201100513"></script>
+<script src="donnees/niadb.js?v=20261201100513"></script>
+<script src="donnees/niadb_vehicules.js?v=20261201100513"></script>
+<script src="donnees/vehicules_dexerto_perf.js?v=20261201100513"></script>
+<script src="donnees/planques_argent.js?v=20261201100513"></script>
+<script src="donnees/doublons.js?v=20261201100513"></script>
+<script src="donnees/corrections.js?v=20261201100513"></script>
+<script src="donnees/missions_principales.js?v=20261201100513"></script>
+<script src="donnees/photos_voisins.js?v=20261201100513"></script>
+<script src="donnees/missions_secondaires.js?v=20261201100513"></script>
+<script src="donnees/missions_ordre.js?v=20261201100513"></script>
+<script src="donnees/organisation.js?v=20261201100513"></script>
+<script src="donnees/regions.js?v=20261201100513"></script>
+<script src="donnees/eaux.js?v=20261201100513"></script>
+<script src="donnees/traduction_fr.js?v=20261201100513"></script>
+<script src="donnees/lieux_fr.js?v=20261201100513"></script>
+<script src="donnees/annonce.js?v=20261201100513"></script>
 <script>
 (function () {
   'use strict';
@@ -833,8 +833,17 @@
   const NATIVE_MAX = 6;                 // dernier niveau de tuiles disponible
   const MAX_ZOOM = 6;                   // bloqué au niveau natif des tuiles (pas de sur-zoom)
   const LAND = [34 * TILE, -207 * TILE, 168 * TILE, -34 * TILE];   // emprise des tuiles
+  // Emprise de l'île (terres et îlots), mesurée sur les tuiles : c'est elle qu'on cadre au dézoom maximal
+  const ISLAND = [53 * TILE, -186.25 * TILE, 145.5 * TILE, -54 * TILE];
   const PAD = 0.15 * (LAND[2] - LAND[0]);
-  const PAN_LIMIT = [LAND[0] - PAD, LAND[1] - PAD, LAND[2] + PAD, LAND[3] + PAD];
+  // Zone où l'on peut se déplacer : grande comme les tuiles plus une marge, mais centrée sur l'île,
+  // pour qu'au dézoom maximal la carte se cale pile au centre de l'île
+  const PAN_LIMIT = (() => {
+    const c = ol.extent.getCenter(ISLAND), hw = (LAND[2] - LAND[0]) / 2 + PAD, hh = (LAND[3] - LAND[1]) / 2 + PAD;
+    return [c[0] - hw, c[1] - hh, c[0] + hw, c[1] + hh];
+  })();
+  // Marge autour de l'île au dézoom maximal : un peu, pas trop (≈ 4 % du petit côté de l'écran, entre 14 et 36 px)
+  const islandMargin = () => { const s = (typeof map !== 'undefined' && map.getSize()) || [innerWidth, innerHeight]; return Math.round(Math.max(14, Math.min(36, Math.min(s[0], s[1]) * 0.04))); };
 
   const toPx = (c) => ({ x: c[0], y: -c[1] });
   const resForZoom = (z) => Math.pow(2, NATIVE_MAX - z);
@@ -901,7 +910,7 @@
       enableRotation: false
     });
   }
-  let view = makeView(resForZoom(-2), ol.extent.getCenter(LAND), resForZoom(1));
+  let view = makeView(resForZoom(-2), ol.extent.getCenter(ISLAND), resForZoom(1));
 
   const map = new ol.Map({
     target: 'map',
@@ -977,17 +986,22 @@
   }
   document.getElementById('home-title').addEventListener('click', goHome);
   function fitAll(duration) {
-    view.fit(LAND, { padding: [30, 30, 30, 30 + menuPad()], duration: duration || 0 });
+    const m = islandMargin();
+    view.fit(ISLAND, { padding: [m, m, m, m + menuPad()], duration: duration || 0 });
   }
   function rebuildView(first) {
     const size = map.getSize();
     if (!size) return;
     // Dézoom maximal : la carte entière, juste ce qu'il faut pour la voir en entier (à droite du menu sur ordinateur)
-    const visible = [Math.max(200, size[0] - menuPad() - 60), Math.max(200, size[1] - 60)];
-    const fitRes = view.getResolutionForExtent(LAND, visible);
+    const m = islandMargin();
+    const visible = [Math.max(200, size[0] - menuPad() - 2 * m), Math.max(200, size[1] - 2 * m)];
+    const fitRes = view.getResolutionForExtent(ISLAND, visible);
     const panRes = view.getResolutionForExtent(PAN_LIMIT, size);
     const mr = Math.min(fitRes, panRes);
+    // Si on était au dézoom maximal (ex. fenêtre redimensionnée, téléphone tourné), on y reste, bien centré
+    const wasOut = !first && view.getResolution() >= view.getMaxResolution() * 0.995;
     view = makeView(mr, view.getCenter(), view.getResolution(), menuPad());
+    if (wasOut) { view.setResolution(mr); view.setCenter(overviewCenter(mr)); }
     view.on('change:resolution', () => { updateZoomUI(); updateClustering(); });
     map.setView(view);
     if (first) restoreView();
@@ -1036,7 +1050,8 @@
     let cy = anchorCoord[1] + (anchorPx[1] - size[1] / 2) * r;
     // En dézoomant, la vue glisse peu à peu vers la vue d'ensemble : au dézoom maximal, la carte est pile centrée
     const mx = maxRes();
-    if (r > view.getResolution() && r > mx / 2) {
+    // (aussi quand on est déjà au maximum : l'élan d'un trackpad ne doit pas décaler la carte)
+    if (r >= view.getResolution() && r > mx / 2) {
       const t = Math.min(1, (r - mx / 2) / (mx / 2)), c = overviewCenter(r);
       cx += (c[0] - cx) * t; cy += (c[1] - cy) * t;
     }
@@ -1045,7 +1060,7 @@
   }
   // Centre de la vue d'ensemble pour une résolution donnée (décalé à droite du menu sur ordinateur)
   function overviewCenter(r) {
-    const c = ol.extent.getCenter(LAND);
+    const c = ol.extent.getCenter(ISLAND);
     return [c[0] - menuPad() * r / 2, c[1]];
   }
 

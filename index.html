@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Leonida">
-<meta name="leonida-version" content="20261223114305">
+<meta name="leonida-version" content="20261223114639">
 <title>Leonida · Carte GTA VI</title>
 <meta name="description" content="Carte interactive de Leonida : lieux, objets à collectionner, cash, véhicules et missions. Coche ta progression et retrouve-la sur tous tes appareils.">
 <!-- Aperçu quand on partage un lien (messageries, réseaux) -->
@@ -28,7 +28,7 @@
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<link rel="stylesheet" href="lib/ol.css?v=20261223114305">
+<link rel="stylesheet" href="lib/ol.css?v=20261223114639">
 <style>
   /* Polices des noms de lieux (licence SIL OFL, voir lib/polices) */
   @font-face { font-family: 'Oswald'; font-weight: 400; font-display: swap; src: url(lib/polices/oswald-latin-400-normal.woff2) format('woff2'); }
@@ -526,6 +526,7 @@
   .ol-overlay-container, .ol-overlay-container.ol-selectable { pointer-events: none !important; }
   .ol-overlay-container > * { pointer-events: auto; }
   .popup .noimg { padding-top: 14px; }   /* plus de croix à loger en haut */
+  .popup .place-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
   .popup .share-place {
     margin-top: 6px; width: 100%; height: 30px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.14);
     background: transparent; color: var(--muted); font: inherit; font-size: 11.5px; font-weight: 600; cursor: pointer;
@@ -759,7 +760,7 @@
   </div>
   <div class="side-list" id="side-list"></div>
   <div class="side-list hidden" id="marks-list"></div>
-  <div class="side-foot"><button class="credits-btn sync-btn" id="sync-btn" title="Synchro entre tes appareils"><span class="sync-dot"></span>Synchro</button> <button class="credits-btn" id="credits-btn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg>Crédits</button><a class="beta" id="beta" href="https://github.com/sypia/leonida/commits/main" target="_blank" rel="noopener" title="Code source et liste des modifications sur GitHub">bêta 1.143 · 23.12.26</a></div>
+  <div class="side-foot"><button class="credits-btn sync-btn" id="sync-btn" title="Synchro entre tes appareils"><span class="sync-dot"></span>Synchro</button> <button class="credits-btn" id="credits-btn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg>Crédits</button><a class="beta" id="beta" href="https://github.com/sypia/leonida/commits/main" target="_blank" rel="noopener" title="Code source et liste des modifications sur GitHub">bêta 1.144 · 23.12.26</a></div>
 </div>
 <div class="panel side-toggle" id="side-toggle" title="Afficher / masquer le panneau" role="button" tabindex="0" aria-expanded="false">
   <svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg>
@@ -767,6 +768,7 @@
 
 <div id="popup" class="popup hidden"></div>
 <div class="panel ram hidden" id="ram" role="region" aria-label="Ramassage"></div>
+<div class="panel ram hidden" id="gps" role="region" aria-label="Itinéraire"></div>
 <template id="credits-tpl">
   <h3 class="wel-title">Crédits</h3>
   <dl class="cr">
@@ -778,6 +780,8 @@
     <dd>Guides de joueurs : <a href="https://vicepulse.org/gta-6/money/hidden-cash" target="_blank" rel="noopener">VicePulse</a>, <a href="https://bloxodes.com/wiki/gta-6/robberies" target="_blank" rel="noopener">Bloxodes</a>, GTA BOOM, Beebom et autres</dd>
     <dt>Planques, garages, repaires, coiffeurs, véhicules</dt>
     <dd><a href="https://meowdb.com/gta6" target="_blank" rel="noopener">NiaDB</a>, et pour quelques performances de véhicules, <a href="https://playday.one/2026/11/18/every-car-in-gta-6/" target="_blank" rel="noopener">playday.one</a></dd>
+    <dt>Itinéraire (bêta)</dt>
+    <dd>Réseau routier de <a href="https://github.com/rolux/gtageolib" target="_blank" rel="noopener">gtageolib</a> (gtadb.org, CC BY 4.0), chargé depuis leur site</dd>
     <dt>Polices</dt>
     <dd>Oswald, Montserrat et Bebas Neue (SIL OFL)</dd>
     <dt>Logiciels</dt>
@@ -794,30 +798,31 @@
 
 <div class="panel status">Zoom <b id="z">–</b> · x <b id="cx">–</b> · y <b id="cy">–</b></div>
 
-<script src="lib/ol.js?v=20261223114305"></script>
-<script src="donnees/points_mapgenie.js?v=20261223114305"></script>
-<script src="lib/icones.js?v=20261223114305"></script>
-<script src="donnees/points_dexerto.js?v=20261223114305"></script>
-<script src="donnees/vehicules_dexerto.js?v=20261223114305"></script>
-<script src="donnees/points_gtadb.js?v=20261223114305"></script>
-<script src="donnees/points_scoop.js?v=20261223114305"></script>
-<script src="donnees/maj_2026_12_23.js?v=20261223114305"></script>
-<script src="donnees/niadb.js?v=20261223114305"></script>
-<script src="donnees/niadb_vehicules.js?v=20261223114305"></script>
-<script src="donnees/vehicules_dexerto_perf.js?v=20261223114305"></script>
-<script src="donnees/planques_argent.js?v=20261223114305"></script>
-<script src="donnees/doublons.js?v=20261223114305"></script>
-<script src="donnees/corrections.js?v=20261223114305"></script>
-<script src="donnees/missions_principales.js?v=20261223114305"></script>
-<script src="donnees/photos_voisins.js?v=20261223114305"></script>
-<script src="donnees/missions_secondaires.js?v=20261223114305"></script>
-<script src="donnees/missions_ordre.js?v=20261223114305"></script>
-<script src="donnees/organisation.js?v=20261223114305"></script>
-<script src="donnees/regions.js?v=20261223114305"></script>
-<script src="donnees/eaux.js?v=20261223114305"></script>
-<script src="donnees/traduction_fr.js?v=20261223114305"></script>
-<script src="donnees/lieux_fr.js?v=20261223114305"></script>
-<script src="donnees/annonce.js?v=20261223114305"></script>
+<script src="lib/ol.js?v=20261223114639"></script>
+<script src="donnees/points_mapgenie.js?v=20261223114639"></script>
+<script src="lib/icones.js?v=20261223114639"></script>
+<script src="lib/gps.js?v=20261223114639"></script>
+<script src="donnees/points_dexerto.js?v=20261223114639"></script>
+<script src="donnees/vehicules_dexerto.js?v=20261223114639"></script>
+<script src="donnees/points_gtadb.js?v=20261223114639"></script>
+<script src="donnees/points_scoop.js?v=20261223114639"></script>
+<script src="donnees/maj_2026_12_23.js?v=20261223114639"></script>
+<script src="donnees/niadb.js?v=20261223114639"></script>
+<script src="donnees/niadb_vehicules.js?v=20261223114639"></script>
+<script src="donnees/vehicules_dexerto_perf.js?v=20261223114639"></script>
+<script src="donnees/planques_argent.js?v=20261223114639"></script>
+<script src="donnees/doublons.js?v=20261223114639"></script>
+<script src="donnees/corrections.js?v=20261223114639"></script>
+<script src="donnees/missions_principales.js?v=20261223114639"></script>
+<script src="donnees/photos_voisins.js?v=20261223114639"></script>
+<script src="donnees/missions_secondaires.js?v=20261223114639"></script>
+<script src="donnees/missions_ordre.js?v=20261223114639"></script>
+<script src="donnees/organisation.js?v=20261223114639"></script>
+<script src="donnees/regions.js?v=20261223114639"></script>
+<script src="donnees/eaux.js?v=20261223114639"></script>
+<script src="donnees/traduction_fr.js?v=20261223114639"></script>
+<script src="donnees/lieux_fr.js?v=20261223114639"></script>
+<script src="donnees/annonce.js?v=20261223114639"></script>
 <script>
 (function () {
   'use strict';
@@ -2398,7 +2403,7 @@
         <button data-mark="todo" class="${hasMark(l.id, 'todo') ? 'on' : ''}">◎ À visiter</button>
         <button data-mark="done" class="${hasMark(l.id, 'done') ? 'on' : ''}">✓ ${doneWord(l.c)}</button>
       </div>
-      <button class="share-place" data-share="${l.id}">↗ Partager ce lieu</button>
+      <div class="place-acts"><button class="share-place" data-gps="${l.id}" title="Itinéraire en voiture depuis ta position (bêta)">➤ Itinéraire</button><button class="share-place" data-share="${l.id}" title="Partager ce lieu">↗ Partager</button></div>
       <div class="share-msg" aria-live="polite"></div>
       ${nearHtml(f)}${missionsHtml(f)}
       ${perfHtml(l)}${l.d ? descHtml(l.d, l) : ''}
@@ -2530,6 +2535,8 @@
       if (mode !== 'all') renderMarksList();
       return;
     }
+    const gb = e.target.closest('[data-gps]');
+    if (gb && popupFeature) { gpsTo(popupFeature); return; }
     const sb = e.target.closest('[data-share]');
     if (sb && popupFeature) {
       shareLink(placeUrl(popupFeature.get('loc').id), popupFeature.get('loc').t + ' · Leonida', el.querySelector('.share-msg'));
@@ -2827,6 +2834,7 @@
     // Le relâchement d'un appui long (qui vient de poser une épingle) n'est pas un clic
     if (lpSuppress) { lpSuppress = false; return; }
     if (pressCoord) { closePress(); return; }   // un toucher ailleurs referme le menu de l'appui long
+    if (gpsPicking()) { setHere({ x: e.coordinate[0], y: -e.coordinate[1] }); return; }   // Itinéraire : « je suis ici »
     if (ramPicking()) { ramStartAt({ x: e.coordinate[0], y: -e.coordinate[1] }); return; }   // Ramassage : « je suis ici »
     // Ma planque : ouvre la fiche de la planque
     const homeHit = map.forEachFeatureAtPixel(e.pixel, f => f, { layerFilter: l => l === homeLayer, hitTolerance: 4 });
@@ -3340,6 +3348,7 @@
     closePopup();
     if (listEl.dataset.view) backToMenu();
     if (isPhone()) setSide(false);
+    gpsQuit();
     ram = { step: 'pick', skipped: new Set() };
     renderRam();
   };
@@ -3893,6 +3902,62 @@
     if (f) goToPin(f, 'view');
   });
 
+  // --- Itinéraire en voiture (bêta, lib/gps.js) : de « Je suis là » au lieu choisi ---
+  const gpsEl = document.getElementById('gps');
+  const gpsSource = new ol.source.Vector();
+  const GPS_STYLE = [new ol.style.Style({ stroke: new ol.style.Stroke({ color: 'rgba(8, 22, 34, 0.85)', width: 9, lineCap: 'round', lineJoin: 'round' }) }),
+    new ol.style.Style({ stroke: new ol.style.Stroke({ color: '#ff4fa3', width: 5, lineCap: 'round', lineJoin: 'round' }) })];
+  const GPS_FOOT = new ol.style.Style({ stroke: new ol.style.Stroke({ color: 'rgba(255, 255, 255, 0.9)', width: 3, lineDash: [2, 7], lineCap: 'round' }) });
+  map.addLayer(new ol.layer.Vector({ source: gpsSource, zIndex: 9, style: (f) => f.get('foot') ? GPS_FOOT : GPS_STYLE }));
+  let gps = null, gpsRun = 0;   // { f: lieu visé, r: itinéraire }
+  function gpsPicking() { return !!gps && !herePos(); }
+  function gpsQuit() {
+    if (!gps) return;
+    gps = null; gpsRun++; gpsSource.clear(); gpsEl.classList.add('hidden');
+    if (!ram) document.body.classList.remove('ram-on');
+  }
+  function gpsTo(f) {
+    ramQuit(); closePopup();
+    if (isPhone()) setSide(false);
+    gps = { f, r: null };
+    gpsEl.classList.remove('hidden'); document.body.classList.add('ram-on');
+    gpsUpdate();
+  }
+  function gpsRender(txt, note) {
+    const l = gps.f.get('loc'), c = catById[l.c];
+    gpsEl.innerHTML = `<div class="ram-top">
+      <button class="ram-what" data-gps-act="open" title="Ouvrir la fiche">${badgeHtml(groupColor[c.group_id], iconKeyOf(c))}<span><b>${esc(l.t)}</b><small>${esc(note || c.title)}</small></span></button>
+      <span class="ram-d">${esc(txt)}</span>
+      <button class="ram-x" data-gps-act="quit" title="Fermer l'itinéraire">✕</button></div>`;
+  }
+  function gpsUpdate() {
+    if (!gps) return;
+    const p = herePos(), l = gps.f.get('loc'), run = ++gpsRun;
+    gpsSource.clear();
+    if (!p) { gpsRender('', 'Touche la carte là où tu es dans le jeu'); return; }
+    if (!window.LEONIDA_GPS || !(l.x > 0)) { gpsRender('', 'Itinéraire impossible'); return; }
+    gpsRender('…', 'Calcul de l\'itinéraire');
+    LEONIDA_GPS.route(p, l).then(r => {
+      if (run !== gpsRun || !gps) return;
+      if (!r) { gpsRender('', 'Pas de route jusque-là'); return; }
+      const co = r.pts.map(q => [q[0], -q[1]]), a = [p.x, -p.y], b = [l.x, -l.y];
+      const foot = (u, w) => { const x = new ol.Feature(new ol.geom.LineString([u, w])); x.set('foot', true); return x; };
+      gpsSource.addFeatures([foot(a, co[0]), foot(co[co.length - 1], b), new ol.Feature(new ol.geom.LineString(co))]);
+      const min = r.sec < 60 ? Math.round(r.sec / 5) * 5 + ' s' : Math.round(r.sec / 60) + ' min';
+      const note = (r.via.length ? 'Par ' + r.via.join(', ') : 'Route directe') + (r.gap > 120 ? ' · puis ' + distTxt(r.gap * 2) + ' hors route' : '');
+      gpsRender(distTxt(r.meters * 2) + ' · ' + min, note);
+      targetRes = null;
+      const side = !isPhone() && sideOpen() ? 330 : 0;
+      view.fit(ol.extent.boundingExtent([a, b].concat(co)), { padding: [90, 60, (gpsEl.offsetHeight || 80) + 50, side + 60], duration: 450, maxZoom: view.getZoomForResolution(resForZoom(4.6)) });
+    }).catch(() => { if (run === gpsRun && gps) gpsRender('', 'Réseau routier indisponible, réessaie plus tard'); });
+  }
+  gpsEl.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-gps-act]');
+    if (!b || !gps) return;
+    if (b.dataset.gpsAct === 'quit') gpsQuit(); else goToFeature(gps.f);
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && gps && !popupFeature && !pressCoord) gpsQuit(); }, true);
+
   // --- « Je suis là » : ma position sur la carte (mémorisée dans le navigateur) ---
   const HERE_KEY = 'leonida.position.v1';
   let here = null;
@@ -3919,6 +3984,7 @@
     if (here) hereSource.addFeature(new ol.Feature(new ol.geom.Point([here.x, -here.y])));
     if (listEl.dataset.view === 'cash') showCashList();
     if (listEl.dataset.view === 'veh') showVehList();
+    if (gps) gpsUpdate();   // l'itinéraire repart de la nouvelle position
     if (subCat != null) renderSub();   // la sous-liste suit la position (posée ou retirée)
     renderMineList();
   }
